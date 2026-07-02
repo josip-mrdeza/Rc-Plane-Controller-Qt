@@ -1,5 +1,5 @@
-build/* linguist-vendored
-.qtcreator/* linguist-vendored
+build/** linguist-vendored
+.qtcreator/** linguist-vendored
 *.txt linguist-vendored
 *Makefile* linguist-vendored
 CMakeLists.txt linguist-vendored
