@@ -1,10 +1,8 @@
 build/* linguist-vendored
 .qtcreator/* linguist-vendored
-
 *.txt linguist-vendored
 Makefile linguist-vendored
 makefile linguist-vendored
-
 *.cpp linguist-detectable=true
 *.hpp linguist-detectable=true
 *.c linguist-detectable=true
