@@ -1,0 +1,3 @@
+C:\IDEs\Qt\Tools\CMake_64\bin\cmake.exe -E rm -f CMakeFiles\PlaneController.dir/objects.a
+C:\IDEs\Qt\Tools\mingw1310_64\bin\ar.exe qc CMakeFiles\PlaneController.dir/objects.a @CMakeFiles\PlaneController.dir\objects1.rsp
+C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe -g -mwindows -Wl,--whole-archive CMakeFiles\PlaneController.dir/objects.a -Wl,--no-whole-archive -o PlaneController.exe -Wl,--out-implib,libPlaneController.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\PlaneController.dir\linkLibs.rsp

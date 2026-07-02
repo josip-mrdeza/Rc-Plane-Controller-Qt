@@ -1,0 +1,88 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-a7430c92378a2d7b5051.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "PlaneController",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "PlaneController::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PlaneController-Debug-b33f22ff61fe96eec22a.json",
+					"name" : "PlaneController",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "PlaneController_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PlaneController_autogen-Debug-5c61068200368cd6d290.json",
+					"name" : "PlaneController_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "PlaneController_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PlaneController_autogen_timestamp_deps-Debug-213a6a783d2c08a3b7b3.json",
+					"name" : "PlaneController_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "PlaneController_qmlimportscan::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-PlaneController_qmlimportscan-Debug-1cc9165ac249d9e4f126.json",
+					"name" : "PlaneController_qmlimportscan",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug",
+		"source" : "C:/QtProjects/PlaneController"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

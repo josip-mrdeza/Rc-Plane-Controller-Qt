@@ -1,0 +1,9 @@
+-rootPath
+C:/QtProjects/PlaneController
+-cmake-output
+-output-file
+C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug/.qt/qml_imports/PlaneController_conf.cmake
+-importPath
+C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_2_MinGW_64_bit-Debug
+-importPath
+C:/IDEs/Qt/6.10.2/mingw_64/qml
