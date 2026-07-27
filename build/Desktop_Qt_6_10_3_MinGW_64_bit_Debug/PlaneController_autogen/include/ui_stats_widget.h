@@ -317,11 +317,11 @@ public:
         const bool __sortingEnabled = gyro_widget->isSortingEnabled();
         gyro_widget->setSortingEnabled(false);
         QTableWidgetItem *___qtablewidgetitem3 = gyro_widget->item(0, 0);
-        ___qtablewidgetitem3->setText(QCoreApplication::translate("stats_widget", "0 deg/s", nullptr));
+        ___qtablewidgetitem3->setText(QCoreApplication::translate("stats_widget", "0 deg", nullptr));
         QTableWidgetItem *___qtablewidgetitem4 = gyro_widget->item(0, 1);
-        ___qtablewidgetitem4->setText(QCoreApplication::translate("stats_widget", "0 deg/s", nullptr));
+        ___qtablewidgetitem4->setText(QCoreApplication::translate("stats_widget", "0 deg", nullptr));
         QTableWidgetItem *___qtablewidgetitem5 = gyro_widget->item(0, 2);
-        ___qtablewidgetitem5->setText(QCoreApplication::translate("stats_widget", "0 deg/s", nullptr));
+        ___qtablewidgetitem5->setText(QCoreApplication::translate("stats_widget", "0 deg", nullptr));
         gyro_widget->setSortingEnabled(__sortingEnabled);
 
         QTableWidgetItem *___qtablewidgetitem6 = temp_widget->horizontalHeaderItem(0);

@@ -6,12 +6,12 @@ class plane_packet_physical
 public:
     plane_packet_physical();
     float
-    accelx=0,accely=0,accelz=1,
-    speedx=0.27f,speedy=0.12f,speedz=0,
-    gyrox=60,gyroy=0,gyroz=0,
-    temperature=23,
-    altitude=1.05f,
-    pressure=1.03f;
+    accelx=0,accely=0,accelz=0,
+    speedx=0,speedy=0,speedz=0,
+    gyrox=0,gyroy=0,gyroz=0,
+    temperature=0,
+    altitude=0,
+    pressure=0;
 };
 
 class plane_packet_electrical

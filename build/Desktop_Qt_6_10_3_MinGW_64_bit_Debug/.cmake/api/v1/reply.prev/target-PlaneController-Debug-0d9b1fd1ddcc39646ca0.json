@@ -91,19 +91,19 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 68,
-				"parent" : 0
-			},
-			{
-				"command" : 5,
-				"file" : 1,
-				"line" : 46,
+				"line" : 69,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
 				"line" : 47,
+				"parent" : 0
+			},
+			{
+				"command" : 5,
+				"file" : 1,
+				"line" : 46,
 				"parent" : 0
 			},
 			{
@@ -550,7 +550,7 @@
 					"define" : "MINGW_HAS_SECURE_API=1"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_CONCURRENT_LIB"
 				},
 				{
@@ -558,7 +558,7 @@
 					"define" : "QT_CORE_LIB"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "QT_GUI_LIB"
 				},
 				{
@@ -566,15 +566,15 @@
 					"define" : "QT_NEEDS_QMAIN"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_NETWORK_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_OPENGL_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_QMLINTEGRATION_LIB"
 				},
 				{
@@ -582,27 +582,27 @@
 					"define" : "QT_QML_DEBUG"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_QML_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_QUICK3DRUNTIMERENDER_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_QUICK3DUTILS_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_QUICK3D_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_QUICKWIDGETS_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_QUICK_LIB"
 				},
 				{
@@ -610,11 +610,11 @@
 					"define" : "QT_SERIALPORT_LIB"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"define" : "QT_SHADERTOOLS_LIB"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"define" : "QT_WIDGETS_LIB"
 				},
 				{
@@ -668,74 +668,74 @@
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/mkspecs/win32-g++"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets"
 				},
 				{
-					"backtrace" : 6,
+					"backtrace" : 7,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui"
 				},
 				{
 					"backtrace" : 6,
 					"isSystem" : true,
-					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort"
-				},
-				{
-					"backtrace" : 7,
-					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtQml"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtQmlIntegration"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtOpenGL"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuickWidgets"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick3D"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick3DRuntimeRender"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick3DUtils"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtShaderTools"
 				},
 				{
-					"backtrace" : 7,
+					"backtrace" : 6,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtConcurrent"
+				},
+				{
+					"backtrace" : 6,
+					"isSystem" : true,
+					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort"
 				}
 			],
 			"language" : "CXX",
@@ -803,21 +803,21 @@
 			},
 			{
 				"backtrace" : 6,
-				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6SerialPort.a",
-				"role" : "libraries"
-			},
-			{
-				"backtrace" : 7,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6QuickWidgets.a",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 7,
+				"backtrace" : 6,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6Quick3D.a",
 				"role" : "libraries"
 			},
 			{
 				"backtrace" : 6,
+				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6SerialPort.a",
+				"role" : "libraries"
+			},
+			{
+				"backtrace" : 7,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6Widgets.a",
 				"role" : "libraries"
 			},
@@ -832,7 +832,7 @@
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 7,
+				"backtrace" : 6,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6Quick.a",
 				"role" : "libraries"
 			},
@@ -847,7 +847,7 @@
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 7,
+				"backtrace" : 6,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6Qml.a",
 				"role" : "libraries"
 			},
@@ -867,7 +867,7 @@
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 7,
+				"backtrace" : 6,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6Gui.a",
 				"role" : "libraries"
 			},

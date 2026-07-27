@@ -8,12 +8,13 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     mcu_comms = new uart_mcu_comms();
     update_packet_timer_id = startTimer(15);
-    update_rotation_timer_id = startTimer(5);
+    update_rotation_timer_id = startTimer(30);
     initialStyleSheet_updateLabel = ui->extra_status_fr->lastUpdateValueLabel->styleSheet();
     for(int i = 0; i < Ui::max_iterations; i++)
     {
         staleTimes[i] = 0;
     }
+    mcu_comms->connect_mcu("COM15", 115200);
 }
 
 MainWindow::~MainWindow()
@@ -27,10 +28,10 @@ MainWindow::~MainWindow()
 void MainWindow::update_packet_data_ui(bool result, QString last_update_text, QString stale_text, QString average_lag_text, float dt)
 {
     QString addition;
-    set_physical_packet(&mcu_comms->packet->part1, dt);
-    set_electrical_packet(&mcu_comms->packet->part2, dt);
     if(result)
     {
+        set_physical_packet(&mcu_comms->packet->part1, dt);
+        set_electrical_packet(&mcu_comms->packet->part2, dt);
         ui->extra_status_fr->lastUpdateValueLabel->setText(last_update_text);
         addition = "color: rgb(0,255,0);";
         addition.append(MainWindow::initialStyleSheet_updateLabel);
@@ -68,7 +69,7 @@ void MainWindow::timerEvent(QTimerEvent *event)
                               QString::asprintf("%.2f ms", max), ms);
     }
     else if(event->timerId() == update_rotation_timer_id
-               && (mcu_comms->timeSinceDataReceived) < 10000)
+               && (mcu_comms->timeSinceDataReceived) < 1000)
     {
         float dt = (QDateTime::currentDateTime() - rot_last_update).count();
         rot_last_update = QDateTime::currentDateTime();
@@ -77,24 +78,12 @@ void MainWindow::timerEvent(QTimerEvent *event)
         {
             return;
         }
-        x += mcu_comms->packet->part1.gyrox * dt/1000.0f;
-        y += mcu_comms->packet->part1.gyroy * dt/1000.0f;
-        z += mcu_comms->packet->part1.gyroz * dt/1000.0f;
-        if(x > 360)
-        {
-            x -= 360;
-        }
-        if(y > 360)
-        {
-            y -= 360;
-        }
-        if(z > 360)
-        {
-            z -= 360;
-        }
-        QVector3D newRotation(x, y, z);
+        x = mcu_comms->packet->part1.gyrox;
+        y = mcu_comms->packet->part1.gyroy;
+        z = mcu_comms->packet->part1.gyroz;
+        QVector3D newRotation(y, z, x);
         // 3. Update the QML property
-        auto str =QString::asprintf("x:%.2f, y:%.2f, z:%.2f", x, y, z);
+        auto str =QString::asprintf("x:%.2f, y:%.2f, z:%.2f", y, z, x);
         ui->console_text->setText(str);
         ui->plane_rot_frame->setRotation(newRotation);
     }
@@ -120,7 +109,7 @@ void MainWindow::set_physical_packet(plane_packet_physical* part1, float dt)
         else if(i >= 24 && i <= 32)
         {
             item = ui->status_fr->findChild<QTableWidget*>("gyro_widget")->item(0, (i-24)/4);
-            item->setText(QString::asprintf("%.2f deg/s", data_part));
+            item->setText(QString::asprintf("%.2f deg", data_part));
         }
         else if(i >= 36 && i <= 44)
         {
@@ -161,7 +150,6 @@ void MainWindow::set_electrical_packet(plane_packet_electrical* part2, float dt)
         item->setText(QString::asprintf((i/4) == 0 || (i/4) == 2 ? "%.3f V" : "%.3f A", data_part));
     }
     item = ui->status_fr->findChild<QTableWidget*>("electrical_widget")->item(0, 2);
-    auto current_time = QTime::currentTime().msecsSinceStartOfDay();
 
     ui->status_fr->capacity_spent_mAh_battery += (part2->batcurrent * (dt)) / 3600.0f;
     ui->status_fr->capacity_spent_Joules_battery += (part2->vbat * (part2->batcurrent) * (dt/1000));

@@ -11,7 +11,7 @@ class uart_mcu_comms : public QObject
     Q_OBJECT
 public:
     uart_mcu_comms();
-    void connect_mcu(char* portId, int baudRate);
+    void connect_mcu(const char* portId, int baudRate);
     plane_packet* packet;
     QThreadPool* mcu_thread_pool;
     QSerialPort* port;

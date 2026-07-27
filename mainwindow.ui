@@ -97,7 +97,7 @@
         <x>0</x>
         <y>400</y>
         <width>330</width>
-        <height>220</height>
+        <height>280</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -109,13 +109,13 @@
       <property name="minimumSize">
        <size>
         <width>330</width>
-        <height>220</height>
+        <height>280</height>
        </size>
       </property>
       <property name="maximumSize">
        <size>
         <width>330</width>
-        <height>220</height>
+        <height>280</height>
        </size>
       </property>
       <property name="frameShape">

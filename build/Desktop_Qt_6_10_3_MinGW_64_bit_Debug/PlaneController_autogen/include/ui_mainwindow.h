@@ -81,11 +81,11 @@ public:
         status_fr->setFrameShadow(QFrame::Shadow::Raised);
         extra_status_fr = new extra_stats_widget(tab);
         extra_status_fr->setObjectName("extra_status_fr");
-        extra_status_fr->setGeometry(QRect(0, 400, 330, 220));
+        extra_status_fr->setGeometry(QRect(0, 400, 330, 280));
         sizePolicy.setHeightForWidth(extra_status_fr->sizePolicy().hasHeightForWidth());
         extra_status_fr->setSizePolicy(sizePolicy);
-        extra_status_fr->setMinimumSize(QSize(330, 220));
-        extra_status_fr->setMaximumSize(QSize(330, 220));
+        extra_status_fr->setMinimumSize(QSize(330, 280));
+        extra_status_fr->setMaximumSize(QSize(330, 280));
         extra_status_fr->setFrameShape(QFrame::Shape::StyledPanel);
         extra_status_fr->setFrameShadow(QFrame::Shadow::Raised);
         tab_widget_left->addTab(tab, QString());
