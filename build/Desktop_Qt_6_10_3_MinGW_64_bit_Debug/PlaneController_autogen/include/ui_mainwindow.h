@@ -12,10 +12,14 @@
 #include <QtCore/QVariant>
 #include <QtGui/QAction>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QComboBox>
+#include <QtWidgets/QGridLayout>
+#include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMenuBar>
+#include <QtWidgets/QPushButton>
 #include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QTabWidget>
@@ -37,8 +41,32 @@ public:
     QVBoxLayout *tabLayout;
     stats_widget *status_fr;
     extra_stats_widget *extra_status_fr;
-    QSpacerItem *leftTabSpacer;
     QWidget *tab_2;
+    QVBoxLayout *tab2Layout;
+    QLabel *ctrl_hdr_conn;
+    QHBoxLayout *ctrl_port_layout;
+    QComboBox *ctrl_port_combo;
+    QPushButton *ctrl_refresh_btn;
+    QPushButton *ctrl_connect_btn;
+    QLabel *ctrl_status_lbl;
+    QLabel *ctrl_hdr_pos;
+    QGridLayout *ctrl_pos_grid;
+    QLabel *lbl_ctrl_lat_title;
+    QLabel *ctrl_lat_val;
+    QLabel *lbl_ctrl_lon_title;
+    QLabel *ctrl_lon_val;
+    QLabel *lbl_ctrl_alt_title;
+    QLabel *ctrl_alt_val;
+    QLabel *ctrl_hdr_los;
+    QGridLayout *ctrl_los_grid;
+    QLabel *lbl_dist_title;
+    QLabel *ctrl_plane_dist_val;
+    QLabel *lbl_az_title;
+    QLabel *ctrl_azimuth_val;
+    QLabel *lbl_rssi_title;
+    QLabel *ctrl_rssi_val;
+    QPushButton *ctrl_center_map_btn;
+    QSpacerItem *tab2Spacer;
     QLabel *console_label_static;
     QLabel *console_text;
     QTabWidget *tab_widget_right;
@@ -142,25 +170,197 @@ public:
         tabLayout->setContentsMargins(2, 4, 2, 4);
         status_fr = new stats_widget(tab);
         status_fr->setObjectName("status_fr");
-        status_fr->setMinimumSize(QSize(324, 400));
-        status_fr->setMaximumSize(QSize(330, 410));
+        status_fr->setMinimumSize(QSize(324, 465));
+        status_fr->setMaximumSize(QSize(330, 500));
 
         tabLayout->addWidget(status_fr);
 
         extra_status_fr = new extra_stats_widget(tab);
         extra_status_fr->setObjectName("extra_status_fr");
-        extra_status_fr->setMinimumSize(QSize(324, 280));
-        extra_status_fr->setMaximumSize(QSize(330, 300));
+        extra_status_fr->setMinimumSize(QSize(324, 240));
+        extra_status_fr->setMaximumSize(QSize(330, 255));
 
         tabLayout->addWidget(extra_status_fr);
-
-        leftTabSpacer = new QSpacerItem(20, 10, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
-
-        tabLayout->addItem(leftTabSpacer);
 
         tab_widget_left->addTab(tab, QString());
         tab_2 = new QWidget();
         tab_2->setObjectName("tab_2");
+        tab2Layout = new QVBoxLayout(tab_2);
+        tab2Layout->setSpacing(6);
+        tab2Layout->setObjectName("tab2Layout");
+        tab2Layout->setContentsMargins(8, 8, 8, 8);
+        ctrl_hdr_conn = new QLabel(tab_2);
+        ctrl_hdr_conn->setObjectName("ctrl_hdr_conn");
+        ctrl_hdr_conn->setStyleSheet(QString::fromUtf8("color: #00e5ff; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+
+        tab2Layout->addWidget(ctrl_hdr_conn);
+
+        ctrl_port_layout = new QHBoxLayout();
+        ctrl_port_layout->setSpacing(4);
+        ctrl_port_layout->setObjectName("ctrl_port_layout");
+        ctrl_port_combo = new QComboBox(tab_2);
+        ctrl_port_combo->setObjectName("ctrl_port_combo");
+        ctrl_port_combo->setMinimumSize(QSize(0, 28));
+        ctrl_port_combo->setStyleSheet(QString::fromUtf8("background-color: #090c10; color: #00ffaa; border: 1px solid #1f2c3a; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold; padding: 2px 4px;"));
+
+        ctrl_port_layout->addWidget(ctrl_port_combo);
+
+        ctrl_refresh_btn = new QPushButton(tab_2);
+        ctrl_refresh_btn->setObjectName("ctrl_refresh_btn");
+        ctrl_refresh_btn->setMinimumSize(QSize(32, 28));
+        ctrl_refresh_btn->setStyleSheet(QString::fromUtf8("background-color: #141b24; color: #00e5ff; border: 1px solid #233142; border-radius: 3px; font-weight: bold;"));
+
+        ctrl_port_layout->addWidget(ctrl_refresh_btn);
+
+        ctrl_connect_btn = new QPushButton(tab_2);
+        ctrl_connect_btn->setObjectName("ctrl_connect_btn");
+        ctrl_connect_btn->setMinimumSize(QSize(80, 28));
+        ctrl_connect_btn->setStyleSheet(QString::fromUtf8("background-color: #11283a; color: #00e5ff; border: 1px solid #00b0ff; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+
+        ctrl_port_layout->addWidget(ctrl_connect_btn);
+
+
+        tab2Layout->addLayout(ctrl_port_layout);
+
+        ctrl_status_lbl = new QLabel(tab_2);
+        ctrl_status_lbl->setObjectName("ctrl_status_lbl");
+        ctrl_status_lbl->setMinimumSize(QSize(0, 22));
+        ctrl_status_lbl->setStyleSheet(QString::fromUtf8("background-color: #0b0f14; color: #78909c; border: 1px solid #1c2736; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold; padding: 2px 4px;"));
+        ctrl_status_lbl->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        tab2Layout->addWidget(ctrl_status_lbl);
+
+        ctrl_hdr_pos = new QLabel(tab_2);
+        ctrl_hdr_pos->setObjectName("ctrl_hdr_pos");
+        ctrl_hdr_pos->setStyleSheet(QString::fromUtf8("color: #00e5ff; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold; margin-top: 4px;"));
+
+        tab2Layout->addWidget(ctrl_hdr_pos);
+
+        ctrl_pos_grid = new QGridLayout();
+        ctrl_pos_grid->setSpacing(4);
+        ctrl_pos_grid->setObjectName("ctrl_pos_grid");
+        lbl_ctrl_lat_title = new QLabel(tab_2);
+        lbl_ctrl_lat_title->setObjectName("lbl_ctrl_lat_title");
+        lbl_ctrl_lat_title->setMinimumSize(QSize(0, 28));
+        lbl_ctrl_lat_title->setStyleSheet(QString::fromUtf8("background-color: #141b24; color: #8fa3b7; border: 1px solid #233142; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+        lbl_ctrl_lat_title->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_pos_grid->addWidget(lbl_ctrl_lat_title, 0, 0, 1, 1);
+
+        ctrl_lat_val = new QLabel(tab_2);
+        ctrl_lat_val->setObjectName("ctrl_lat_val");
+        ctrl_lat_val->setMinimumSize(QSize(0, 28));
+        ctrl_lat_val->setStyleSheet(QString::fromUtf8("background-color: #0b0f14; color: #00e5ff; border: 1px solid #1c2736; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;"));
+        ctrl_lat_val->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_pos_grid->addWidget(ctrl_lat_val, 0, 1, 1, 1);
+
+        lbl_ctrl_lon_title = new QLabel(tab_2);
+        lbl_ctrl_lon_title->setObjectName("lbl_ctrl_lon_title");
+        lbl_ctrl_lon_title->setMinimumSize(QSize(0, 28));
+        lbl_ctrl_lon_title->setStyleSheet(QString::fromUtf8("background-color: #141b24; color: #8fa3b7; border: 1px solid #233142; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+        lbl_ctrl_lon_title->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_pos_grid->addWidget(lbl_ctrl_lon_title, 1, 0, 1, 1);
+
+        ctrl_lon_val = new QLabel(tab_2);
+        ctrl_lon_val->setObjectName("ctrl_lon_val");
+        ctrl_lon_val->setMinimumSize(QSize(0, 28));
+        ctrl_lon_val->setStyleSheet(QString::fromUtf8("background-color: #0b0f14; color: #00e5ff; border: 1px solid #1c2736; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;"));
+        ctrl_lon_val->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_pos_grid->addWidget(ctrl_lon_val, 1, 1, 1, 1);
+
+        lbl_ctrl_alt_title = new QLabel(tab_2);
+        lbl_ctrl_alt_title->setObjectName("lbl_ctrl_alt_title");
+        lbl_ctrl_alt_title->setMinimumSize(QSize(0, 28));
+        lbl_ctrl_alt_title->setStyleSheet(QString::fromUtf8("background-color: #141b24; color: #8fa3b7; border: 1px solid #233142; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+        lbl_ctrl_alt_title->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_pos_grid->addWidget(lbl_ctrl_alt_title, 2, 0, 1, 1);
+
+        ctrl_alt_val = new QLabel(tab_2);
+        ctrl_alt_val->setObjectName("ctrl_alt_val");
+        ctrl_alt_val->setMinimumSize(QSize(0, 28));
+        ctrl_alt_val->setStyleSheet(QString::fromUtf8("background-color: #0b0f14; color: #00e5ff; border: 1px solid #1c2736; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;"));
+        ctrl_alt_val->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_pos_grid->addWidget(ctrl_alt_val, 2, 1, 1, 1);
+
+
+        tab2Layout->addLayout(ctrl_pos_grid);
+
+        ctrl_hdr_los = new QLabel(tab_2);
+        ctrl_hdr_los->setObjectName("ctrl_hdr_los");
+        ctrl_hdr_los->setStyleSheet(QString::fromUtf8("color: #00e5ff; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold; margin-top: 4px;"));
+
+        tab2Layout->addWidget(ctrl_hdr_los);
+
+        ctrl_los_grid = new QGridLayout();
+        ctrl_los_grid->setSpacing(4);
+        ctrl_los_grid->setObjectName("ctrl_los_grid");
+        lbl_dist_title = new QLabel(tab_2);
+        lbl_dist_title->setObjectName("lbl_dist_title");
+        lbl_dist_title->setMinimumSize(QSize(0, 28));
+        lbl_dist_title->setStyleSheet(QString::fromUtf8("background-color: #141b24; color: #8fa3b7; border: 1px solid #233142; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+        lbl_dist_title->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_los_grid->addWidget(lbl_dist_title, 0, 0, 1, 1);
+
+        ctrl_plane_dist_val = new QLabel(tab_2);
+        ctrl_plane_dist_val->setObjectName("ctrl_plane_dist_val");
+        ctrl_plane_dist_val->setMinimumSize(QSize(0, 28));
+        ctrl_plane_dist_val->setStyleSheet(QString::fromUtf8("background-color: #0b0f14; color: #00ffaa; border: 1px solid #1c2736; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;"));
+        ctrl_plane_dist_val->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_los_grid->addWidget(ctrl_plane_dist_val, 0, 1, 1, 1);
+
+        lbl_az_title = new QLabel(tab_2);
+        lbl_az_title->setObjectName("lbl_az_title");
+        lbl_az_title->setMinimumSize(QSize(0, 28));
+        lbl_az_title->setStyleSheet(QString::fromUtf8("background-color: #141b24; color: #8fa3b7; border: 1px solid #233142; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+        lbl_az_title->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_los_grid->addWidget(lbl_az_title, 1, 0, 1, 1);
+
+        ctrl_azimuth_val = new QLabel(tab_2);
+        ctrl_azimuth_val->setObjectName("ctrl_azimuth_val");
+        ctrl_azimuth_val->setMinimumSize(QSize(0, 28));
+        ctrl_azimuth_val->setStyleSheet(QString::fromUtf8("background-color: #0b0f14; color: #00ffaa; border: 1px solid #1c2736; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;"));
+        ctrl_azimuth_val->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_los_grid->addWidget(ctrl_azimuth_val, 1, 1, 1, 1);
+
+        lbl_rssi_title = new QLabel(tab_2);
+        lbl_rssi_title->setObjectName("lbl_rssi_title");
+        lbl_rssi_title->setMinimumSize(QSize(0, 28));
+        lbl_rssi_title->setStyleSheet(QString::fromUtf8("background-color: #141b24; color: #8fa3b7; border: 1px solid #233142; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 10px; font-weight: bold;"));
+        lbl_rssi_title->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_los_grid->addWidget(lbl_rssi_title, 2, 0, 1, 1);
+
+        ctrl_rssi_val = new QLabel(tab_2);
+        ctrl_rssi_val->setObjectName("ctrl_rssi_val");
+        ctrl_rssi_val->setMinimumSize(QSize(0, 28));
+        ctrl_rssi_val->setStyleSheet(QString::fromUtf8("background-color: #0b0f14; color: #00e5ff; border: 1px solid #1c2736; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;"));
+        ctrl_rssi_val->setAlignment(Qt::AlignmentFlag::AlignCenter);
+
+        ctrl_los_grid->addWidget(ctrl_rssi_val, 2, 1, 1, 1);
+
+
+        tab2Layout->addLayout(ctrl_los_grid);
+
+        ctrl_center_map_btn = new QPushButton(tab_2);
+        ctrl_center_map_btn->setObjectName("ctrl_center_map_btn");
+        ctrl_center_map_btn->setMinimumSize(QSize(0, 30));
+        ctrl_center_map_btn->setStyleSheet(QString::fromUtf8("background-color: #152230; color: #00e5ff; border: 1px solid #1f364d; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;"));
+
+        tab2Layout->addWidget(ctrl_center_map_btn);
+
+        tab2Spacer = new QSpacerItem(20, 10, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        tab2Layout->addItem(tab2Spacer);
+
         tab_widget_left->addTab(tab_2, QString());
         console_label_static = new QLabel(centralwidget);
         console_label_static->setObjectName("console_label_static");
@@ -231,6 +431,28 @@ public:
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "TACTICAL UAV GROUND CONTROL STATION // GCS-10", nullptr));
         tab_widget_left->setTabText(tab_widget_left->indexOf(tab), QCoreApplication::translate("MainWindow", "Plane data", nullptr));
+        ctrl_hdr_conn->setText(QCoreApplication::translate("MainWindow", "// CONTROLLER UART LINK //", nullptr));
+        ctrl_refresh_btn->setText(QCoreApplication::translate("MainWindow", "\342\237\263", nullptr));
+#if QT_CONFIG(tooltip)
+        ctrl_refresh_btn->setToolTip(QCoreApplication::translate("MainWindow", "Refresh COM Ports", nullptr));
+#endif // QT_CONFIG(tooltip)
+        ctrl_connect_btn->setText(QCoreApplication::translate("MainWindow", "CONNECT", nullptr));
+        ctrl_status_lbl->setText(QCoreApplication::translate("MainWindow", "STATUS: LISTENING ON MAIN UART", nullptr));
+        ctrl_hdr_pos->setText(QCoreApplication::translate("MainWindow", "// OPERATOR LOCATION (GPS) //", nullptr));
+        lbl_ctrl_lat_title->setText(QCoreApplication::translate("MainWindow", "LATITUDE", nullptr));
+        ctrl_lat_val->setText(QCoreApplication::translate("MainWindow", "45.815000\302\260 N", nullptr));
+        lbl_ctrl_lon_title->setText(QCoreApplication::translate("MainWindow", "LONGITUDE", nullptr));
+        ctrl_lon_val->setText(QCoreApplication::translate("MainWindow", "15.981900\302\260 E", nullptr));
+        lbl_ctrl_alt_title->setText(QCoreApplication::translate("MainWindow", "ALTITUDE", nullptr));
+        ctrl_alt_val->setText(QCoreApplication::translate("MainWindow", "135.0 m MSL", nullptr));
+        ctrl_hdr_los->setText(QCoreApplication::translate("MainWindow", "// LINE OF SIGHT (LOS) TRACKING //", nullptr));
+        lbl_dist_title->setText(QCoreApplication::translate("MainWindow", "PLANE RANGE", nullptr));
+        ctrl_plane_dist_val->setText(QCoreApplication::translate("MainWindow", "0.00 m", nullptr));
+        lbl_az_title->setText(QCoreApplication::translate("MainWindow", "ANTENNA AZIMUTH", nullptr));
+        ctrl_azimuth_val->setText(QCoreApplication::translate("MainWindow", "000\302\260 (N)", nullptr));
+        lbl_rssi_title->setText(QCoreApplication::translate("MainWindow", "RADIO LINK", nullptr));
+        ctrl_rssi_val->setText(QCoreApplication::translate("MainWindow", "-65 dBm (SNR 10dB)", nullptr));
+        ctrl_center_map_btn->setText(QCoreApplication::translate("MainWindow", "\342\214\226 CENTER MAP ON OPERATOR", nullptr));
         tab_widget_left->setTabText(tab_widget_left->indexOf(tab_2), QCoreApplication::translate("MainWindow", "Controller data", nullptr));
         console_label_static->setText(QCoreApplication::translate("MainWindow", "Console output:", nullptr));
         console_text->setText(QString());

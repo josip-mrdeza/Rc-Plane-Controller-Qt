@@ -30,8 +30,11 @@ public:
     ~map_widget();
 
     void setPlaneName(const QString &name);
-    void setPlanePosition(double lat, double lon, double heading = 0.0, double altitude = 0.0, double speed = 0.0);
-    void setControllerPosition(double lat, double lon, double altitude = 0.0);
+    void setPlanePosition(double lat, double lon, double heading = 0.0, double altitude = 0.0, double speed = 0.0, bool hasGps = true);
+    void setControllerPosition(double lat, double lon, double altitude = 0.0, bool hasGps = true);
+    void setRadioMetrics(float rssi, float snr);
+    void setTelemetryStale(bool isStale, float staleSeconds = 0.0f);
+    void setUartConnected(bool connected);
 
     void setMapCenter(double lat, double lon, int zoom = -1);
     void setZoom(int zoom);
@@ -89,8 +92,9 @@ private:
     double m_planeLon = 15.9819;
     double m_planeHeading = 45.0; // degrees
     double m_planeAltitude = 150.0; // meters
-    double m_planeSpeed = 22.0; // m/s
+    double m_planeSpeed = 0.0; // m/s
     bool m_hasPlanePos = true;
+    bool m_planeHasGps = false;
     bool m_autoTrackPlane = false;
 
     // Controller state
@@ -98,6 +102,15 @@ private:
     double m_controllerLon = 15.9819;
     double m_controllerAlt = 135.0;
     bool m_hasControllerPos = true;
+    bool m_ctrlHasGps = false;
+
+    // Telemetry and Radio link state
+    float m_rssi = 0.0f;
+    float m_snr = 0.0f;
+    bool m_hasRadioMetrics = false;
+    bool m_isTelemetryStale = true;
+    float m_staleSeconds = 0.0f;
+    bool m_uartConnected = false;
 
     // Flight path and waypoints
     QVector<QPointF> m_flightHistory; // (lat, lon)

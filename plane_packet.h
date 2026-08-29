@@ -1,6 +1,8 @@
 #ifndef PLANE_PACKET_H
 #define PLANE_PACKET_H
 
+#include <QString>
+
 class plane_packet_physical
 {
 public:
@@ -29,6 +31,32 @@ public:
     plane_packet();
     plane_packet_physical part1;
     plane_packet_electrical part2;
+
+    QString plane_name = "UNKNOWN";
+    bool has_name = false;
+    double lat = 0.0;
+    double lon = 0.0;
+    double alt = 0.0;
+    double heading = 0.0;
+    double speed = 0.0;
+    bool has_gps = false;
+    float rssi = -65.0f;
+    float snr = 10.0f;
+    bool has_radio_metrics = false;
+};
+
+class controller_packet
+{
+public:
+    controller_packet();
+    QString controller_name = "CONTROLLER";
+    double lat = 45.8150;
+    double lon = 15.9819;
+    double alt = 135.0;
+    bool has_gps = false;
+    float rssi = -65.0f;
+    float snr = 10.0f;
+    bool has_radio_metrics = false;
 };
 
 #endif // PLANE_PACKET_H

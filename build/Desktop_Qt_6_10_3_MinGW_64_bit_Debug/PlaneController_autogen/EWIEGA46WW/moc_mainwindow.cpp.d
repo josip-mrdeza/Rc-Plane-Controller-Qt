@@ -23,7 +23,6 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDateTime \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDeadlineTimer \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDebug \
-  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFuture \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QHash \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QList \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMap \
@@ -35,6 +34,7 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSizeF \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QStringList \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QThreadPool \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVariant \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtCore \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtCoreDepends \

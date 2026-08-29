@@ -19,7 +19,6 @@ public:
     double longitude() const;
     double altitude() const;
     int zoomLevel() const;
-    bool isSimulationEnabled() const;
 
     void setCoordinates(double lat, double lon, double alt = 150.0, int zoom = 13);
 

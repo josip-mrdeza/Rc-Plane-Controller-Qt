@@ -388,6 +388,8 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpoint.h \
  C:\QtProjects\PlaneController\helpers.h \
  C:\QtProjects\PlaneController\plane_packet.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
  C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_mainwindow.h \
@@ -409,21 +411,45 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qinputmethod.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlocale.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qguiapplication_platform.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QComboBox \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qcombobox.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstyleoption.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractspinbox.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvalidator.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qregularexpression.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qslider.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractslider.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstyle.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabbar.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qrubberband.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qabstractitemmodel.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QGridLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QLabel \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpicture.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextdocument.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmainwindow.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMenu \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenu.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMenuBar \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenubar.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenu.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QPushButton \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qpushbutton.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractbutton.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QSpacerItem \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QStatusBar \
@@ -431,11 +457,6 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QTabWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QVBoxLayout \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayout.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
  C:/QtProjects/PlaneController/extra_stats_widget.h \
@@ -485,7 +506,6 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSharedDataPointer \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qshareddata.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QUrl \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q26numeric.h \
@@ -607,9 +627,6 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/QtProjects/PlaneController/plane_packet.h \
  C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_map_menu_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QPushButton \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qpushbutton.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractbutton.h \
  C:\QtProjects\PlaneController\mainwindow.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDebug \
@@ -621,18 +638,7 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtableview.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemview.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qabstractitemmodel.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qitemselectionmodel.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstyleoption.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractspinbox.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvalidator.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qregularexpression.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qslider.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractslider.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstyle.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabbar.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qrubberband.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/QQuickItem \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/qquickitem.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQml/qqmlcomponent.h \
@@ -642,13 +648,7 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible_base.h \
  C:\QtProjects\PlaneController\uart_mcu_comms.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFuture \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtsan_impl.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qresultstore.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QThreadPool \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthread.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/future \
@@ -659,13 +659,10 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_futex.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_thread.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qrunnable.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qexception.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpromise.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/QSerialPort \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QQueue \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qqueue.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtConcurrent/QtConcurrent \
@@ -701,6 +698,7 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qapplicationstatic.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMutex \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtsan_impl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydata.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydataops.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydatapointer.h \
@@ -769,6 +767,14 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfilesystemwatcher.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qforeach.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionpointer.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qresultstore.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qexception.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpromise.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuturesynchronizer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
@@ -988,7 +994,6 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtextboundaryfinder.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtextstream.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthread.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadstorage.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimeline.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimezone.h \

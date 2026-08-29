@@ -57,7 +57,7 @@ void map_widget::setPlaneName(const QString &name)
     update();
 }
 
-void map_widget::setPlanePosition(double lat, double lon, double heading, double altitude, double speed)
+void map_widget::setPlanePosition(double lat, double lon, double heading, double altitude, double speed, bool hasGps)
 {
     m_planeLat = lat;
     m_planeLon = lon;
@@ -65,6 +65,7 @@ void map_widget::setPlanePosition(double lat, double lon, double heading, double
     m_planeAltitude = altitude;
     m_planeSpeed = speed;
     m_hasPlanePos = true;
+    m_planeHasGps = hasGps;
 
     // Record flight history trail if moved more than threshold
     if (m_flightHistory.isEmpty()) {
@@ -90,13 +91,35 @@ void map_widget::setPlanePosition(double lat, double lon, double heading, double
     update();
 }
 
-void map_widget::setControllerPosition(double lat, double lon, double altitude)
+void map_widget::setControllerPosition(double lat, double lon, double altitude, bool hasGps)
 {
     m_controllerLat = lat;
     m_controllerLon = lon;
     m_controllerAlt = altitude;
     m_hasControllerPos = true;
+    m_ctrlHasGps = hasGps;
     emit controllerCoordinatesUpdated(lat, lon);
+    update();
+}
+
+void map_widget::setRadioMetrics(float rssi, float snr)
+{
+    m_rssi = rssi;
+    m_snr = snr;
+    m_hasRadioMetrics = true;
+    update();
+}
+
+void map_widget::setTelemetryStale(bool isStale, float staleSeconds)
+{
+    m_isTelemetryStale = isStale;
+    m_staleSeconds = staleSeconds;
+    update();
+}
+
+void map_widget::setUartConnected(bool connected)
+{
+    m_uartConnected = connected;
     update();
 }
 
@@ -615,50 +638,129 @@ void map_widget::drawHudOverlay(QPainter &painter)
     QFont hudFont("Consolas", 9);
     painter.setFont(hudFont);
 
-    // 1. Top-Left Telemetry Card
-    QRectF infoRect(10, 60, 260, 130);
-    painter.setBrush(QColor(14, 18, 24, 225));
-    painter.setPen(QPen(QColor(36, 52, 70), 1));
+    // 1. Top-Left Telemetry Card (Snug, dynamically proportioned to eliminate excess bottom space)
+    QRectF infoRect(12, 55, 320, 138);
+    painter.setBrush(QColor(13, 17, 23, 235));
+    painter.setPen(QPen(m_isTelemetryStale ? QColor(100, 35, 35) : QColor(36, 52, 70), 1));
     painter.drawRoundedRect(infoRect, 4, 4);
 
-    // Status beacon
-    painter.setBrush(QColor(0, 230, 118));
+    // Status beacon & Callsign
+    QColor beaconColor = m_isTelemetryStale
+        ? (m_pulseStep % 10 < 5 ? QColor(255, 60, 60) : QColor(140, 20, 20))
+        : QColor(0, 230, 118);
+    painter.setBrush(beaconColor);
     painter.setPen(Qt::NoPen);
-    painter.drawEllipse(QPointF(24, 76), 4, 4);
+    painter.drawEllipse(QPointF(26, 72), 4, 4);
 
-    painter.setPen(QColor(0, 230, 118));
-    painter.drawText(QPointF(36, 80), QString("UAV : %1").arg(m_planeName));
+    painter.setPen(m_isTelemetryStale ? QColor(255, 120, 120) : QColor(0, 230, 118));
+    painter.drawText(QPointF(38, 76), QString("UAV : %1").arg(m_planeName));
 
-    painter.setPen(QColor(160, 185, 210));
-    painter.drawText(QPointF(20, 98), QString("PLANE : %1°%2, %3°%4")
-                     .arg(qAbs(m_planeLat), 7, 'f', 4)
-                     .arg(m_planeLat >= 0 ? "N" : "S")
-                     .arg(qAbs(m_planeLon), 7, 'f', 4)
-                     .arg(m_planeLon >= 0 ? "E" : "W"));
-    painter.drawText(QPointF(20, 114), QString("ALT   : %1 m | HDG: %2° | %3 m/s")
-                     .arg(m_planeAltitude, 4, 'f', 0)
-                     .arg(static_cast<int>(m_planeHeading) % 360, 3, 10, QChar('0'))
-                     .arg(m_planeSpeed, 3, 'f', 0));
+    // STALE or LIVE badge in top-right of the card
+    if (m_isTelemetryStale) {
+        QRectF staleBadge(infoRect.right() - 105, infoRect.top() + 5, 98, 19);
+        painter.setBrush(QColor(140, 25, 25, 230));
+        painter.setPen(QPen(QColor(255, 68, 68), 1));
+        painter.drawRoundedRect(staleBadge, 3, 3);
+        painter.setPen(QColor(255, 220, 220));
+        painter.drawText(staleBadge, Qt::AlignCenter, QString("▲ STALE %1s").arg(m_staleSeconds, 0, 'f', 1));
+    } else {
+        QRectF liveBadge(infoRect.right() - 65, infoRect.top() + 5, 58, 19);
+        painter.setBrush(QColor(15, 45, 25, 230));
+        painter.setPen(QPen(QColor(0, 230, 118), 1));
+        painter.drawRoundedRect(liveBadge, 3, 3);
+        painter.setPen(QColor(0, 255, 170));
+        painter.drawText(liveBadge, Qt::AlignCenter, "● LIVE");
+    }
 
-    // Controller readout
-    painter.setPen(QColor(0, 229, 255));
-    painter.drawText(QPointF(20, 136), QString("CTRL  : %1°%2, %3°%4")
-                     .arg(qAbs(m_controllerLat), 7, 'f', 4)
-                     .arg(m_controllerLat >= 0 ? "N" : "S")
-                     .arg(qAbs(m_controllerLon), 7, 'f', 4)
-                     .arg(m_controllerLon >= 0 ? "E" : "W"));
+    // Row 1: PLANE COORDINATES
+    if (m_planeHasGps) {
+        painter.setPen(m_isTelemetryStale ? QColor(255, 179, 0) : QColor(160, 185, 210));
+        QString planePosStr = QString("PLANE : %1°%2, %3°%4%5")
+            .arg(qAbs(m_planeLat), 7, 'f', 4)
+            .arg(m_planeLat >= 0 ? "N" : "S")
+            .arg(qAbs(m_planeLon), 7, 'f', 4)
+            .arg(m_planeLon >= 0 ? "E" : "W")
+            .arg(m_isTelemetryStale ? " [STALE]" : "");
+        painter.drawText(QPointF(22, 94), planePosStr);
+    } else {
+        painter.setPen(QColor(255, 179, 0));
+        painter.drawText(QPointF(22, 94), "PLANE : N/A (AWAITING UART GPS)");
+    }
 
-    if (m_hasPlanePos && m_hasControllerPos) {
+    // Row 2: ALTITUDE, HEADING, SPEED
+    if (m_planeHasGps || !m_isTelemetryStale) {
+        painter.setPen(m_isTelemetryStale ? QColor(255, 179, 0) : QColor(160, 185, 210));
+        painter.drawText(QPointF(22, 111), QString("ALT   : %1 m | HDG: %2° | %3 m/s")
+                         .arg(m_planeAltitude, 4, 'f', 0)
+                         .arg(static_cast<int>(m_planeHeading) % 360, 3, 10, QChar('0'))
+                         .arg(m_planeSpeed, 3, 'f', 0));
+    } else {
+        painter.setPen(QColor(255, 179, 0));
+        painter.drawText(QPointF(22, 111), "ALT   : N/A | HDG: N/A | SPD: N/A");
+    }
+
+    // Row 3: CONTROLLER COORDINATES
+    if (m_ctrlHasGps) {
+        painter.setPen(m_isTelemetryStale ? QColor(255, 179, 0) : QColor(0, 229, 255));
+        QString ctrlPosStr = QString("CTRL  : %1°%2, %3°%4%5")
+            .arg(qAbs(m_controllerLat), 7, 'f', 4)
+            .arg(m_controllerLat >= 0 ? "N" : "S")
+            .arg(qAbs(m_controllerLon), 7, 'f', 4)
+            .arg(m_controllerLon >= 0 ? "E" : "W")
+            .arg(m_isTelemetryStale ? " [STALE]" : "");
+        painter.drawText(QPointF(22, 128), ctrlPosStr);
+    } else {
+        painter.setPen(QColor(255, 179, 0));
+        painter.drawText(QPointF(22, 128), "CTRL  : N/A (AWAITING UART GPS)");
+    }
+
+    // Row 4: LINE OF SIGHT LINK
+    if (m_planeHasGps && m_ctrlHasGps) {
         double distM = calculateDistanceMeters(m_controllerLat, m_controllerLon, m_planeLat, m_planeLon);
         double azDeg = calculateBearingDeg(m_controllerLat, m_controllerLon, m_planeLat, m_planeLon);
         QString distStr = (distM >= 1000.0) ? QString("%1 km").arg(distM / 1000.0, 0, 'f', 2) : QString("%1 m").arg(qRound(distM));
-        painter.drawText(QPointF(20, 152), QString("LINK  : RANGE %1 | AZ %2°")
+        painter.setPen(m_isTelemetryStale ? QColor(255, 179, 0) : QColor(130, 185, 225));
+        painter.drawText(QPointF(22, 145), QString("LINK  : RANGE %1 | AZ %2°%3")
                          .arg(distStr)
-                         .arg(static_cast<int>(azDeg), 3, 10, QChar('0')));
+                         .arg(static_cast<int>(azDeg), 3, 10, QChar('0'))
+                         .arg(m_isTelemetryStale ? " [STALE]" : ""));
+    } else {
+        painter.setPen(QColor(255, 179, 0));
+        painter.drawText(QPointF(22, 145), "LINK  : N/A (AWAITING GPS FIX)");
     }
 
-    painter.setPen(QColor(120, 145, 170));
-    painter.drawText(QPointF(20, 174), QString("STATUS: GPS LOCKED // RADIO ONLINE"));
+    // Row 5: RADIO METRICS (RSSI / SNR)
+    if (m_hasRadioMetrics) {
+        if (m_isTelemetryStale) {
+            painter.setPen(QColor(255, 179, 0));
+            painter.drawText(QPointF(22, 162),
+                QString("RADIO : RSSI %1 dBm | SNR %2 dB [STALE]")
+                    .arg(m_rssi, 0, 'f', 1)
+                    .arg(m_snr, 0, 'f', 1));
+        } else {
+            painter.setPen(QColor(0, 229, 255));
+            painter.drawText(QPointF(22, 162),
+                QString("RADIO : RSSI %1 dBm | SNR %2 dB")
+                    .arg(m_rssi, 0, 'f', 1)
+                    .arg(m_snr, 0, 'f', 1));
+        }
+    } else {
+        painter.setPen(QColor(255, 179, 0));
+        painter.drawText(QPointF(22, 162), "RADIO : N/A (NO RF PACKET) [STALE]");
+    }
+
+    // Row 6: STATUS LINE
+    if (!m_uartConnected) {
+        painter.setPen(QColor(255, 82, 82));
+        painter.drawText(QPointF(22, 179), "STATUS: UART DISCONNECTED (NO PORT OPEN)");
+    } else if (m_isTelemetryStale) {
+        painter.setPen(QColor(255, 82, 82));
+        painter.drawText(QPointF(22, 179),
+            QString("STATUS: LINK STALE (NO UART DATA: %1s)").arg(m_staleSeconds, 0, 'f', 1));
+    } else {
+        painter.setPen(QColor(0, 230, 118));
+        painter.drawText(QPointF(22, 179), "STATUS: TELEMETRY STREAM ACTIVE");
+    }
 
     // 2. Bottom-Left Cursor Coordinates
     QRectF cursorRect(10, height() - 32, 270, 24);

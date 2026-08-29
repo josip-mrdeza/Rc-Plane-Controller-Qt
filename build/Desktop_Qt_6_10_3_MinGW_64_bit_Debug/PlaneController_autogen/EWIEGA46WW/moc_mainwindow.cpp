@@ -42,7 +42,22 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         "MainWindow",
         "print",
         "",
-        "showCoordinateDialog"
+        "showCoordinateDialog",
+        "onPlaneNameReceived",
+        "name",
+        "onPlaneGpsReceived",
+        "lat",
+        "lon",
+        "alt",
+        "onControllerGpsReceived",
+        "onControllerMetricsReceived",
+        "rssi",
+        "snr",
+        "onRadioMetricsReceived",
+        "onTelemetryPacketReceived",
+        "onControllerConnectClicked",
+        "onControllerCenterClicked",
+        "refreshSerialPorts"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -50,6 +65,34 @@ template <> constexpr inline auto MainWindow::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SignalData<QString()>(1, 2, QMC::AccessPublic, QMetaType::QString),
         // Slot 'showCoordinateDialog'
         QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'onPlaneNameReceived'
+        QtMocHelpers::SlotData<void(const QString &)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 5 },
+        }}),
+        // Slot 'onPlaneGpsReceived'
+        QtMocHelpers::SlotData<void(double, double, double)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 7 }, { QMetaType::Double, 8 }, { QMetaType::Double, 9 },
+        }}),
+        // Slot 'onControllerGpsReceived'
+        QtMocHelpers::SlotData<void(double, double, double)>(10, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 7 }, { QMetaType::Double, 8 }, { QMetaType::Double, 9 },
+        }}),
+        // Slot 'onControllerMetricsReceived'
+        QtMocHelpers::SlotData<void(float, float)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Float, 12 }, { QMetaType::Float, 13 },
+        }}),
+        // Slot 'onRadioMetricsReceived'
+        QtMocHelpers::SlotData<void(float, float)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Float, 12 }, { QMetaType::Float, 13 },
+        }}),
+        // Slot 'onTelemetryPacketReceived'
+        QtMocHelpers::SlotData<void()>(15, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'onControllerConnectClicked'
+        QtMocHelpers::SlotData<void()>(16, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'onControllerCenterClicked'
+        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'refreshSerialPorts'
+        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -76,6 +119,15 @@ void MainWindow::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 0: { QString _r = _t->print();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
         case 1: _t->showCoordinateDialog(); break;
+        case 2: _t->onPlaneNameReceived((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 3: _t->onPlaneGpsReceived((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3]))); break;
+        case 4: _t->onControllerGpsReceived((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3]))); break;
+        case 5: _t->onControllerMetricsReceived((*reinterpret_cast<std::add_pointer_t<float>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<float>>(_a[2]))); break;
+        case 6: _t->onRadioMetricsReceived((*reinterpret_cast<std::add_pointer_t<float>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<float>>(_a[2]))); break;
+        case 7: _t->onTelemetryPacketReceived(); break;
+        case 8: _t->onControllerConnectClicked(); break;
+        case 9: _t->onControllerCenterClicked(); break;
+        case 10: _t->refreshSerialPorts(); break;
         default: ;
         }
     }
@@ -104,14 +156,14 @@ int MainWindow::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 2)
+        if (_id < 11)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 11;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 2)
+        if (_id < 11)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 2;
+        _id -= 11;
     }
     return _id;
 }

@@ -63,11 +63,6 @@ int LocationDialog::zoomLevel() const
     return ui->zoomSpinBox->value();
 }
 
-bool LocationDialog::isSimulationEnabled() const
-{
-    return ui->simCheckBox->isChecked();
-}
-
 void LocationDialog::setCoordinates(double lat, double lon, double alt, int zoom)
 {
     ui->latSpinBox->setValue(lat);
@@ -100,13 +95,11 @@ void LocationDialog::loadSettings()
     double lon = settings.value("coords/lon", 15.9819).toDouble();
     double alt = settings.value("coords/alt", 150.0).toDouble();
     int zoom = settings.value("coords/zoom", 14).toInt();
-    bool sim = settings.value("coords/sim", true).toBool();
 
     ui->latSpinBox->setValue(lat);
     ui->lonSpinBox->setValue(lon);
     ui->altSpinBox->setValue(alt);
     ui->zoomSpinBox->setValue(zoom);
-    ui->simCheckBox->setChecked(sim);
 }
 
 void LocationDialog::saveSettings()
@@ -116,5 +109,4 @@ void LocationDialog::saveSettings()
     settings.setValue("coords/lon", ui->lonSpinBox->value());
     settings.setValue("coords/alt", ui->altSpinBox->value());
     settings.setValue("coords/zoom", ui->zoomSpinBox->value());
-    settings.setValue("coords/sim", ui->simCheckBox->isChecked());
 }

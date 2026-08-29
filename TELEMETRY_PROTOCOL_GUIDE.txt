@@ -1,0 +1,152 @@
+================================================================================
+TACTICAL UAV GROUND CONTROL STATION (PlaneController)
+UART TELEMETRY PROTOCOL SPECIFICATION & INTEGRATION GUIDE
+================================================================================
+
+1. SERIAL HARDWARE & FRAMING SPECIFICATIONS
+--------------------------------------------------------------------------------
+- Baud Rate:      115200 bps
+- Data Bits:      8
+- Parity:         None (No parity)
+- Stop Bits:      1
+- Flow Control:   None
+- Line Ending:    CRLF (\r\n) or LF (\n)
+- Encoding:       ASCII string
+
+Each telemetry packet is transmitted as a single line of ASCII text containing
+tokens separated by semicolons (;) and terminated by a newline (\r\n).
+Tokens can arrive in any order. The parser extracts all known tokens in each line.
+
+
+2. COMPLETE FIELD REFERENCE TABLE
+--------------------------------------------------------------------------------
+Prefix / Token  | Description                 | Unit   | UI Destination
+----------------+-----------------------------+--------+-----------------------------------
+id<str>         | Plane Callsign / Name       | text   | Map HUD Header, Left Callsign Bar
+nm<str>         | (Alternative for id)        | text   | Map HUD Header, Left Callsign Bar
+name:<str>      | (Alternative for id)        | text   | Map HUD Header, Left Callsign Bar
+----------------+-----------------------------+--------+-----------------------------------
+lt<float>       | Aircraft GPS Latitude       | deg    | Map Plane Marker, Map HUD Line 1
+lo<float>       | Aircraft GPS Longitude      | deg    | Map Plane Marker, Map HUD Line 1
+al<float>       | Aircraft Altitude           | m MSL  | Map HUD Line 2, Left ENVIRONMENT
+sa<int>         | GPS Satellites in view      | count  | GPS fix indicator
+----------------+-----------------------------+--------+-----------------------------------
+vx<float>       | Velocity X (East / Forward) | m/s    | Left VELOCITY (X), Speed Calc
+vy<float>       | Velocity Y (North / Right)  | m/s    | Left VELOCITY (Y), Speed Calc
+vz<float>       | Velocity Z (Vertical Down)  | m/s    | Left VELOCITY (Z), Speed Calc
+* Note: Plane Speed on Map HUD is automatically computed as: sqrt(vx^2 + vy^2 + vz^2)
+----------------+-----------------------------+--------+-----------------------------------
+ax<float>       | Accelerometer X             | m/s²   | Left ACCELERATION (X)
+ay<float>       | Accelerometer Y             | m/s²   | Left ACCELERATION (Y)
+az<float>       | Accelerometer Z             | m/s²   | Left ACCELERATION (Z)
+----------------+-----------------------------+--------+-----------------------------------
+gx<float>       | Gyroscope Roll rate / angle | deg    | Left GYROSCOPE (X), 3D Attitude
+gy<float>       | Gyroscope Pitch rate / angle| deg    | Left GYROSCOPE (Y), 3D Attitude
+gz<float>       | Gyroscope Yaw rate / angle  | deg    | Left GYROSCOPE (Z), Map Heading
+rz<float>       | (Alternative for Yaw)       | deg    | Left GYROSCOPE (Z), Map Heading
+hd<float>       | (Explicit Compass Heading)  | deg    | Map Plane Vector & HUD Line 2
+----------------+-----------------------------+--------+-----------------------------------
+tm<float>       | Temperature                 | °C     | Left ENVIRONMENT (Temp)
+pr<float>       | Barometric Air Pressure     | bar    | Left ENVIRONMENT (Pressure)
+----------------+-----------------------------+--------+-----------------------------------
+vb<float>       | Battery Voltage             | Volts  | Left BATTERY POWER (Vbat)
+ib<float>       | Battery Current Draw        | Amps   | Left BATTERY POWER (Ibat, Power)
+vs<float>       | Solar Cell Voltage          | Volts  | Left SOLAR POWER (Vsolar)
+is<float>       | Solar Cell Current          | Amps   | Left SOLAR POWER (Isolar, Power)
+----------------+-----------------------------+--------+-----------------------------------
+clt<float>      | Controller/Operator Latitude| deg    | Map Cyan Marker, Controller Tab
+clo<float>      | Controller/Operator Longitud| deg    | Map Cyan Marker, Controller Tab
+cal<float>      | Controller/Operator Altitude| m MSL  | Map HUD Line 3, Controller Tab
+----------------+-----------------------------+--------+-----------------------------------
+rs<float>       | LoRa Radio RSSI             | dBm    | Map HUD Line 5, Controller Tab
+sn<float>       | LoRa Radio SNR              | dB     | Map HUD Line 5, Controller Tab
+rssi:<float>    | (Alternative for rs)        | dBm    | Map HUD Line 5, Controller Tab
+snr:<float>     | (Alternative for sn)        | dB     | Map HUD Line 5, Controller Tab
+----------------+-----------------------------+--------+-----------------------------------
+
+
+3. CONTROLLER & OPERATOR LOCATION TRACKING
+--------------------------------------------------------------------------------
+The Ground Station (Operator) location can be provided in two ways:
+  Method A: In the same UART telemetry stream using tokens:
+            clt<latitude>;clo<longitude>;cal<altitude>;
+  Method B: Through a secondary serial port selected on Tab 2 ("Controller data").
+
+When both Aircraft GPS (lt/lo) and Controller GPS (clt/clo) are received:
+- The map automatically draws a dashed cyan Line-of-Sight (LOS) link between you and the plane.
+- The map HUD displays:
+    LOS : RANGE 1.45 km | AZ 042°
+- Tab 2 displays the exact range, antenna azimuth bearing, and cardinal direction (e.g. "042° (NE)")
+  needed to point directional tracking antennas.
+
+
+4. RADIO LINK & STALE STATE DETECTION
+--------------------------------------------------------------------------------
+- Telemetry Timeout: If no new packet is received within 1500 ms (1.5 seconds):
+  * The map HUD displays a pulsing warning badge: [▲ STALE X.Xs]
+  * The status line turns red: STATUS: LINK STALE (NO UART DATA: X.Xs)
+  * The left panel callsign turns red: CALLSIGN: <NAME> [STALE X.Xs]
+  * Left telemetry indicators turn yellow/amber (#ffb300) with warning borders.
+- If UART port is not open:
+  * Status reads: STATUS: UART DISCONNECTED (NO PORT OPEN)
+  * Unpopulated fields display: N/A
+
+
+5. CONCRETE PACKET EXAMPLES
+--------------------------------------------------------------------------------
+
+Example 1: Full Aircraft Flight Telemetry Packet (Standard Rate: 10 Hz - 20 Hz)
+--------------------------------------------------------------------------------
+idSkyRanger;lt45.815024;lo15.981940;al185.4;sa12;vx18.50;vy3.20;vz-0.40;ax0.15;ay-0.08;az9.81;gx1.2;gy-0.5;gz45.0;tm24.5;pr1.01;vb15.82;ib4.35;vs19.20;is1.10;rs-68.0;sn10.2;\r\n
+
+Result in App:
+  - Callsign:         "SKYRANGER" [LIVE]
+  - Map Location:     45.8150°N, 15.9819°E
+  - Map Altitude:     185 m MSL
+  - Map Heading:      045°
+  - Map Speed:        18.8 m/s (~67.6 km/h)
+  - Left Panels:      Accel X: +0.15, Y: -0.08, Z: +9.81
+                      Velocity X: 18.50, Y: 3.20, Z: -0.40
+                      Gyro X: +1.2°, Y: -0.5°, Z: +45.0°
+                      Temp: 24.5 °C, Alt: 185.4 m, Press: 1.01 bar
+                      Vbat: 15.820 V, Ibat: 4.350 A, Pbat: 68.82 W
+                      Vsolar: 19.200 V, Isolar: 1.100 A, Psolar: 21.12 W
+  - Radio Link:       RSSI -68.0 dBm | SNR 10.2 dB
+
+
+Example 2: Ground Controller (Operator) GPS Packet (Sent by GCS GPS or Handheld)
+--------------------------------------------------------------------------------
+clt45.814200;clo15.980500;cal140.0;rs-68.0;sn10.2;\r\n
+
+Result in App:
+  - Cyan diamond operator marker placed at 45.8142°N, 15.9805°E.
+  - Automatic Line-of-Sight vector drawn between operator and plane.
+  - Antenna azimuth and slant range computed dynamically.
+
+
+Example 3: STM32 Firmware C Implementation (DX-LR30 / UART Driver)
+--------------------------------------------------------------------------------
+char tx_buffer[256];
+snprintf(tx_buffer, sizeof(tx_buffer),
+    "id%s;"
+    "lt%f;lo%f;al%.1f;sa%d;"
+    "vx%.2f;vy%.2f;vz%.2f;"
+    "ax%.2f;ay%.2f;az%.2f;"
+    "gx%.2f;gy%.2f;gz%.2f;"
+    "tm%.1f;pr%.2f;"
+    "vb%.3f;ib%.3f;"
+    "vs%.3f;is%.3f;"
+    "rs%.1f;sn%.1f;\r\n",
+    "Falcon-1",
+    gps.latitude, gps.longitude, gps.altitude, gps.satellites,
+    vel.x, vel.y, vel.z,
+    accel.x, accel.y, accel.z,
+    gyro.roll, gyro.pitch, gyro.yaw,
+    sensor.temperature, sensor.pressure_bar,
+    battery.voltage, battery.current,
+    solar.voltage, solar.current,
+    lora.last_rssi, lora.last_snr
+);
+
+HAL_UART_Transmit(&huart1, (uint8_t*)tx_buffer, strlen(tx_buffer), 100);
+================================================================================

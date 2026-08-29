@@ -11,7 +11,6 @@
 
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
-#include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QDoubleSpinBox>
@@ -44,7 +43,6 @@ public:
     QDoubleSpinBox *altSpinBox;
     QLabel *zoomLabel;
     QSpinBox *zoomSpinBox;
-    QCheckBox *simCheckBox;
     QSpacerItem *verticalSpacer;
     QHBoxLayout *buttonLayout;
     QPushButton *cancelButton;
@@ -227,12 +225,6 @@ public:
 
         verticalLayout->addWidget(coordsGroup);
 
-        simCheckBox = new QCheckBox(location_dialog);
-        simCheckBox->setObjectName("simCheckBox");
-        simCheckBox->setChecked(true);
-
-        verticalLayout->addWidget(simCheckBox);
-
         verticalSpacer = new QSpacerItem(20, 10, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
 
         verticalLayout->addItem(verticalSpacer);
@@ -268,7 +260,6 @@ public:
         lonLabel->setText(QCoreApplication::translate("location_dialog", "LONGITUDE (\302\260E/W):", nullptr));
         altLabel->setText(QCoreApplication::translate("location_dialog", "ALTITUDE (m MSL):", nullptr));
         zoomLabel->setText(QCoreApplication::translate("location_dialog", "INITIAL ZOOM LEVEL:", nullptr));
-        simCheckBox->setText(QCoreApplication::translate("location_dialog", "ENABLE DEMO FLIGHT TELEMETRY (SIMULATION)", nullptr));
         cancelButton->setText(QCoreApplication::translate("location_dialog", "CANCEL", nullptr));
         acceptButton->setText(QCoreApplication::translate("location_dialog", "ENGAGE COORDINATES", nullptr));
     } // retranslateUi

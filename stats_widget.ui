@@ -7,19 +7,25 @@
     <x>0</x>
     <y>0</y>
     <width>330</width>
-    <height>400</height>
+    <height>485</height>
    </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+    <horstretch>0</horstretch>
+    <verstretch>1</verstretch>
+   </sizepolicy>
   </property>
   <property name="minimumSize">
    <size>
-    <width>330</width>
-    <height>400</height>
+    <width>324</width>
+    <height>465</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
     <width>330</width>
-    <height>410</height>
+    <height>500</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -27,9 +33,16 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QFrame#stats_widget {
-    background-color: #0c1015;
-    border: 1px solid #202c3c;
+    background-color: transparent;
+    border: none;
+}
+QFrame.categoryBox {
+    background-color: #0c1016;
+    border: 1px solid #1c2738;
     border-radius: 4px;
+}
+QFrame.categoryBox:hover {
+    border: 1px solid #283a50;
 }
 QLabel.sectionHeader {
     color: #00e676;
@@ -45,9 +58,8 @@ QLabel.fieldBox {
     border: 1px solid #1c2736;
     border-radius: 3px;
     font-family: 'Consolas', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
-    padding: 3px 2px;
 }
 QLabel.fieldBox:hover {
     border: 1px solid #00e676;
@@ -56,31 +68,38 @@ QLabel.fieldBox:hover {
   </property>
   <layout class="QVBoxLayout" name="mainLayout">
    <property name="spacing">
-    <number>4</number>
+    <number>5</number>
    </property>
    <property name="leftMargin">
-    <number>8</number>
+    <number>2</number>
    </property>
    <property name="topMargin">
-    <number>6</number>
+    <number>2</number>
    </property>
    <property name="rightMargin">
-    <number>8</number>
+    <number>2</number>
    </property>
    <property name="bottomMargin">
-    <number>6</number>
+    <number>2</number>
    </property>
-   <!-- CALLSIGN BADGE -->
+
+   <!-- CALLSIGN BADGE (COMPACT HEADER) -->
    <item>
     <widget class="QLabel" name="plane_callsign_label">
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>28</height>
+       <height>25</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>25</height>
       </size>
      </property>
      <property name="styleSheet">
-      <string notr="true">background-color: #141b24; color: #ff9100; border: 1px solid #283749; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold; padding: 4px;</string>
+      <string notr="true">background-color: #141b24; color: #ff9100; border: 1px solid #283749; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold; padding: 2px 4px;</string>
      </property>
      <property name="text">
       <string>CALLSIGN: UNKNOWN</string>
@@ -90,460 +109,641 @@ QLabel.fieldBox:hover {
      </property>
     </widget>
    </item>
-   <!-- SECTION 1: ACCELERATION -->
+
+   <!-- CATEGORY 1: ACCELERATION BORDER BOX -->
    <item>
-    <widget class="QLabel" name="hdr_accel">
-     <property name="text">
-      <string>// ACCELERATION (m/s²)</string>
+    <widget class="QFrame" name="box_accel">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
      </property>
      <property name="class" stdset="0">
-      <string>sectionHeader</string>
+      <string>categoryBox</string>
      </property>
+     <layout class="QVBoxLayout" name="box_accel_layout">
+      <property name="spacing">
+       <number>3</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>5</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>5</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdr_accel">
+        <property name="text">
+         <string>// ACCELERATION (m/s²)</string>
+        </property>
+        <property name="class" stdset="0">
+         <string>sectionHeader</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layout_accel">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="accel_x">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>X: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="accel_y">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Y: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="accel_z">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Z: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="layout_accel">
-     <property name="spacing">
-      <number>4</number>
-     </property>
-     <item>
-      <widget class="QLabel" name="accel_x">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>X: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="accel_y">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>Y: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="accel_z">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>Z: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </item>
 
-   <!-- SECTION 2: VELOCITY -->
+   <!-- CATEGORY 2: VELOCITY BORDER BOX -->
    <item>
-    <widget class="QLabel" name="hdr_speed">
-     <property name="text">
-      <string>// VELOCITY (m/s)</string>
+    <widget class="QFrame" name="box_vel">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
      </property>
      <property name="class" stdset="0">
-      <string>sectionHeader</string>
+      <string>categoryBox</string>
      </property>
+     <layout class="QVBoxLayout" name="box_vel_layout">
+      <property name="spacing">
+       <number>3</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>5</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>5</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdr_speed">
+        <property name="text">
+         <string>// VELOCITY (m/s)</string>
+        </property>
+        <property name="class" stdset="0">
+         <string>sectionHeader</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layout_speed">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="speed_x">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>X: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="speed_y">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Y: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="speed_z">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Z: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="layout_speed">
-     <property name="spacing">
-      <number>4</number>
-     </property>
-     <item>
-      <widget class="QLabel" name="speed_x">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>X: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="speed_y">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>Y: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="speed_z">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>Z: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </item>
 
-   <!-- SECTION 3: GYROSCOPE -->
+   <!-- CATEGORY 3: GYROSCOPE BORDER BOX -->
    <item>
-    <widget class="QLabel" name="hdr_gyro">
-     <property name="text">
-      <string>// GYROSCOPE (deg)</string>
+    <widget class="QFrame" name="box_gyro">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
      </property>
      <property name="class" stdset="0">
-      <string>sectionHeader</string>
+      <string>categoryBox</string>
      </property>
+     <layout class="QVBoxLayout" name="box_gyro_layout">
+      <property name="spacing">
+       <number>3</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>5</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>5</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdr_gyro">
+        <property name="text">
+         <string>// GYROSCOPE (deg)</string>
+        </property>
+        <property name="class" stdset="0">
+         <string>sectionHeader</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layout_gyro">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="gyro_x">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>X: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="gyro_y">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Y: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="gyro_z">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Z: N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="layout_gyro">
-     <property name="spacing">
-      <number>4</number>
-     </property>
-     <item>
-      <widget class="QLabel" name="gyro_x">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>X: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="gyro_y">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>Y: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="gyro_z">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>Z: 0.00</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </item>
 
-   <!-- SECTION 4: ENVIRONMENT -->
+   <!-- CATEGORY 4: ENVIRONMENT BORDER BOX -->
    <item>
-    <widget class="QLabel" name="hdr_env">
-     <property name="text">
-      <string>// ENVIRONMENT</string>
+    <widget class="QFrame" name="box_env">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
      </property>
      <property name="class" stdset="0">
-      <string>sectionHeader</string>
+      <string>categoryBox</string>
      </property>
+     <layout class="QVBoxLayout" name="box_env_layout">
+      <property name="spacing">
+       <number>3</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>5</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>5</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdr_env">
+        <property name="text">
+         <string>// ENVIRONMENT</string>
+        </property>
+        <property name="class" stdset="0">
+         <string>sectionHeader</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layout_env">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="temp_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="alt_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="press_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="layout_env">
-     <property name="spacing">
-      <number>4</number>
-     </property>
-     <item>
-      <widget class="QLabel" name="temp_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>0.00 °C</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="alt_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>0.00 m</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="press_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>0.00 bar</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </item>
 
-   <!-- SECTION 5: BATTERY POWER -->
+   <!-- CATEGORY 5: BATTERY POWER BORDER BOX -->
    <item>
-    <widget class="QLabel" name="hdr_bat">
-     <property name="text">
-      <string>// BATTERY POWER</string>
+    <widget class="QFrame" name="box_bat">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
      </property>
      <property name="class" stdset="0">
-      <string>sectionHeader</string>
+      <string>categoryBox</string>
      </property>
+     <layout class="QVBoxLayout" name="box_bat_layout">
+      <property name="spacing">
+       <number>3</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>5</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>5</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdr_bat">
+        <property name="text">
+         <string>// BATTERY POWER</string>
+        </property>
+        <property name="class" stdset="0">
+         <string>sectionHeader</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layout_bat">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="vbat_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="ibat_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="pbat_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="layout_bat">
-     <property name="spacing">
-      <number>4</number>
-     </property>
-     <item>
-      <widget class="QLabel" name="vbat_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>14.800 V</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="ibat_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>1.000 A</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="pbat_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>14.80 W</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </item>
 
-   <!-- SECTION 6: SOLAR POWER -->
+   <!-- CATEGORY 6: SOLAR POWER BORDER BOX -->
    <item>
-    <widget class="QLabel" name="hdr_solar">
-     <property name="text">
-      <string>// SOLAR POWER</string>
+    <widget class="QFrame" name="box_solar">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
      </property>
      <property name="class" stdset="0">
-      <string>sectionHeader</string>
+      <string>categoryBox</string>
      </property>
+     <layout class="QVBoxLayout" name="box_solar_layout">
+      <property name="spacing">
+       <number>3</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>5</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>5</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdr_solar">
+        <property name="text">
+         <string>// SOLAR POWER</string>
+        </property>
+        <property name="class" stdset="0">
+         <string>sectionHeader</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layout_solar">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="vsolar_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="isolar_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="psolar_val">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>N/A</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignCenter</set>
+          </property>
+          <property name="class" stdset="0">
+           <string>fieldBox</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
-   </item>
-   <item>
-    <layout class="QHBoxLayout" name="layout_solar">
-     <property name="spacing">
-      <number>4</number>
-     </property>
-     <item>
-      <widget class="QLabel" name="vsolar_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>11.900 V</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="isolar_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>1.563 A</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="psolar_val">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>26</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>18.60 W</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignCenter</set>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldBox</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
    </item>
   </layout>
  </widget>

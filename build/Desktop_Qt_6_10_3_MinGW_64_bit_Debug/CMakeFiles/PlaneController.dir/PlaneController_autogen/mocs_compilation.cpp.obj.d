@@ -405,6 +405,8 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_mainwindow.cpp \
  C:/QtProjects/PlaneController/mainwindow.h \
  C:/QtProjects/PlaneController/plane_packet.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmainwindow.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
@@ -498,13 +500,8 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible_base.h \
  C:/QtProjects/PlaneController/uart_mcu_comms.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFuture \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtsan_impl.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qresultstore.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QThreadPool \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthread.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/future \
@@ -515,13 +512,10 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_futex.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_thread.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qrunnable.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qexception.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpromise.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/QSerialPort \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QQueue \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qqueue.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtConcurrent/QtConcurrent \
@@ -557,6 +551,7 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qapplicationstatic.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMutex \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtsan_impl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydata.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydataops.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydatapointer.h \
@@ -663,6 +658,14 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qflags.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qforeach.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionpointer.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qresultstore.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qexception.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpromise.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuturesynchronizer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
@@ -865,7 +868,6 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlatin1stringmatcher.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstdlibdetection.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstorageinfo.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringalgorithms.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringbuilder.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter.h \
@@ -891,7 +893,6 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtextboundaryfinder.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtextstream.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthread.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadstorage.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimeline.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimer.h \
@@ -979,7 +980,6 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
  C:/QtProjects/PlaneController/tile_fetcher.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpixmap.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkAccessManager \

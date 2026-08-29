@@ -26,7 +26,6 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDir \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFlags \
-	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFuture \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QHash \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QIODevice \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QList \
@@ -45,6 +44,7 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSizeF \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QStringList \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QThreadPool \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QUrl \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVariant \

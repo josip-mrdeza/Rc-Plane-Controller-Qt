@@ -22,11 +22,18 @@ public:
     float capacity_spent_Joules_eq_solar = 0;
 
     void setPlaneName(const QString &name);
+    void setTelemetryStale(bool isStale, float staleSeconds = 0.0f);
     void setPhysicalData(const plane_packet_physical *part1);
     void setElectricalData(const plane_packet_electrical *part2);
 
 private:
     Ui::stats_widget *ui;
+    QString m_currentPlaneName = "UNKNOWN";
+    bool m_isStale = true;
+    bool m_hasPhysicalData = false;
+    bool m_hasElectricalData = false;
+
+    void applyFieldStyles();
 };
 
 #endif // STATS_WIDGET_H

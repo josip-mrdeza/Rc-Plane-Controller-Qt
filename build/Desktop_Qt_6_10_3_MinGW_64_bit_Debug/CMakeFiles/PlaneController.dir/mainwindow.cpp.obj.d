@@ -2,10 +2,9 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:\QtProjects\PlaneController\mainwindow.cpp \
  C:\QtProjects\PlaneController\mainwindow.h \
  C:\QtProjects\PlaneController\plane_packet.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmainwindow.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiglobal.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qchar.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qglobal.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/type_traits \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h \
@@ -153,14 +152,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtresource.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qttranslation.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qversiontagging.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtgui-config.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiexports.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgets-config.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgetsexports.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qnamespace.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcompare.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstdlibdetection.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcomparehelpers.h \
@@ -191,14 +182,23 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/vector.tcc \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/array \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/compare \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringview.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qbytearray.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qrefcount.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qnamespace.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtmetamacros.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs_impl.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionaltools_impl.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/memory \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_raw_storage_iter.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/align.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/unique_ptr.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydata.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpair.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/string.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/string_s.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydatapointer.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydataops.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcontainertools_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxptype_traits.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q23type_traits.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstring \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iterator \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stream_iterator.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iosfwd \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stringfwd.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/postypes.h \
@@ -209,8 +209,17 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/_mingw_stat64.h \
  C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/swprintf.inl \
  C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/wchar_s.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_base.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocated_ptr.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/streambuf_iterator.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/streambuf \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/clocale \
+ C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/locale.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/stdio.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/stdio_s.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cctype \
+ C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/ctype.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/atomicity.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h \
@@ -228,40 +237,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/pthread_compat.h \
  C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/pthread_unistd.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/atomic_word.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/concurrence.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_atomic.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward/auto_ptr.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs_win.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qchar.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringview.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qbytearray.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qrefcount.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydata.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpair.h \
- C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/string.h \
- C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/string_s.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydatapointer.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydataops.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcontainertools_impl.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxptype_traits.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q23type_traits.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstring \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iterator \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stream_iterator.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/streambuf_iterator.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/streambuf \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/clocale \
- C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/locale.h \
- C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/stdio.h \
- C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/sec_api/stdio_s.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cctype \
- C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/ctype.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/string \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/char_traits.h \
@@ -280,6 +255,17 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/stdexcept \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/streambuf.tcc \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/memory \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_raw_storage_iter.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/align.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/unique_ptr.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_base.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocated_ptr.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/concurrence.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/shared_ptr_atomic.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward/auto_ptr.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20functional.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20memory.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q17memory.h \
@@ -295,8 +281,24 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qutf8stringview.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringtokenizer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringbuilder.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter_base.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmainwindow.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiglobal.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtgui-config.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiexports.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgets-config.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgetsexports.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionaltools_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs_win.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlist.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qhashfunctions.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric \
@@ -482,13 +484,8 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible_base.h \
  C:\QtProjects\PlaneController\uart_mcu_comms.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFuture \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtsan_impl.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qresultstore.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QThreadPool \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthread.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/future \
@@ -499,13 +496,10 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_futex.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/std_thread.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qrunnable.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qexception.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpromise.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/QSerialPort \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QQueue \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qqueue.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtConcurrent/QtConcurrent \
@@ -541,6 +535,7 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qapplicationstatic.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMutex \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtsan_impl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydata.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydataops.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qarraydatapointer.h \
@@ -648,6 +643,14 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qflags.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qforeach.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionpointer.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmutex.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qresultstore.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qexception.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpromise.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfutureinterface.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuturesynchronizer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfuture.h \
@@ -850,7 +853,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlatin1stringmatcher.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstdlibdetection.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstorageinfo.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringalgorithms.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringbuilder.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter.h \
@@ -876,7 +878,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtextboundaryfinder.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtextstream.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthread.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadpool.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qthreadstorage.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimeline.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimer.h \
@@ -956,6 +957,16 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaction.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QApplication \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qapplication.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QComboBox \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qcombobox.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QGridLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QLabel \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
@@ -964,6 +975,9 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMenuBar \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenubar.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenu.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QPushButton \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qpushbutton.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractbutton.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QSpacerItem \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QStatusBar \
@@ -971,11 +985,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QTabWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QVBoxLayout \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayout.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
  C:/QtProjects/PlaneController/extra_stats_widget.h \
@@ -991,7 +1000,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
  C:/QtProjects/PlaneController/tile_fetcher.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpixmap.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkAccessManager \
@@ -1053,4 +1061,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/QtProjects/PlaneController/plane_packet.h \
  C:\QtProjects\PlaneController\location_dialog.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/QSerialPortInfo \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportinfo.h

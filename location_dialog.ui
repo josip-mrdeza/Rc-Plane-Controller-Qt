@@ -255,16 +255,7 @@ QCheckBox::indicator:unchecked {
      </layout>
     </widget>
    </item>
-   <item>
-    <widget class="QCheckBox" name="simCheckBox">
-     <property name="text">
-      <string>ENABLE DEMO FLIGHT TELEMETRY (SIMULATION)</string>
-     </property>
-     <property name="checked">
-      <bool>true</bool>
-     </property>
-    </widget>
-   </item>
+
    <item>
     <spacer name="verticalSpacer">
      <property name="orientation">

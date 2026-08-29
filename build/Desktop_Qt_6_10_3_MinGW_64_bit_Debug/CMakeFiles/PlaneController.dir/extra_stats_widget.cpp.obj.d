@@ -415,4 +415,6 @@ CMakeFiles/PlaneController.dir/extra_stats_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QLabel \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QVBoxLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h
