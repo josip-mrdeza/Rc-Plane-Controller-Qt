@@ -1,6 +1,5 @@
 #include "map_widget.h"
 #include "ui_map_widget.h"
-#include "location_dialog.h"
 #include <QPainter>
 #include <QPainterPath>
 #include <QtMath>
@@ -18,14 +17,13 @@ map_widget::map_widget(QWidget *parent)
     setMouseTracking(true);
 
     // Ensure map_menu starts hidden
-    ui->map_menu->close();
+    ui->map_menu->hide();
 
-    // Hook up control bar buttons
+    // Hook HUD buttons
     connect(ui->zoomInBtn, &QPushButton::clicked, this, &map_widget::zoomIn);
     connect(ui->zoomOutBtn, &QPushButton::clicked, this, &map_widget::zoomOut);
     connect(ui->centerPlaneBtn, &QPushButton::clicked, this, &map_widget::centerOnPlane);
     connect(ui->layerToggleBtn, &QPushButton::clicked, this, &map_widget::cycleMapLayer);
-    connect(ui->setCoordsBtn, &QPushButton::clicked, this, &map_widget::openCoordinateDialog);
     connect(ui->clearWpBtn, &QPushButton::clicked, this, &map_widget::clearWaypoints);
 
     // Hook up map_menu signals
@@ -220,11 +218,6 @@ void map_widget::cycleMapLayer()
     m_tileFetcher->setLayer(nextLayer);
     ui->layerToggleBtn->setText(label);
     update();
-}
-
-void map_widget::openCoordinateDialog()
-{
-    emit coordinateDialogRequested();
 }
 
 void map_widget::onTileReady(int z, int x, int y)

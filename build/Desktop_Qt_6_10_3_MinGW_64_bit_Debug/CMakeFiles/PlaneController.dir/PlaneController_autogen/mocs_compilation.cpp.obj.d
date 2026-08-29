@@ -398,10 +398,6 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtmochelpers.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtmocconstants.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20algorithm.h \
- C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_location_dialog.cpp \
- C:/QtProjects/PlaneController/location_dialog.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h \
  C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_mainwindow.cpp \
  C:/QtProjects/PlaneController/mainwindow.h \
  C:/QtProjects/PlaneController/plane_packet.h \

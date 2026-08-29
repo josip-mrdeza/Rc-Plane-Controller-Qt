@@ -1,6 +1,5 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
-#include "location_dialog.h"
 #include <QTimer>
 #include <QtMath>
 #include <cmath>
@@ -48,9 +47,6 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->ctrl_connect_btn, &QPushButton::clicked, this, &MainWindow::onControllerConnectClicked);
     connect(ui->ctrl_center_map_btn, &QPushButton::clicked, this, &MainWindow::onControllerCenterClicked);
 
-    // Connect map coordinate dialog request
-    connect(ui->map_fr, &map_widget::coordinateDialogRequested, this, &MainWindow::showCoordinateDialog);
-
     // Connect menubar actions
     connect(ui->menuSearchRc, &QMenu::aboutToShow, this, [this]() {
         refreshSerialPorts();
@@ -62,7 +58,6 @@ MainWindow::MainWindow(QWidget *parent)
         update_controller_ui();
         ui->console_text->setText("[UART] All serial connections closed");
     });
-    connect(ui->menuSettings, &QMenu::aboutToShow, this, &MainWindow::showCoordinateDialog);
 
     // Initialize extra status widgets to N/A with full tactical border boxes
     QString valStaleAmberStyle = "background-color: #14100a; color: #ffb300; border: 1px solid #6b4414; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;";
@@ -94,9 +89,6 @@ MainWindow::MainWindow(QWidget *parent)
     // Initialize controller tab
     refreshSerialPorts();
     update_controller_ui();
-
-    // Prompt the user to input initial coordinates at startup
-    QTimer::singleShot(250, this, &MainWindow::showCoordinateDialog);
 }
 
 MainWindow::~MainWindow()
@@ -339,35 +331,6 @@ void MainWindow::update_controller_ui()
     } else {
         ui->ctrl_rssi_val->setText("N/A (NO RF PACKET)");
         ui->ctrl_rssi_val->setStyleSheet("background-color: #14100a; color: #ffb300; border: 1px solid #6b4414; border-radius: 3px; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold;");
-    }
-}
-
-void MainWindow::showCoordinateDialog()
-{
-    LocationDialog dlg(this);
-    dlg.setCoordinates(plane_lat, plane_lon, plane_alt);
-
-    if (dlg.exec() == QDialog::Accepted) {
-        plane_lat = dlg.latitude();
-        plane_lon = dlg.longitude();
-        plane_alt = dlg.altitude();
-
-        // If controller doesn't have real hardware GPS yet, anchor it at the initial base
-        if (!controller_has_gps) {
-            controller_lat = plane_lat;
-            controller_lon = plane_lon;
-            controller_alt = plane_alt;
-            ui->map_fr->setControllerPosition(controller_lat, controller_lon, controller_alt);
-        }
-
-        ui->map_fr->setMapCenter(plane_lat, plane_lon, dlg.zoomLevel());
-        ui->map_fr->setPlanePosition(plane_lat, plane_lon, plane_heading, plane_alt, plane_speed);
-
-        update_controller_ui();
-
-        ui->console_text->setText(
-            QString::asprintf("[TACTICAL NAV] Initialized mission coordinates at Lat: %.6f, Lon: %.6f | Alt: %.1f m",
-                              plane_lat, plane_lon, plane_alt));
     }
 }
 

@@ -46,7 +46,6 @@ public:
     void update_controller_ui();
 
 public slots:
-    void showCoordinateDialog();
     void onPlaneNameReceived(const QString &name);
     void onPlaneGpsReceived(double lat, double lon, double alt);
     void onControllerGpsReceived(double lat, double lon, double alt);

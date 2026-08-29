@@ -58,12 +58,10 @@ public slots:
     void setPilotTarget(double lat, double lon);
     void clearWaypoints();
     void cycleMapLayer();
-    void openCoordinateDialog();
 
 signals:
     void planeCoordinatesUpdated(double lat, double lon);
     void controllerCoordinatesUpdated(double lat, double lon);
-    void coordinateDialogRequested();
 
 protected:
     void paintEvent(QPaintEvent *event) override;

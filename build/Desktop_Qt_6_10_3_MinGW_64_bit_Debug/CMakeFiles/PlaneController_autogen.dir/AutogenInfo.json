@@ -1316,12 +1316,6 @@
 			null
 		],
 		[
-			"C:/QtProjects/PlaneController/location_dialog.h",
-			"MU",
-			"EWIEGA46WW/moc_location_dialog.cpp",
-			null
-		],
-		[
 			"C:/QtProjects/PlaneController/mainwindow.h",
 			"MU",
 			"EWIEGA46WW/moc_mainwindow.cpp",
@@ -1469,7 +1463,6 @@
 	[
 		[ "C:/QtProjects/PlaneController/extra_stats_widget.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/helpers.cpp", "MU", null ],
-		[ "C:/QtProjects/PlaneController/location_dialog.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/main.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/mainwindow.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/map_menu_widget.cpp", "MU", null ],

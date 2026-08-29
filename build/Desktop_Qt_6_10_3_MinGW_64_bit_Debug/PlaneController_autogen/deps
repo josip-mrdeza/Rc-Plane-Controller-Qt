@@ -437,7 +437,6 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
-	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
@@ -445,7 +444,6 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractslider.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractspinbox.h \
-	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmainwindow.h \
@@ -1704,8 +1702,6 @@ PlaneController_autogen/timestamp: \
 	C:/QtProjects/PlaneController/extra_stats_widget.h \
 	C:/QtProjects/PlaneController/helpers.cpp \
 	C:/QtProjects/PlaneController/helpers.h \
-	C:/QtProjects/PlaneController/location_dialog.cpp \
-	C:/QtProjects/PlaneController/location_dialog.h \
 	C:/QtProjects/PlaneController/main.cpp \
 	C:/QtProjects/PlaneController/mainwindow.cpp \
 	C:/QtProjects/PlaneController/mainwindow.h \
@@ -1724,7 +1720,6 @@ PlaneController_autogen/timestamp: \
 	C:/QtProjects/PlaneController/uart_mcu_comms.cpp \
 	C:/QtProjects/PlaneController/uart_mcu_comms.h \
 	C:/QtProjects/PlaneController/extra_stats_widget.ui \
-	C:/QtProjects/PlaneController/location_dialog.ui \
 	C:/QtProjects/PlaneController/mainwindow.ui \
 	C:/QtProjects/PlaneController/map_menu_widget.ui \
 	C:/QtProjects/PlaneController/map_widget.ui \

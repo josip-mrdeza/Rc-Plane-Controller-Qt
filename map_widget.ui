@@ -76,7 +76,7 @@ QPushButton.hudBtn:pressed {
     <rect>
      <x>10</x>
      <y>10</y>
-     <width>540</width>
+     <width>440</width>
      <height>40</height>
     </rect>
    </property>
@@ -154,19 +154,6 @@ QPushButton.hudBtn:pressed {
       </property>
       <property name="toolTip">
        <string>Switch between Tactical Dark, Satellite, and Street maps</string>
-      </property>
-      <property name="class" stdset="0">
-       <string>hudBtn</string>
-      </property>
-     </widget>
-    </item>
-    <item>
-     <widget class="QPushButton" name="setCoordsBtn">
-      <property name="text">
-       <string>⚙ SET COORDS</string>
-      </property>
-      <property name="toolTip">
-       <string>Open coordinate configuration popup</string>
       </property>
       <property name="class" stdset="0">
        <string>hudBtn</string>

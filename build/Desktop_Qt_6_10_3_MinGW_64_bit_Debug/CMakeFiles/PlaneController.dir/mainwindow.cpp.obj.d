@@ -1059,8 +1059,5 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvectornd.h \
  C:/QtProjects/PlaneController/stats_widget.h \
  C:/QtProjects/PlaneController/plane_packet.h \
- C:\QtProjects\PlaneController\location_dialog.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/QSerialPortInfo \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportinfo.h

@@ -271,30 +271,6 @@ helpers.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/helpers.cpp.s
 .PHONY : helpers.cpp.s
 
-location_dialog.obj: location_dialog.cpp.obj
-.PHONY : location_dialog.obj
-
-# target to build an object file
-location_dialog.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/location_dialog.cpp.obj
-.PHONY : location_dialog.cpp.obj
-
-location_dialog.i: location_dialog.cpp.i
-.PHONY : location_dialog.i
-
-# target to preprocess a source file
-location_dialog.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/location_dialog.cpp.i
-.PHONY : location_dialog.cpp.i
-
-location_dialog.s: location_dialog.cpp.s
-.PHONY : location_dialog.s
-
-# target to generate assembly for a file
-location_dialog.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/location_dialog.cpp.s
-.PHONY : location_dialog.cpp.s
-
 main.obj: main.cpp.obj
 .PHONY : main.obj
 
@@ -535,9 +511,6 @@ help:
 	@echo ... helpers.obj
 	@echo ... helpers.i
 	@echo ... helpers.s
-	@echo ... location_dialog.obj
-	@echo ... location_dialog.i
-	@echo ... location_dialog.s
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s

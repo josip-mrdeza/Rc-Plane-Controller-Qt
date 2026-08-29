@@ -8,8 +8,6 @@ file(REMOVE_RECURSE
   "CMakeFiles/PlaneController.dir/extra_stats_widget.cpp.obj.d"
   "CMakeFiles/PlaneController.dir/helpers.cpp.obj"
   "CMakeFiles/PlaneController.dir/helpers.cpp.obj.d"
-  "CMakeFiles/PlaneController.dir/location_dialog.cpp.obj"
-  "CMakeFiles/PlaneController.dir/location_dialog.cpp.obj.d"
   "CMakeFiles/PlaneController.dir/main.cpp.obj"
   "CMakeFiles/PlaneController.dir/main.cpp.obj.d"
   "CMakeFiles/PlaneController.dir/mainwindow.cpp.obj"

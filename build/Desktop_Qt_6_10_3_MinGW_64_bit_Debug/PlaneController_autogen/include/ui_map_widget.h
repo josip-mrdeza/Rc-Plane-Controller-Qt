@@ -28,7 +28,6 @@ public:
     QPushButton *zoomOutBtn;
     QPushButton *centerPlaneBtn;
     QPushButton *layerToggleBtn;
-    QPushButton *setCoordsBtn;
     QPushButton *clearWpBtn;
 
     void setupUi(QFrame *map_widget)
@@ -72,7 +71,7 @@ public:
         map_menu->setMaximumSize(QSize(230, 230));
         controlBar = new QFrame(map_widget);
         controlBar->setObjectName("controlBar");
-        controlBar->setGeometry(QRect(10, 10, 540, 40));
+        controlBar->setGeometry(QRect(10, 10, 440, 40));
         horizontalLayout = new QHBoxLayout(controlBar);
         horizontalLayout->setSpacing(6);
         horizontalLayout->setObjectName("horizontalLayout");
@@ -98,11 +97,6 @@ public:
         layerToggleBtn->setObjectName("layerToggleBtn");
 
         horizontalLayout->addWidget(layerToggleBtn);
-
-        setCoordsBtn = new QPushButton(controlBar);
-        setCoordsBtn->setObjectName("setCoordsBtn");
-
-        horizontalLayout->addWidget(setCoordsBtn);
 
         clearWpBtn = new QPushButton(controlBar);
         clearWpBtn->setObjectName("clearWpBtn");
@@ -138,11 +132,6 @@ public:
         layerToggleBtn->setToolTip(QCoreApplication::translate("map_widget", "Switch between Tactical Dark, Satellite, and Street maps", nullptr));
 #endif // QT_CONFIG(tooltip)
         layerToggleBtn->setProperty("class", QVariant(QCoreApplication::translate("map_widget", "hudBtn", nullptr)));
-        setCoordsBtn->setText(QCoreApplication::translate("map_widget", "\342\232\231 SET COORDS", nullptr));
-#if QT_CONFIG(tooltip)
-        setCoordsBtn->setToolTip(QCoreApplication::translate("map_widget", "Open coordinate configuration popup", nullptr));
-#endif // QT_CONFIG(tooltip)
-        setCoordsBtn->setProperty("class", QVariant(QCoreApplication::translate("map_widget", "hudBtn", nullptr)));
         clearWpBtn->setText(QCoreApplication::translate("map_widget", "\342\234\225 CLEAR", nullptr));
 #if QT_CONFIG(tooltip)
         clearWpBtn->setToolTip(QCoreApplication::translate("map_widget", "Clear waypoints and flight paths", nullptr));

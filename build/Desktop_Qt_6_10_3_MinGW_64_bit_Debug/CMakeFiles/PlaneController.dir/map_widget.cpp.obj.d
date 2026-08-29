@@ -531,9 +531,6 @@ CMakeFiles/PlaneController.dir/map_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qpushbutton.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractbutton.h \
  C:/QtProjects/PlaneController/map_menu_widget.h \
- C:\QtProjects\PlaneController\location_dialog.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPainter \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpainter.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextoption.h \

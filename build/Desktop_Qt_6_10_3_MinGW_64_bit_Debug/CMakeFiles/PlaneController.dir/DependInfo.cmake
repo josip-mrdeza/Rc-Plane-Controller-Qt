@@ -12,7 +12,6 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/mocs_compilation.cpp" "CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj" "gcc" "CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj.d"
   "C:/QtProjects/PlaneController/extra_stats_widget.cpp" "CMakeFiles/PlaneController.dir/extra_stats_widget.cpp.obj" "gcc" "CMakeFiles/PlaneController.dir/extra_stats_widget.cpp.obj.d"
   "C:/QtProjects/PlaneController/helpers.cpp" "CMakeFiles/PlaneController.dir/helpers.cpp.obj" "gcc" "CMakeFiles/PlaneController.dir/helpers.cpp.obj.d"
-  "C:/QtProjects/PlaneController/location_dialog.cpp" "CMakeFiles/PlaneController.dir/location_dialog.cpp.obj" "gcc" "CMakeFiles/PlaneController.dir/location_dialog.cpp.obj.d"
   "C:/QtProjects/PlaneController/main.cpp" "CMakeFiles/PlaneController.dir/main.cpp.obj" "gcc" "CMakeFiles/PlaneController.dir/main.cpp.obj.d"
   "C:/QtProjects/PlaneController/mainwindow.cpp" "CMakeFiles/PlaneController.dir/mainwindow.cpp.obj" "gcc" "CMakeFiles/PlaneController.dir/mainwindow.cpp.obj.d"
   "C:/QtProjects/PlaneController/map_menu_widget.cpp" "CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj" "gcc" "CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj.d"
