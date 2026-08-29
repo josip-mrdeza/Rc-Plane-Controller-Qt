@@ -4,6 +4,7 @@
 #include <QtMath>
 #include <cmath>
 #include <QSerialPortInfo>
+#include <QShortcut>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -57,6 +58,13 @@ MainWindow::MainWindow(QWidget *parent)
         controller_comms->disconnect_mcu();
         update_controller_ui();
         ui->console_text->setText("[UART] All serial connections closed");
+    });
+
+    // Application-wide Ctrl+Z shortcut event filter for waypoint undo
+    qApp->installEventFilter(this);
+
+    connect(ui->map_fr, &map_widget::waypointActionUndone, this, [this](int count) {
+        ui->console_text->setText(QString("[NAV: UNDO] Reverted last waypoint action (%1 active waypoints)").arg(count));
     });
 
     // Initialize extra status widgets to N/A with full tactical border boxes
@@ -463,4 +471,20 @@ void MainWindow::set_electrical_packet(plane_packet_electrical* part2, float dt)
         QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_eq_solar));
     ui->extra_status_fr->BatteryCapDrainedValueLabel->setText(
         QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_battery));
+}
+
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::KeyPress) {
+        QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
+        if ((keyEvent->modifiers() & Qt::ControlModifier) &&
+            (keyEvent->key() == Qt::Key_Z || keyEvent->matches(QKeySequence::Undo))) {
+            bool undone = ui->map_fr->undoWaypointAction();
+            if (!undone) {
+                ui->console_text->setText("[NAV: UNDO] No more waypoint actions to undo");
+            }
+            return true;
+        }
+    }
+    return QMainWindow::eventFilter(watched, event);
 }

@@ -555,10 +555,12 @@ C:/QtProjects/PlaneController/map_widget.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qversiontagging.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxptype_traits.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qyieldcpu.h
+ mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent
+ mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QShortcut
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QTransform
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaction.h
@@ -590,6 +592,7 @@ C:/QtProjects/PlaneController/map_widget.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qrgba64.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen_platform.h
+ mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qshortcut.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtgui-config.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiexports.h
  mdp:C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiglobal.h

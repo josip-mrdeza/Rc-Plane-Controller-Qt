@@ -15,6 +15,7 @@ map_widget::map_widget(QWidget *parent)
     ui->setupUi(this);
 
     setMouseTracking(true);
+    setFocusPolicy(Qt::StrongFocus);
 
     // Ensure map_menu starts hidden
     ui->map_menu->hide();
@@ -24,6 +25,7 @@ map_widget::map_widget(QWidget *parent)
     connect(ui->zoomOutBtn, &QPushButton::clicked, this, &map_widget::zoomOut);
     connect(ui->centerPlaneBtn, &QPushButton::clicked, this, &map_widget::centerOnPlane);
     connect(ui->layerToggleBtn, &QPushButton::clicked, this, &map_widget::cycleMapLayer);
+    connect(ui->undoWpBtn, &QPushButton::clicked, this, &map_widget::undoWaypointAction);
     connect(ui->clearWpBtn, &QPushButton::clicked, this, &map_widget::clearWaypoints);
 
     // Hook up map_menu signals
@@ -192,8 +194,44 @@ int map_widget::findWaypointNearScreen(const QPointF &screenPos, double maxDistP
     return closestIdx;
 }
 
+void map_widget::saveWaypointState()
+{
+    WaypointSnapshot snap;
+    snap.waypoints = m_waypoints;
+    snap.links = m_waypointLinks;
+    m_waypointHistory.append(snap);
+    if (m_waypointHistory.size() > 50) {
+        m_waypointHistory.removeFirst();
+    }
+}
+
+bool map_widget::undoWaypointAction()
+{
+    if (m_waypointHistory.isEmpty()) {
+        emit waypointActionUndone(m_waypoints.size());
+        return false;
+    }
+    WaypointSnapshot snap = m_waypointHistory.takeLast();
+    m_waypoints = snap.waypoints;
+    m_waypointLinks = snap.links;
+    update();
+    emit waypointActionUndone(m_waypoints.size());
+    return true;
+}
+
+void map_widget::keyPressEvent(QKeyEvent *event)
+{
+    if (event->matches(QKeySequence::Undo)) {
+        undoWaypointAction();
+        event->accept();
+        return;
+    }
+    QFrame::keyPressEvent(event);
+}
+
 void map_widget::addWaypoint(double lat, double lon)
 {
+    saveWaypointState();
     TacticalWaypoint wp;
     wp.lat = lat;
     wp.lon = lon;
@@ -204,8 +242,13 @@ void map_widget::addWaypoint(double lat, double lon)
 
 void map_widget::connectFromLastWaypoint(double lat, double lon)
 {
+    saveWaypointState();
     int prevIdx = m_waypoints.size() - 1;
-    addWaypoint(lat, lon);
+    TacticalWaypoint wp;
+    wp.lat = lat;
+    wp.lon = lon;
+    wp.label = QString("WP%1").arg(m_waypoints.size() + 1);
+    m_waypoints.append(wp);
     if (prevIdx >= 0) {
         m_waypointLinks.append(qMakePair(prevIdx, m_waypoints.size() - 1));
     }
@@ -221,6 +264,7 @@ void map_widget::connectLastWaypointTo(int targetIndex)
     for (const auto &link : m_waypointLinks) {
         if (link.first == lastIdx && link.second == targetIndex) return;
     }
+    saveWaypointState();
     m_waypointLinks.append(qMakePair(lastIdx, targetIndex));
     update();
 }
@@ -229,6 +273,7 @@ void map_widget::removeWaypoint(int index)
 {
     if (index < 0 || index >= m_waypoints.size()) return;
 
+    saveWaypointState();
     m_waypoints.removeAt(index);
 
     // Renumber remaining waypoints
@@ -260,6 +305,9 @@ void map_widget::setPilotTarget(double lat, double lon)
 
 void map_widget::clearWaypoints()
 {
+    if (!m_waypoints.isEmpty() || !m_waypointLinks.isEmpty()) {
+        saveWaypointState();
+    }
     m_waypoints.clear();
     m_waypointLinks.clear();
     m_hasPilotTarget = false;

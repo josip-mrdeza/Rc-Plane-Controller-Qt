@@ -327,11 +327,13 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxpfunctional.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxptype_traits.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qyieldcpu.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMatrix4x4 \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QShortcut \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QTransform \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QVector3D \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
@@ -369,6 +371,7 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qrgba64.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen_platform.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qshortcut.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qsurface.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qsurfaceformat.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextdocument.h \

@@ -58,6 +58,7 @@ public slots:
 
 protected:
     void timerEvent(QTimerEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 signals:
     QString print();

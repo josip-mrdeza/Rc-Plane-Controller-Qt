@@ -9,6 +9,8 @@
 #include <QWheelEvent>
 #include <QResizeEvent>
 #include <QPaintEvent>
+#include <QKeyEvent>
+#include <QShortcut>
 #include "tile_fetcher.h"
 
 namespace Ui {
@@ -61,10 +63,12 @@ public slots:
     void setPilotTarget(double lat, double lon);
     void clearWaypoints();
     void cycleMapLayer();
+    bool undoWaypointAction();
 
 signals:
     void planeCoordinatesUpdated(double lat, double lon);
     void controllerCoordinatesUpdated(double lat, double lon);
+    void waypointActionUndone(int remainingCount);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
@@ -73,6 +77,7 @@ protected:
     void mouseReleaseEvent(QMouseEvent *event) override;
     void wheelEvent(QWheelEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
 
 private slots:
     void onTileReady(int z, int x, int y);
@@ -120,6 +125,13 @@ private:
     bool m_hasPilotTarget = false;
     double m_pilotTargetLat = 0.0;
     double m_pilotTargetLon = 0.0;
+
+    struct WaypointSnapshot {
+        QVector<TacticalWaypoint> waypoints;
+        QVector<QPair<int, int>> links;
+    };
+    QVector<WaypointSnapshot> m_waypointHistory;
+    void saveWaypointState();
 
     int findWaypointNearScreen(const QPointF &screenPos, double maxDistPx = 20.0) const;
 

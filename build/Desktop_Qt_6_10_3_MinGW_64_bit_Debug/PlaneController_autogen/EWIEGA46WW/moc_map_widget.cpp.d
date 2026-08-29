@@ -171,10 +171,12 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qversiontagging.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxptype_traits.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qyieldcpu.h \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QShortcut \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QTransform \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaction.h \
@@ -206,6 +208,7 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qrgba64.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen_platform.h \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qshortcut.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtgui-config.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiexports.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiglobal.h \

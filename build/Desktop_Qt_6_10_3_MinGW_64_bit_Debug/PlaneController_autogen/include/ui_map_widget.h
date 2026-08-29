@@ -28,6 +28,7 @@ public:
     QPushButton *zoomOutBtn;
     QPushButton *centerPlaneBtn;
     QPushButton *layerToggleBtn;
+    QPushButton *undoWpBtn;
     QPushButton *clearWpBtn;
 
     void setupUi(QFrame *map_widget)
@@ -71,7 +72,7 @@ public:
         map_menu->setMaximumSize(QSize(230, 230));
         controlBar = new QFrame(map_widget);
         controlBar->setObjectName("controlBar");
-        controlBar->setGeometry(QRect(10, 10, 440, 40));
+        controlBar->setGeometry(QRect(10, 10, 520, 40));
         horizontalLayout = new QHBoxLayout(controlBar);
         horizontalLayout->setSpacing(6);
         horizontalLayout->setObjectName("horizontalLayout");
@@ -97,6 +98,11 @@ public:
         layerToggleBtn->setObjectName("layerToggleBtn");
 
         horizontalLayout->addWidget(layerToggleBtn);
+
+        undoWpBtn = new QPushButton(controlBar);
+        undoWpBtn->setObjectName("undoWpBtn");
+
+        horizontalLayout->addWidget(undoWpBtn);
 
         clearWpBtn = new QPushButton(controlBar);
         clearWpBtn->setObjectName("clearWpBtn");
@@ -132,6 +138,11 @@ public:
         layerToggleBtn->setToolTip(QCoreApplication::translate("map_widget", "Switch between Tactical Dark, Satellite, and Street maps", nullptr));
 #endif // QT_CONFIG(tooltip)
         layerToggleBtn->setProperty("class", QVariant(QCoreApplication::translate("map_widget", "hudBtn", nullptr)));
+        undoWpBtn->setText(QCoreApplication::translate("map_widget", "\342\244\272 UNDO", nullptr));
+#if QT_CONFIG(tooltip)
+        undoWpBtn->setToolTip(QCoreApplication::translate("map_widget", "Undo last waypoint action (Ctrl+Z)", nullptr));
+#endif // QT_CONFIG(tooltip)
+        undoWpBtn->setProperty("class", QVariant(QCoreApplication::translate("map_widget", "hudBtn", nullptr)));
         clearWpBtn->setText(QCoreApplication::translate("map_widget", "\342\234\225 CLEAR", nullptr));
 #if QT_CONFIG(tooltip)
         clearWpBtn->setToolTip(QCoreApplication::translate("map_widget", "Clear waypoints and flight paths", nullptr));

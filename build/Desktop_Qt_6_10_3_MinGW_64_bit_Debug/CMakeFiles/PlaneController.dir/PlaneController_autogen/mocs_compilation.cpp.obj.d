@@ -975,6 +975,9 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QShortcut \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qshortcut.h \
  C:/QtProjects/PlaneController/tile_fetcher.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpixmap.h \
