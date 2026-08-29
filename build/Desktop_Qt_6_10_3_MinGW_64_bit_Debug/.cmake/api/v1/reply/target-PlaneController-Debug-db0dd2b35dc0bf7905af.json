@@ -43,11 +43,10 @@
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Quick3D/Qt6Quick3DDependencies.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Quick/Qt6QuickTargets.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Quick/Qt6QuickConfig.cmake",
-			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlTargets.cmake",
-			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlConfig.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkTargets.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Network/Qt6NetworkConfig.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlDependencies.cmake",
+			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlConfig.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Gui/Qt6GuiTargets.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Gui/Qt6GuiConfig.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Widgets/Qt6WidgetsDependencies.cmake",
@@ -57,6 +56,7 @@
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6EntryPointPrivate/Qt6EntryPointPrivateTargets.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6EntryPointPrivate/Qt6EntryPointPrivateConfig.cmake",
 			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Core/Qt6CoreDependencies.cmake",
+			"C:/IDEs/Qt/6.10.3/mingw_64/lib/cmake/Qt6Qml/Qt6QmlTargets.cmake",
 			"build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake"
 		],
 		"nodes" : 
@@ -91,19 +91,19 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 69,
+				"line" : 72,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 47,
+				"line" : 49,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 46,
+				"line" : 48,
 				"parent" : 0
 			},
 			{
@@ -253,78 +253,62 @@
 				"parent" : 33
 			},
 			{
-				"file" : 14,
+				"file" : 16,
 				"parent" : 34
 			},
 			{
 				"command" : 7,
-				"file" : 14,
-				"line" : 55,
-				"parent" : 35
-			},
-			{
-				"file" : 13,
-				"parent" : 36
-			},
-			{
-				"command" : 6,
-				"file" : 13,
-				"line" : 61,
-				"parent" : 37
-			},
-			{
-				"command" : 7,
-				"file" : 14,
+				"file" : 16,
 				"line" : 43,
 				"parent" : 35
 			},
 			{
-				"file" : 17,
-				"parent" : 39
+				"file" : 15,
+				"parent" : 36
 			},
 			{
 				"command" : 10,
-				"file" : 17,
+				"file" : 15,
 				"line" : 50,
-				"parent" : 40
+				"parent" : 37
 			},
 			{
 				"command" : 9,
 				"file" : 9,
 				"line" : 142,
-				"parent" : 41
+				"parent" : 38
 			},
 			{
 				"command" : 8,
 				"file" : 8,
 				"line" : 76,
-				"parent" : 42
+				"parent" : 39
 			},
 			{
 				"command" : 8,
 				"file" : 4,
 				"line" : 254,
-				"parent" : 43
+				"parent" : 40
 			},
 			{
-				"file" : 16,
-				"parent" : 44
+				"file" : 14,
+				"parent" : 41
 			},
 			{
 				"command" : 7,
-				"file" : 16,
+				"file" : 14,
 				"line" : 52,
-				"parent" : 45
+				"parent" : 42
 			},
 			{
-				"file" : 15,
-				"parent" : 46
+				"file" : 13,
+				"parent" : 43
 			},
 			{
 				"command" : 6,
-				"file" : 15,
+				"file" : 13,
 				"line" : 61,
-				"parent" : 47
+				"parent" : 44
 			},
 			{
 				"command" : 8,
@@ -336,81 +320,81 @@
 				"command" : 8,
 				"file" : 4,
 				"line" : 283,
-				"parent" : 49
+				"parent" : 46
 			},
 			{
 				"file" : 5,
-				"parent" : 50
+				"parent" : 47
 			},
 			{
 				"command" : 8,
 				"file" : 5,
 				"line" : 244,
-				"parent" : 51
+				"parent" : 48
 			},
 			{
 				"command" : 8,
 				"file" : 4,
 				"line" : 254,
-				"parent" : 52
+				"parent" : 49
 			},
 			{
-				"file" : 21,
-				"parent" : 53
+				"file" : 20,
+				"parent" : 50
 			},
 			{
 				"command" : 7,
-				"file" : 21,
+				"file" : 20,
 				"line" : 40,
-				"parent" : 54
+				"parent" : 51
 			},
 			{
-				"file" : 20,
-				"parent" : 55
+				"file" : 19,
+				"parent" : 52
 			},
 			{
 				"command" : 10,
-				"file" : 20,
+				"file" : 19,
 				"line" : 50,
-				"parent" : 56
+				"parent" : 53
 			},
 			{
 				"command" : 9,
 				"file" : 9,
 				"line" : 142,
-				"parent" : 57
+				"parent" : 54
 			},
 			{
 				"command" : 8,
 				"file" : 8,
 				"line" : 76,
-				"parent" : 58
+				"parent" : 55
 			},
 			{
 				"command" : 8,
 				"file" : 4,
 				"line" : 254,
-				"parent" : 59
+				"parent" : 56
 			},
 			{
-				"file" : 19,
-				"parent" : 60
+				"file" : 18,
+				"parent" : 57
 			},
 			{
 				"command" : 7,
-				"file" : 19,
+				"file" : 18,
 				"line" : 52,
-				"parent" : 61
+				"parent" : 58
 			},
 			{
-				"file" : 18,
-				"parent" : 62
+				"file" : 17,
+				"parent" : 59
 			},
 			{
 				"command" : 6,
-				"file" : 18,
+				"file" : 17,
 				"line" : 61,
-				"parent" : 63
+				"parent" : 60
 			},
 			{
 				"command" : 5,
@@ -422,91 +406,107 @@
 				"command" : 9,
 				"file" : 9,
 				"line" : 142,
-				"parent" : 57
+				"parent" : 54
 			},
 			{
 				"command" : 8,
 				"file" : 8,
 				"line" : 76,
-				"parent" : 66
+				"parent" : 63
 			},
 			{
 				"command" : 8,
 				"file" : 4,
 				"line" : 254,
+				"parent" : 64
+			},
+			{
+				"file" : 22,
+				"parent" : 65
+			},
+			{
+				"command" : 7,
+				"file" : 22,
+				"line" : 54,
+				"parent" : 66
+			},
+			{
+				"file" : 21,
 				"parent" : 67
 			},
 			{
-				"file" : 23,
+				"command" : 6,
+				"file" : 21,
+				"line" : 61,
 				"parent" : 68
 			},
 			{
 				"command" : 7,
-				"file" : 23,
-				"line" : 54,
-				"parent" : 69
+				"file" : 22,
+				"line" : 42,
+				"parent" : 66
 			},
 			{
-				"file" : 22,
+				"file" : 25,
 				"parent" : 70
 			},
 			{
-				"command" : 6,
-				"file" : 22,
-				"line" : 61,
-				"parent" : 71
-			},
-			{
-				"command" : 7,
-				"file" : 23,
-				"line" : 42,
-				"parent" : 69
-			},
-			{
-				"file" : 26,
-				"parent" : 73
-			},
-			{
 				"command" : 10,
-				"file" : 26,
+				"file" : 25,
 				"line" : 51,
-				"parent" : 74
+				"parent" : 71
 			},
 			{
 				"command" : 9,
 				"file" : 9,
 				"line" : 142,
-				"parent" : 75
+				"parent" : 72
 			},
 			{
 				"command" : 8,
 				"file" : 8,
 				"line" : 76,
-				"parent" : 76
+				"parent" : 73
 			},
 			{
 				"command" : 8,
 				"file" : 4,
 				"line" : 254,
+				"parent" : 74
+			},
+			{
+				"file" : 24,
+				"parent" : 75
+			},
+			{
+				"command" : 7,
+				"file" : 24,
+				"line" : 52,
+				"parent" : 76
+			},
+			{
+				"file" : 23,
 				"parent" : 77
 			},
 			{
-				"file" : 25,
+				"command" : 6,
+				"file" : 23,
+				"line" : 61,
 				"parent" : 78
 			},
 			{
 				"command" : 7,
-				"file" : 25,
-				"line" : 52,
-				"parent" : 79
+				"file" : 16,
+				"line" : 55,
+				"parent" : 35
 			},
 			{
-				"file" : 24,
+				"file" : 26,
 				"parent" : 80
 			},
 			{
 				"command" : 6,
-				"file" : 24,
+				"file" : 26,
 				"line" : 61,
 				"parent" : 81
 			},
@@ -546,7 +546,7 @@
 			"defines" : 
 			[
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "MINGW_HAS_SECURE_API=1"
 				},
 				{
@@ -554,7 +554,7 @@
 					"define" : "QT_CONCURRENT_LIB"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "QT_CORE_LIB"
 				},
 				{
@@ -562,7 +562,7 @@
 					"define" : "QT_GUI_LIB"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "QT_NEEDS_QMAIN"
 				},
 				{
@@ -618,27 +618,27 @@
 					"define" : "QT_WIDGETS_LIB"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "UNICODE"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "WIN32"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "WIN64"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "_ENABLE_EXTENDED_ALIGNED_STORAGE"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "_UNICODE"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"define" : "_WIN64"
 				}
 			],
@@ -653,17 +653,17 @@
 					"path" : "C:/QtProjects/PlaneController"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/include"
 				},
 				{
-					"backtrace" : 65,
+					"backtrace" : 62,
 					"isSystem" : true,
 					"path" : "C:/IDEs/Qt/6.10.3/mingw_64/mkspecs/win32-g++"
 				},
@@ -743,8 +743,8 @@
 			{
 				"backtraces" : 
 				[
-					65,
-					65
+					62,
+					62
 				],
 				"standard" : "17"
 			},
@@ -760,18 +760,20 @@
 				17,
 				20,
 				23,
-				26
+				26,
+				28,
+				30
 			]
 		}
 	],
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 0,
-			"id" : "PlaneController_autogen::@6890427a1f51a3e7e1df"
+			"id" : "PlaneController_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
 		},
 		{
-			"id" : "PlaneController_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
+			"backtrace" : 0,
+			"id" : "PlaneController_autogen::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "PlaneController::@6890427a1f51a3e7e1df",
@@ -852,12 +854,12 @@
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 38,
+				"backtrace" : 6,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6Network.a",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 48,
+				"backtrace" : 45,
 				"fragment" : "-lws2_32",
 				"role" : "libraries"
 			},
@@ -872,22 +874,22 @@
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 64,
+				"backtrace" : 61,
 				"fragment" : "-ld3d11",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 64,
+				"backtrace" : 61,
 				"fragment" : "-ldxgi",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 64,
+				"backtrace" : 61,
 				"fragment" : "-ldxguid",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 64,
+				"backtrace" : 61,
 				"fragment" : "-ld3d12",
 				"role" : "libraries"
 			},
@@ -897,32 +899,32 @@
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 65,
+				"backtrace" : 62,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6Core.a",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 72,
+				"backtrace" : 69,
 				"fragment" : "-lmpr",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 72,
+				"backtrace" : 69,
 				"fragment" : "-luserenv",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 82,
+				"backtrace" : 79,
 				"fragment" : "-lmingw32",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 82,
+				"backtrace" : 79,
 				"fragment" : "C:\\IDEs\\Qt\\6.10.3\\mingw_64\\lib\\libQt6EntryPoint.a",
 				"role" : "libraries"
 			},
 			{
-				"backtrace" : 38,
+				"backtrace" : 82,
 				"fragment" : "-lshell32",
 				"role" : "libraries"
 			},
@@ -957,7 +959,9 @@
 				20,
 				21,
 				23,
-				26
+				26,
+				28,
+				30
 			]
 		},
 		{
@@ -974,11 +978,14 @@
 				22,
 				25,
 				27,
-				28,
 				29,
-				30,
-				31,
-				32
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38
 			]
 		},
 		{
@@ -990,21 +997,22 @@
 				10,
 				13,
 				18,
-				24
+				24,
+				31
 			]
 		},
 		{
 			"name" : "",
 			"sourceIndexes" : 
 			[
-				33
+				39
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				34
+				40
 			]
 		}
 	],
@@ -1158,6 +1166,33 @@
 			"sourceGroupIndex" : 0
 		},
 		{
+			"backtrace" : 4,
+			"path" : "tile_fetcher.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "tile_fetcher.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "location_dialog.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "location_dialog.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "location_dialog.ui",
+			"sourceGroupIndex" : 2
+		},
+		{
 			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_mainwindow.h",
@@ -1191,6 +1226,12 @@
 			"backtrace" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_plane_3d_widget.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_location_dialog.h",
 			"sourceGroupIndex" : 1
 		},
 		{

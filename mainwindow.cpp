@@ -1,5 +1,8 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include "location_dialog.h"
+#include <QTimer>
+#include <QtMath>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -9,12 +12,24 @@ MainWindow::MainWindow(QWidget *parent)
     mcu_comms = new uart_mcu_comms();
     update_packet_timer_id = startTimer(15);
     update_rotation_timer_id = startTimer(30);
+    sim_plane_timer_id = startTimer(50); // 20 Hz simulation / map refresh
+
     initialStyleSheet_updateLabel = ui->extra_status_fr->lastUpdateValueLabel->styleSheet();
     for(int i = 0; i < Ui::max_iterations; i++)
     {
         staleTimes[i] = 0;
     }
     mcu_comms->connect_mcu("COM15", 115200);
+
+    // Connect map coordinate dialog request
+    connect(ui->map_fr, &map_widget::coordinateDialogRequested, this, &MainWindow::showCoordinateDialog);
+
+    // Initialize plane position on map
+    ui->map_fr->setPlanePosition(plane_lat, plane_lon, plane_heading, plane_alt, plane_speed);
+    ui->map_fr->setMapCenter(plane_lat, plane_lon, 14);
+
+    // Prompt the user to input initial coordinates at startup
+    QTimer::singleShot(250, this, &MainWindow::showCoordinateDialog);
 }
 
 MainWindow::~MainWindow()
@@ -22,7 +37,38 @@ MainWindow::~MainWindow()
     delete mcu_comms;
     killTimer(update_packet_timer_id);
     killTimer(update_rotation_timer_id);
+    killTimer(sim_plane_timer_id);
     delete ui;
+}
+
+void MainWindow::showCoordinateDialog()
+{
+    LocationDialog dlg(this);
+    dlg.setCoordinates(plane_lat, plane_lon, plane_alt);
+
+    if (dlg.exec() == QDialog::Accepted) {
+        plane_lat = dlg.latitude();
+        plane_lon = dlg.longitude();
+        plane_alt = dlg.altitude();
+        simulation_enabled = dlg.isSimulationEnabled();
+
+        ui->map_fr->setMapCenter(plane_lat, plane_lon, dlg.zoomLevel());
+        ui->map_fr->setPlanePosition(plane_lat, plane_lon, plane_heading, plane_alt, plane_speed);
+
+        ui->console_text->setText(
+            QString::asprintf("[TACTICAL NAV] Initialized mission coordinates at Lat: %.6f, Lon: %.6f | Alt: %.1f m",
+                              plane_lat, plane_lon, plane_alt));
+    }
+}
+
+void MainWindow::update_plane_coordinates(double lat, double lon, double heading, double altitude, double speed)
+{
+    plane_lat = lat;
+    plane_lon = lon;
+    plane_heading = heading;
+    plane_alt = altitude;
+    plane_speed = speed;
+    ui->map_fr->setPlanePosition(lat, lon, heading, altitude, speed);
 }
 
 void MainWindow::update_packet_data_ui(bool result, QString last_update_text, QString stale_text, QString average_lag_text, float dt)
@@ -87,80 +133,52 @@ void MainWindow::timerEvent(QTimerEvent *event)
         ui->console_text->setText(str);
         ui->plane_rot_frame->setRotation(newRotation);
     }
+    else if (event->timerId() == sim_plane_timer_id && simulation_enabled)
+    {
+        // Smoothly simulate plane flight dynamics for demo/testing
+        double dt = 0.05; // 50 ms
+        plane_heading += 0.4;
+        if (plane_heading >= 360.0) {
+            plane_heading -= 360.0;
+        }
+
+        double hdgRad = qDegreesToRadians(plane_heading);
+        // Earth radius ~ 6,378,137 m, ~ 111,319 meters per latitude degree
+        double dLat = (plane_speed * dt * qCos(hdgRad)) / 111319.0;
+        double latRad = qDegreesToRadians(plane_lat);
+        double dLon = (plane_speed * dt * qSin(hdgRad)) / (111319.0 * qCos(latRad));
+
+        plane_lat += dLat;
+        plane_lon += dLon;
+
+        ui->map_fr->setPlanePosition(plane_lat, plane_lon, plane_heading, plane_alt, plane_speed);
+    }
 }
 
 void MainWindow::set_physical_packet(plane_packet_physical* part1, float dt)
 {
-    QTableWidgetItem* item;
-    float* ptr_packet = (float*) part1;
-    for(int i = 0; i < sizeof(plane_packet_physical); i+=4)
-    {
-        float data_part = *(ptr_packet + i/4);
-        if(i <= 8)
-        {
-            item = ui->status_fr->findChild<QTableWidget*>("accel_widget")->item(0, i/4);
-            item->setText(QString::asprintf("%.2f m/s2", data_part));
-        }
-        else if(i >= 12 && i <= 20)
-        {
-            item = ui->status_fr->findChild<QTableWidget*>("speed_widget")->item(0, (i-12)/4);
-            item->setText(QString::asprintf("%.2f m/s", data_part));
-        }
-        else if(i >= 24 && i <= 32)
-        {
-            item = ui->status_fr->findChild<QTableWidget*>("gyro_widget")->item(0, (i-24)/4);
-            item->setText(QString::asprintf("%.2f deg", data_part));
-        }
-        else if(i >= 36 && i <= 44)
-        {
-            auto itemNum = (i-36)/4;
-            item = ui->status_fr->findChild<QTableWidget*>("temp_widget")->item(0, itemNum);
-            auto str = QString::asprintf("%.2f", data_part);
-            switch(itemNum)
-            {
-            case 0:
-                str.append(" C");
-                break;
-            case 1:
-                str.append(" m");
-                break;
-            case 2:
-                str.append(" bar");
-                break;
-            }
+    ui->status_fr->setPhysicalData(part1);
 
-            item->setText(str);
-        }
-    }
     double speed = sqrt(part1->speedx * part1->speedx +
                         part1->speedy * part1->speedy +
                         part1->speedz * part1->speedz);
-    ui->extra_status_fr->distanceTravelled += speed * dt/1000.0f;
+    ui->extra_status_fr->distanceTravelled += speed * dt / 1000.0f;
 
-    ui->extra_status_fr->distanceTravelledValueLabel->setText(QString::asprintf("%.2f m", ui->extra_status_fr->distanceTravelled));
+    ui->extra_status_fr->distanceTravelledValueLabel->setText(
+        QString::asprintf("%.2f m", ui->extra_status_fr->distanceTravelled));
 }
+
 void MainWindow::set_electrical_packet(plane_packet_electrical* part2, float dt)
 {
-    QTableWidgetItem* item;
-    float* ptr_packet = (float*) part2;
-    for(int i = 0; i < sizeof(plane_packet_electrical); i+=4)
-    {
-        float data_part = *(ptr_packet + i/4);
-        item = ui->status_fr->findChild<QTableWidget*>("electrical_widget")->item(i/8, i < 8 ? i/4 : (i-8)/4);
-        item->setText(QString::asprintf((i/4) == 0 || (i/4) == 2 ? "%.3f V" : "%.3f A", data_part));
-    }
-    item = ui->status_fr->findChild<QTableWidget*>("electrical_widget")->item(0, 2);
+    ui->status_fr->setElectricalData(part2);
 
     ui->status_fr->capacity_spent_mAh_battery += (part2->batcurrent * (dt)) / 3600.0f;
-    ui->status_fr->capacity_spent_Joules_battery += (part2->vbat * (part2->batcurrent) * (dt/1000));
+    ui->status_fr->capacity_spent_Joules_battery += (part2->vbat * (part2->batcurrent) * (dt / 1000.0f));
     ui->status_fr->capacity_spent_mAh_eq_solar += ((part2->solarcurrent) * (dt)) / 3600.0f;
-    ui->status_fr->capacity_spent_Joules_eq_solar += (part2->vsolar * (part2->solarcurrent) * (dt/1000));
+    ui->status_fr->capacity_spent_Joules_eq_solar += (part2->vsolar * (part2->solarcurrent) * (dt / 1000.0f));
 
-    item->setText(QString::asprintf("%.2f W", part2->batcurrent*part2->vbat));
-    item = ui->status_fr->findChild<QTableWidget*>("electrical_widget")->item(1, 2);
-    item->setText(QString::asprintf("%.2f W", part2->solarcurrent*part2->vsolar));
-
-    ui->extra_status_fr->SolarEnergyDrainedValueLabel->setText(QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_eq_solar));
-    ui->extra_status_fr->BatteryCapDrainedValueLabel->setText(QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_battery));
-
+    ui->extra_status_fr->SolarEnergyDrainedValueLabel->setText(
+        QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_eq_solar));
+    ui->extra_status_fr->BatteryCapDrainedValueLabel->setText(
+        QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_battery));
 }

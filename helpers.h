@@ -12,18 +12,21 @@ static TOut* FindParentInTree(TIn* child)
         return nullptr;
     }
     QWidget* ptr = child;
-    while(true)
+    while(ptr)
     {
         QObject* temp = ptr->parent();
+        if(!temp)
+        {
+            return nullptr;
+        }
         TOut* cast_temp = dynamic_cast<TOut*>(temp);
         if(cast_temp != nullptr)
         {
-            ptr = cast_temp;
-            break;
+            return cast_temp;
         }
-        ptr = (QWidget*) temp;
+        ptr = dynamic_cast<QWidget*>(temp);
     }
-    return (TOut*) ptr;
+    return nullptr;
 }
 extern bool last_packet;
 bool get_packet(plane_packet* ptr);

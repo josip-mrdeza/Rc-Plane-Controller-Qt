@@ -25,6 +25,11 @@ public:
             plane_3d_widget->setObjectName("plane_3d_widget");
         plane_3d_widget->resize(850, 650);
         plane_3d_widget->setMinimumSize(QSize(850, 650));
+        plane_3d_widget->setStyleSheet(QString::fromUtf8("QFrame#plane_3d_widget {\n"
+"    background-color: #0c0f13;\n"
+"    border: 1px solid #202b38;\n"
+"    border-radius: 4px;\n"
+"}"));
 
         retranslateUi(plane_3d_widget);
 
@@ -33,7 +38,7 @@ public:
 
     void retranslateUi(QFrame *plane_3d_widget)
     {
-        plane_3d_widget->setWindowTitle(QCoreApplication::translate("plane_3d_widget", "Frame", nullptr));
+        plane_3d_widget->setWindowTitle(QCoreApplication::translate("plane_3d_widget", "3D Attitude & Orientation", nullptr));
     } // retranslateUi
 
 };

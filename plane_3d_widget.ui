@@ -17,7 +17,14 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Frame</string>
+   <string>3D Attitude &amp; Orientation</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QFrame#plane_3d_widget {
+    background-color: #0c0f13;
+    border: 1px solid #202b38;
+    border-radius: 4px;
+}</string>
   </property>
  </widget>
  <resources/>

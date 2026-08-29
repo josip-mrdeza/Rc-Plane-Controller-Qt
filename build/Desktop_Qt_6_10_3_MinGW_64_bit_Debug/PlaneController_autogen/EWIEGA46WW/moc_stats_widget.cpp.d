@@ -50,7 +50,6 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qglobalstatic.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qhash.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qhashfunctions.h \
-  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevicebase.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiterable.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiterator.h \
@@ -122,7 +121,6 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtversionchecks.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtypeinfo.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtypes.h \
-  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qutf8stringview.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvariant.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvarlengtharray.h \
@@ -143,14 +141,12 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qkeysequence.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpaintdevice.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpalette.h \
-  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpicture.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpixelformat.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpixmap.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpolygon.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qregion.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qrgb.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qrgba64.h \
-  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextdocument.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtgui-config.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiexports.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtguiglobal.h \
@@ -159,7 +155,6 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
-  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qsizepolicy.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgets-config.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgetsexports.h \
@@ -377,4 +372,5 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/sys/types.h \
   C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
   C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
-  C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h
+  C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
+  C:/QtProjects/PlaneController/plane_packet.h

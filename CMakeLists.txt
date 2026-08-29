@@ -10,7 +10,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(Qt6 CMAKE_PREFIX_PATH "C:/Qt/6.10.3/mingw_64/lib/cmake")
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick QuickWidgets Quick3D SerialPort)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick QuickWidgets Quick3D SerialPort Network)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 set(PROJECT_SOURCES
     main.cpp
@@ -36,6 +36,8 @@ qt_add_executable(PlaneController
     plane_3d_object.qml
     plane_3d_widget.h plane_3d_widget.cpp plane_3d_widget.ui
     uart_mcu_comms.h uart_mcu_comms.cpp
+    tile_fetcher.h tile_fetcher.cpp
+    location_dialog.h location_dialog.cpp location_dialog.ui
 
 )
 # Define target properties for Android with Qt 6 as:
@@ -53,6 +55,7 @@ target_link_libraries(PlaneController
     Qt6::QuickWidgets
     Qt6::Quick3D
     Qt6::SerialPort
+    Qt6::Network
 )
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an

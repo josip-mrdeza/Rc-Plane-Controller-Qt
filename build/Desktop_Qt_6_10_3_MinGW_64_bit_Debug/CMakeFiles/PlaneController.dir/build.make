@@ -240,6 +240,36 @@ CMakeFiles/PlaneController.dir/uart_mcu_comms.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/PlaneController.dir/uart_mcu_comms.cpp.s"
 	C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\QtProjects\PlaneController\uart_mcu_comms.cpp -o CMakeFiles\PlaneController.dir\uart_mcu_comms.cpp.s
 
+CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj: CMakeFiles/PlaneController.dir/flags.make
+CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj: CMakeFiles/PlaneController.dir/includes_CXX.rsp
+CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj: C:/QtProjects/PlaneController/tile_fetcher.cpp
+CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj: CMakeFiles/PlaneController.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj"
+	C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj -MF CMakeFiles\PlaneController.dir\tile_fetcher.cpp.obj.d -o CMakeFiles\PlaneController.dir\tile_fetcher.cpp.obj -c C:\QtProjects\PlaneController\tile_fetcher.cpp
+
+CMakeFiles/PlaneController.dir/tile_fetcher.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/PlaneController.dir/tile_fetcher.cpp.i"
+	C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\QtProjects\PlaneController\tile_fetcher.cpp > CMakeFiles\PlaneController.dir\tile_fetcher.cpp.i
+
+CMakeFiles/PlaneController.dir/tile_fetcher.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/PlaneController.dir/tile_fetcher.cpp.s"
+	C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\QtProjects\PlaneController\tile_fetcher.cpp -o CMakeFiles\PlaneController.dir\tile_fetcher.cpp.s
+
+CMakeFiles/PlaneController.dir/location_dialog.cpp.obj: CMakeFiles/PlaneController.dir/flags.make
+CMakeFiles/PlaneController.dir/location_dialog.cpp.obj: CMakeFiles/PlaneController.dir/includes_CXX.rsp
+CMakeFiles/PlaneController.dir/location_dialog.cpp.obj: C:/QtProjects/PlaneController/location_dialog.cpp
+CMakeFiles/PlaneController.dir/location_dialog.cpp.obj: CMakeFiles/PlaneController.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/PlaneController.dir/location_dialog.cpp.obj"
+	C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/PlaneController.dir/location_dialog.cpp.obj -MF CMakeFiles\PlaneController.dir\location_dialog.cpp.obj.d -o CMakeFiles\PlaneController.dir\location_dialog.cpp.obj -c C:\QtProjects\PlaneController\location_dialog.cpp
+
+CMakeFiles/PlaneController.dir/location_dialog.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/PlaneController.dir/location_dialog.cpp.i"
+	C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\QtProjects\PlaneController\location_dialog.cpp > CMakeFiles\PlaneController.dir\location_dialog.cpp.i
+
+CMakeFiles/PlaneController.dir/location_dialog.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/PlaneController.dir/location_dialog.cpp.s"
+	C:\IDEs\Qt\Tools\mingw1310_64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\QtProjects\PlaneController\location_dialog.cpp -o CMakeFiles\PlaneController.dir\location_dialog.cpp.s
+
 # Object files for target PlaneController
 PlaneController_OBJECTS = \
 "CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj" \
@@ -252,7 +282,9 @@ PlaneController_OBJECTS = \
 "CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj" \
 "CMakeFiles/PlaneController.dir/helpers.cpp.obj" \
 "CMakeFiles/PlaneController.dir/plane_3d_widget.cpp.obj" \
-"CMakeFiles/PlaneController.dir/uart_mcu_comms.cpp.obj"
+"CMakeFiles/PlaneController.dir/uart_mcu_comms.cpp.obj" \
+"CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj" \
+"CMakeFiles/PlaneController.dir/location_dialog.cpp.obj"
 
 # External object files for target PlaneController
 PlaneController_EXTERNAL_OBJECTS =
@@ -268,6 +300,8 @@ PlaneController.exe: CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj
 PlaneController.exe: CMakeFiles/PlaneController.dir/helpers.cpp.obj
 PlaneController.exe: CMakeFiles/PlaneController.dir/plane_3d_widget.cpp.obj
 PlaneController.exe: CMakeFiles/PlaneController.dir/uart_mcu_comms.cpp.obj
+PlaneController.exe: CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj
+PlaneController.exe: CMakeFiles/PlaneController.dir/location_dialog.cpp.obj
 PlaneController.exe: CMakeFiles/PlaneController.dir/build.make
 PlaneController.exe: C:/IDEs/Qt/6.10.3/mingw_64/lib/libQt6QuickWidgets.a
 PlaneController.exe: C:/IDEs/Qt/6.10.3/mingw_64/lib/libQt6Quick3D.a
@@ -287,7 +321,7 @@ PlaneController.exe: C:/IDEs/Qt/6.10.3/mingw_64/lib/libQt6EntryPoint.a
 PlaneController.exe: CMakeFiles/PlaneController.dir/linkLibs.rsp
 PlaneController.exe: CMakeFiles/PlaneController.dir/objects1.rsp
 PlaneController.exe: CMakeFiles/PlaneController.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable PlaneController.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX executable PlaneController.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\PlaneController.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

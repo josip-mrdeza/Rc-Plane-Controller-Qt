@@ -16,8 +16,10 @@
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMenuBar>
+#include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QTabWidget>
+#include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 #include "extra_stats_widget.h"
 #include "map_widget.h"
@@ -32,8 +34,10 @@ public:
     QWidget *centralwidget;
     QTabWidget *tab_widget_left;
     QWidget *tab;
+    QVBoxLayout *tabLayout;
     stats_widget *status_fr;
     extra_stats_widget *extra_status_fr;
+    QSpacerItem *leftTabSpacer;
     QWidget *tab_2;
     QLabel *console_label_static;
     QLabel *console_text;
@@ -60,6 +64,68 @@ public:
         MainWindow->setSizePolicy(sizePolicy);
         MainWindow->setMinimumSize(QSize(1462, 840));
         MainWindow->setMaximumSize(QSize(1462, 840));
+        MainWindow->setStyleSheet(QString::fromUtf8("QMainWindow {\n"
+"    background-color: #090c0f;\n"
+"}\n"
+"QWidget#centralwidget {\n"
+"    background-color: #090c0f;\n"
+"}\n"
+"QTabWidget::pane {\n"
+"    border: 1px solid #202b38;\n"
+"    background-color: #0c1015;\n"
+"    top: -1px;\n"
+"    border-radius: 2px;\n"
+"}\n"
+"QTabBar::tab {\n"
+"    background-color: #12171f;\n"
+"    color: #7d93a8;\n"
+"    border: 1px solid #202b38;\n"
+"    border-bottom: none;\n"
+"    padding: 6px 16px;\n"
+"    font-family: 'Consolas', 'Segoe UI', monospace;\n"
+"    font-size: 11px;\n"
+"    font-weight: bold;\n"
+"    min-width: 90px;\n"
+"    border-top-left-radius: 4px;\n"
+"    border-top-right-radius: 4px;\n"
+"}\n"
+"QTabBar::tab:selected {\n"
+"    background-color: #1a222e;\n"
+"    color: #00ffaa;\n"
+"    border-top: 2px solid #00e676;\n"
+"    border-bottom: 1px solid #1a222e;\n"
+"}\n"
+"QTabBar::tab:hover:!selected {\n"
+"    background-color: #161e28;\n"
+"    color: #c0d4e8;\n"
+"}\n"
+"QScrollBar:vertical {\n"
+"    background: #0c1015;\n"
+"    width: 8px;\n"
+"    margin: 0px;\n"
+""
+                        "}\n"
+"QScrollBar::handle:vertical {\n"
+"    background: #243344;\n"
+"    min-height: 20px;\n"
+"    border-radius: 3px;\n"
+"}\n"
+"QScrollBar::handle:vertical:hover {\n"
+"    background: #00e676;\n"
+"}\n"
+"QScrollBar:horizontal {\n"
+"    background: #0c1015;\n"
+"    height: 8px;\n"
+"    margin: 0px;\n"
+"}\n"
+"QScrollBar::handle:horizontal {\n"
+"    background: #243344;\n"
+"    min-width: 20px;\n"
+"    border-radius: 3px;\n"
+"}\n"
+"QScrollBar::handle:horizontal:hover {\n"
+"    background: #00e676;\n"
+"}"));
         MainWindow->setDocumentMode(false);
         MainWindow->setDockOptions(QMainWindow::DockOption::AllowTabbedDocks|QMainWindow::DockOption::AnimatedDocks);
         centralwidget = new QWidget(MainWindow);
@@ -70,24 +136,28 @@ public:
         tab_widget_left->setStyleSheet(QString::fromUtf8(""));
         tab = new QWidget();
         tab->setObjectName("tab");
+        tabLayout = new QVBoxLayout(tab);
+        tabLayout->setSpacing(6);
+        tabLayout->setObjectName("tabLayout");
+        tabLayout->setContentsMargins(2, 4, 2, 4);
         status_fr = new stats_widget(tab);
         status_fr->setObjectName("status_fr");
-        status_fr->setGeometry(QRect(0, 0, 330, 400));
-        sizePolicy.setHeightForWidth(status_fr->sizePolicy().hasHeightForWidth());
-        status_fr->setSizePolicy(sizePolicy);
-        status_fr->setMinimumSize(QSize(330, 400));
-        status_fr->setMaximumSize(QSize(330, 400));
-        status_fr->setFrameShape(QFrame::Shape::StyledPanel);
-        status_fr->setFrameShadow(QFrame::Shadow::Raised);
+        status_fr->setMinimumSize(QSize(324, 400));
+        status_fr->setMaximumSize(QSize(330, 410));
+
+        tabLayout->addWidget(status_fr);
+
         extra_status_fr = new extra_stats_widget(tab);
         extra_status_fr->setObjectName("extra_status_fr");
-        extra_status_fr->setGeometry(QRect(0, 400, 330, 280));
-        sizePolicy.setHeightForWidth(extra_status_fr->sizePolicy().hasHeightForWidth());
-        extra_status_fr->setSizePolicy(sizePolicy);
-        extra_status_fr->setMinimumSize(QSize(330, 280));
-        extra_status_fr->setMaximumSize(QSize(330, 280));
-        extra_status_fr->setFrameShape(QFrame::Shape::StyledPanel);
-        extra_status_fr->setFrameShadow(QFrame::Shadow::Raised);
+        extra_status_fr->setMinimumSize(QSize(324, 280));
+        extra_status_fr->setMaximumSize(QSize(330, 300));
+
+        tabLayout->addWidget(extra_status_fr);
+
+        leftTabSpacer = new QSpacerItem(20, 10, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        tabLayout->addItem(leftTabSpacer);
+
         tab_widget_left->addTab(tab, QString());
         tab_2 = new QWidget();
         tab_2->setObjectName("tab_2");
@@ -98,7 +168,7 @@ public:
         console_label_static->setMinimumSize(QSize(0, 25));
         console_label_static->setMaximumSize(QSize(16777215, 25));
         console_label_static->setAutoFillBackground(false);
-        console_label_static->setStyleSheet(QString::fromUtf8("background-color: rgb(35, 35, 35);"));
+        console_label_static->setStyleSheet(QString::fromUtf8("background-color: #151b22; color: #78909c; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold; border: 1px solid #233446; border-right: none; border-radius: 2px;"));
         console_label_static->setAlignment(Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter);
         console_label_static->setMargin(5);
         console_text = new QLabel(centralwidget);
@@ -107,7 +177,7 @@ public:
         console_text->setMinimumSize(QSize(0, 25));
         console_text->setMaximumSize(QSize(16777215, 25));
         console_text->setAutoFillBackground(false);
-        console_text->setStyleSheet(QString::fromUtf8("background-color: rgb(35, 35, 35);"));
+        console_text->setStyleSheet(QString::fromUtf8("background-color: #0d1217; color: #00ffaa; font-family: 'Consolas', monospace; font-size: 11px; font-weight: bold; border: 1px solid #233446; border-radius: 2px;"));
         console_text->setAlignment(Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter);
         console_text->setMargin(5);
         tab_widget_right = new QTabWidget(centralwidget);
@@ -151,7 +221,7 @@ public:
         retranslateUi(MainWindow);
 
         tab_widget_left->setCurrentIndex(0);
-        tab_widget_right->setCurrentIndex(1);
+        tab_widget_right->setCurrentIndex(0);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
@@ -159,7 +229,7 @@ public:
 
     void retranslateUi(QMainWindow *MainWindow)
     {
-        MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "Plane Controller", nullptr));
+        MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "TACTICAL UAV GROUND CONTROL STATION // GCS-10", nullptr));
         tab_widget_left->setTabText(tab_widget_left->indexOf(tab), QCoreApplication::translate("MainWindow", "Plane data", nullptr));
         tab_widget_left->setTabText(tab_widget_left->indexOf(tab_2), QCoreApplication::translate("MainWindow", "Controller data", nullptr));
         console_label_static->setText(QCoreApplication::translate("MainWindow", "Console output:", nullptr));

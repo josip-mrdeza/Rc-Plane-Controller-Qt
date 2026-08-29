@@ -964,19 +964,67 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMenuBar \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenubar.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenu.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QSpacerItem \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QStatusBar \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstatusbar.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QTabWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QVBoxLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
  C:/QtProjects/PlaneController/extra_stats_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
  C:/QtProjects/PlaneController/map_widget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenu.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QPointF \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
+ C:/QtProjects/PlaneController/tile_fetcher.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpixmap.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkAccessManager \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkrequest.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qhttpheaders.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSharedDataPointer \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QUrl \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q26numeric.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QSslConfiguration \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslconfiguration.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslsocket.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtcpsocket.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qabstractsocket.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qhostaddress.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslerror.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslcertificate.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qssl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFlags \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMetaType \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkReply \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkreply.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QIODevice \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkRequest \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkrequest.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkAccessManager \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkRequest \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QCache \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSet \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDir \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtMath \
  C:/QtProjects/PlaneController/plane_3d_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/QQuickView \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/qquickview.h \
@@ -1001,4 +1049,8 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQml/qqmlinfo.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QVector3D \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvectornd.h \
- C:/QtProjects/PlaneController/stats_widget.h
+ C:/QtProjects/PlaneController/stats_widget.h \
+ C:/QtProjects/PlaneController/plane_packet.h \
+ C:\QtProjects\PlaneController\location_dialog.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h

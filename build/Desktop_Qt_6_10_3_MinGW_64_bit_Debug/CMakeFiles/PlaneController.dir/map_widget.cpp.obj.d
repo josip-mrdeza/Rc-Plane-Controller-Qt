@@ -384,14 +384,19 @@ CMakeFiles/PlaneController.dir/map_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qsizepolicy.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qcursor.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qbitmap.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenu.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreevent.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QPointF \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpoint.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qbasictimer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qabstracteventdispatcher.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qeventloop.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdeadlinetimer.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreevent.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qeventpoint.h \
@@ -419,19 +424,121 @@ CMakeFiles/PlaneController.dir/map_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qinputmethod.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlocale.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qguiapplication_platform.h \
- C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_map_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
+ C:\QtProjects\PlaneController\tile_fetcher.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpixmap.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkAccessManager \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtnetworkglobal.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtnetwork-config.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtnetworkexports.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkrequest.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qhttpheaders.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatetime.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcalendar.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmetaobject.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSharedDataPointer \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qshareddata.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QUrl \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVariant \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvariant.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q26numeric.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QSslConfiguration \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslconfiguration.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslsocket.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtcpsocket.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qabstractsocket.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qhostaddress.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslerror.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslcertificate.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcryptographichash.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qssl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFlags \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qflags.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMetaType \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmetatype.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkReply \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkreply.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QIODevice \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkRequest \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkrequest.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkAccessManager \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkRequest \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QCache \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcache.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSet \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qset.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDir \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdir.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdirlisting.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfiledevice.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfile.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/filesystem \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_fwd.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_path.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/locale \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwctype \
+ C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_base.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_inline.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.tcc \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/time_members.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/messages_members.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/codecvt.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets_nonio.tcc \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_conv.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iomanip \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/quoted_string.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/sstream \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/istream \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ios \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.tcc \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ostream \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream.tcc \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/sstream.tcc \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/codecvt \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_dir.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/fs_ops.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfileinfo.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimezone.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtMath \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmath.h \
+ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_map_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QApplication \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qapplication.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QGraphicsView \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgraphicsview.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QPushButton \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qpushbutton.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractbutton.h \
+ C:/QtProjects/PlaneController/map_menu_widget.h \
+ C:\QtProjects\PlaneController\location_dialog.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPainter \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpainter.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextoption.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpen.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qscrollarea.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgraphicsscene.h \
- C:/QtProjects/PlaneController/map_menu_widget.h
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPainterPath \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpainterpath.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDebug \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdebug.h

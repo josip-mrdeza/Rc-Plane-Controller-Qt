@@ -271,6 +271,30 @@ helpers.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/helpers.cpp.s
 .PHONY : helpers.cpp.s
 
+location_dialog.obj: location_dialog.cpp.obj
+.PHONY : location_dialog.obj
+
+# target to build an object file
+location_dialog.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/location_dialog.cpp.obj
+.PHONY : location_dialog.cpp.obj
+
+location_dialog.i: location_dialog.cpp.i
+.PHONY : location_dialog.i
+
+# target to preprocess a source file
+location_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/location_dialog.cpp.i
+.PHONY : location_dialog.cpp.i
+
+location_dialog.s: location_dialog.cpp.s
+.PHONY : location_dialog.s
+
+# target to generate assembly for a file
+location_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/location_dialog.cpp.s
+.PHONY : location_dialog.cpp.s
+
 main.obj: main.cpp.obj
 .PHONY : main.obj
 
@@ -439,6 +463,30 @@ stats_widget.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/stats_widget.cpp.s
 .PHONY : stats_widget.cpp.s
 
+tile_fetcher.obj: tile_fetcher.cpp.obj
+.PHONY : tile_fetcher.obj
+
+# target to build an object file
+tile_fetcher.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/tile_fetcher.cpp.obj
+.PHONY : tile_fetcher.cpp.obj
+
+tile_fetcher.i: tile_fetcher.cpp.i
+.PHONY : tile_fetcher.i
+
+# target to preprocess a source file
+tile_fetcher.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/tile_fetcher.cpp.i
+.PHONY : tile_fetcher.cpp.i
+
+tile_fetcher.s: tile_fetcher.cpp.s
+.PHONY : tile_fetcher.s
+
+# target to generate assembly for a file
+tile_fetcher.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/tile_fetcher.cpp.s
+.PHONY : tile_fetcher.cpp.s
+
 uart_mcu_comms.obj: uart_mcu_comms.cpp.obj
 .PHONY : uart_mcu_comms.obj
 
@@ -487,6 +535,9 @@ help:
 	@echo ... helpers.obj
 	@echo ... helpers.i
 	@echo ... helpers.s
+	@echo ... location_dialog.obj
+	@echo ... location_dialog.i
+	@echo ... location_dialog.s
 	@echo ... main.obj
 	@echo ... main.i
 	@echo ... main.s
@@ -508,6 +559,9 @@ help:
 	@echo ... stats_widget.obj
 	@echo ... stats_widget.i
 	@echo ... stats_widget.s
+	@echo ... tile_fetcher.obj
+	@echo ... tile_fetcher.i
+	@echo ... tile_fetcher.s
 	@echo ... uart_mcu_comms.obj
 	@echo ... uart_mcu_comms.i
 	@echo ... uart_mcu_comms.s

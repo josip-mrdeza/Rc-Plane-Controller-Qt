@@ -384,12 +384,7 @@ CMakeFiles/PlaneController.dir/stats_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qsizepolicy.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qcursor.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qbitmap.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpicture.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextdocument.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
+ C:\QtProjects\PlaneController\plane_packet.h \
  C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_stats_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVariant \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvariant.h \
@@ -408,29 +403,17 @@ CMakeFiles/PlaneController.dir/stats_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlocale.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qguiapplication_platform.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QGridLayout \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QHBoxLayout \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlayoutitem.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qboxlayout.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qgridlayout.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QHeaderView \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qheaderview.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemview.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qabstractitemmodel.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qitemselectionmodel.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstyleoption.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractspinbox.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvalidator.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qregularexpression.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qslider.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractslider.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstyle.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabbar.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qrubberband.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QTableWidget \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtablewidget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtableview.h
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QLabel \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpicture.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextdocument.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QVBoxLayout

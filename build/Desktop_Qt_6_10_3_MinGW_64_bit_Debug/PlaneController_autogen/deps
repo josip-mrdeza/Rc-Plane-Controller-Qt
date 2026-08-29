@@ -19,27 +19,39 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtConcurrent/qtconcurrenttask.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtConcurrent/qtconcurrentthreadengine.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtConcurrent/qtconcurrentversion.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QCache \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDateTime \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDeadlineTimer \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDebug \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDir \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QEvent \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFlags \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QFuture \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QHash \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QIODevice \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QList \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMap \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMargins \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMetaType \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMutex \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QPointF \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QQueue \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QRect \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QRectF \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSet \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSharedDataPointer \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSize \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSizeF \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QStringList \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QUrl \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVariant \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtCore \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtCoreDepends \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtMath \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q17memory.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20algorithm.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20chrono.h \
@@ -317,8 +329,12 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qyieldcpu.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMatrix4x4 \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPixmap \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QTransform \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QVector3D \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible_base.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaction.h \
@@ -368,6 +384,24 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindow.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs_win.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkAccessManager \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkReply \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QNetworkRequest \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QSslConfiguration \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qabstractsocket.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qhostaddress.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qhttpheaders.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkaccessmanager.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkreply.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkrequest.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qssl.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslcertificate.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslconfiguration.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslerror.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslsocket.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtcpsocket.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtnetwork-config.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtnetworkexports.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qtnetworkglobal.h \
@@ -403,6 +437,7 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialport.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qserialportglobal.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QDialog \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
@@ -410,10 +445,10 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractslider.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractspinbox.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qdialog.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmainwindow.h \
-	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmenu.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qrubberband.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qsizepolicy.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qslider.h \
@@ -1669,6 +1704,8 @@ PlaneController_autogen/timestamp: \
 	C:/QtProjects/PlaneController/extra_stats_widget.h \
 	C:/QtProjects/PlaneController/helpers.cpp \
 	C:/QtProjects/PlaneController/helpers.h \
+	C:/QtProjects/PlaneController/location_dialog.cpp \
+	C:/QtProjects/PlaneController/location_dialog.h \
 	C:/QtProjects/PlaneController/main.cpp \
 	C:/QtProjects/PlaneController/mainwindow.cpp \
 	C:/QtProjects/PlaneController/mainwindow.h \
@@ -1682,9 +1719,12 @@ PlaneController_autogen/timestamp: \
 	C:/QtProjects/PlaneController/plane_packet.h \
 	C:/QtProjects/PlaneController/stats_widget.cpp \
 	C:/QtProjects/PlaneController/stats_widget.h \
+	C:/QtProjects/PlaneController/tile_fetcher.cpp \
+	C:/QtProjects/PlaneController/tile_fetcher.h \
 	C:/QtProjects/PlaneController/uart_mcu_comms.cpp \
 	C:/QtProjects/PlaneController/uart_mcu_comms.h \
 	C:/QtProjects/PlaneController/extra_stats_widget.ui \
+	C:/QtProjects/PlaneController/location_dialog.ui \
 	C:/QtProjects/PlaneController/mainwindow.ui \
 	C:/QtProjects/PlaneController/map_menu_widget.ui \
 	C:/QtProjects/PlaneController/map_widget.ui \

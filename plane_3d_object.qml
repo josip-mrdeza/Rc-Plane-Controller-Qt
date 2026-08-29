@@ -20,7 +20,7 @@ Item {
 
         environment: SceneEnvironment {
             backgroundMode: SceneEnvironment.Color
-            clearColor: "#222222"
+            clearColor: "#0c0f13"
 
             // InfiniteGrid is added here inside the environment in Qt 6
             InfiniteGrid {

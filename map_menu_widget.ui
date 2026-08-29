@@ -6,87 +6,174 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>200</width>
-    <height>200</height>
+    <width>230</width>
+    <height>230</height>
    </rect>
   </property>
-  <property name="windowTitle">
-   <string>Frame</string>
+  <property name="minimumSize">
+   <size>
+    <width>230</width>
+    <height>230</height>
+   </size>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0">
+  <property name="maximumSize">
+   <size>
+    <width>230</width>
+    <height>230</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Tactical Context Menu</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QFrame#map_menu_widget {
+    background-color: rgba(18, 22, 28, 0.95);
+    border: 2px solid #00e676;
+    border-radius: 6px;
+}
+QLabel#headerCoordLabel {
+    color: #00ffaa;
+    font-family: 'Consolas', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 4px;
+    background-color: #0d1217;
+    border-bottom: 1px solid #23342b;
+    border-radius: 2px;
+}
+QPushButton {
+    background-color: #1a222c;
+    color: #cfd8dc;
+    border: 1px solid #334454;
+    border-radius: 3px;
+    padding: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 10px;
+}
+QPushButton:hover {
+    background-color: #26384a;
+    color: #00ffcc;
+    border: 1px solid #00e676;
+}
+QPushButton:pressed {
+    background-color: #101c26;
+    color: #ffffff;
+}
+QPushButton#pilot {
+    color: #ff9100;
+    border-left: 3px solid #ff9100;
+}
+QPushButton#pilot:hover {
+    background-color: #3b2814;
+    color: #ffb74d;
+    border-left: 3px solid #ffb74d;
+}
+QPushButton#waypoint {
+    color: #00e676;
+    border-left: 3px solid #00e676;
+}
+QPushButton#waypoint:hover {
+    background-color: #163824;
+    color: #69f0ae;
+    border-left: 3px solid #69f0ae;
+}
+QPushButton#placeholder1 {
+    color: #00b0ff;
+    border-left: 3px solid #00b0ff;
+}
+QPushButton#placeholder1:hover {
+    background-color: #132d3d;
+    color: #40c4ff;
+    border-left: 3px solid #40c4ff;
+}
+QPushButton#placeholder2 {
+    color: #ff5252;
+    border-left: 3px solid #ff5252;
+}
+QPushButton#placeholder2:hover {
+    background-color: #381a1a;
+    color: #ff8a80;
+    border-left: 3px solid #ff8a80;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>6</number>
+   </property>
+   <property name="leftMargin">
+    <number>8</number>
+   </property>
+   <property name="topMargin">
+    <number>8</number>
+   </property>
+   <property name="rightMargin">
+    <number>8</number>
+   </property>
+   <property name="bottomMargin">
+    <number>8</number>
+   </property>
+   <item>
+    <widget class="QLabel" name="headerCoordLabel">
+     <property name="text">
+      <string>// TARGET VECTOR //</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QPushButton" name="pilot">
      <property name="minimumSize">
       <size>
-       <width>100</width>
-       <height>40</height>
-      </size>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>200</width>
-       <height>40</height>
+       <width>0</width>
+       <height>34</height>
       </size>
      </property>
      <property name="text">
-      <string>Pilot towards point</string>
+      <string>► PILOT TOWARDS POINT</string>
      </property>
     </widget>
    </item>
-   <item row="1" column="0">
+   <item>
     <widget class="QPushButton" name="waypoint">
      <property name="minimumSize">
       <size>
-       <width>100</width>
-       <height>40</height>
-      </size>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>200</width>
-       <height>40</height>
+       <width>0</width>
+       <height>34</height>
       </size>
      </property>
      <property name="text">
-      <string>Add to waypoint</string>
+      <string>+ ADD TO WAYPOINTS</string>
      </property>
     </widget>
    </item>
-   <item row="2" column="0">
+   <item>
     <widget class="QPushButton" name="placeholder1">
      <property name="minimumSize">
       <size>
-       <width>100</width>
-       <height>40</height>
-      </size>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>200</width>
-       <height>40</height>
+       <width>0</width>
+       <height>34</height>
       </size>
      </property>
      <property name="text">
-      <string>Placeholder</string>
+      <string>◎ CENTER ON PLANE</string>
      </property>
     </widget>
    </item>
-   <item row="3" column="0">
+   <item>
     <widget class="QPushButton" name="placeholder2">
      <property name="minimumSize">
       <size>
-       <width>100</width>
-       <height>40</height>
-      </size>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>200</width>
-       <height>40</height>
+       <width>0</width>
+       <height>34</height>
       </size>
      </property>
      <property name="text">
-      <string>Placeholder</string>
+      <string>✕ CLEAR WAYPOINTS</string>
      </property>
     </widget>
    </item>

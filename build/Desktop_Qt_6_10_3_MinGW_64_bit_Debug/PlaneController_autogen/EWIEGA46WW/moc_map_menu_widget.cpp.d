@@ -1,5 +1,6 @@
 C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/EWIEGA46WW/moc_map_menu_widget.cpp: C:/QtProjects/PlaneController/map_menu_widget.h \
   C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/moc_predefs.h \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QPointF \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q17memory.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20functional.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20iterator.h \
