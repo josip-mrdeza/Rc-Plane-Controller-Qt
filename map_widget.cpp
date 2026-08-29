@@ -29,6 +29,9 @@ map_widget::map_widget(QWidget *parent)
     // Hook up map_menu signals
     connect(ui->map_menu, &map_menu_widget::pilotToRequested, this, &map_widget::setPilotTarget);
     connect(ui->map_menu, &map_menu_widget::addWaypointRequested, this, &map_widget::addWaypoint);
+    connect(ui->map_menu, &map_menu_widget::connectFromLastWpRequested, this, &map_widget::connectFromLastWaypoint);
+    connect(ui->map_menu, &map_menu_widget::removeWaypointRequested, this, &map_widget::removeWaypoint);
+    connect(ui->map_menu, &map_menu_widget::connectLastWpToRequested, this, &map_widget::connectLastWaypointTo);
     connect(ui->map_menu, &map_menu_widget::centerOnPlaneRequested, this, &map_widget::centerOnPlane);
     connect(ui->map_menu, &map_menu_widget::clearWaypointsRequested, this, &map_widget::clearWaypoints);
 
@@ -171,6 +174,24 @@ void map_widget::centerOnController()
     update();
 }
 
+int map_widget::findWaypointNearScreen(const QPointF &screenPos, double maxDistPx) const
+{
+    int closestIdx = -1;
+    double minDistSq = maxDistPx * maxDistPx;
+
+    for (int i = 0; i < m_waypoints.size(); ++i) {
+        QPointF wpScreen = latLonToScreen(m_waypoints[i].lat, m_waypoints[i].lon);
+        double dx = wpScreen.x() - screenPos.x();
+        double dy = wpScreen.y() - screenPos.y();
+        double distSq = dx * dx + dy * dy;
+        if (distSq < minDistSq) {
+            minDistSq = distSq;
+            closestIdx = i;
+        }
+    }
+    return closestIdx;
+}
+
 void map_widget::addWaypoint(double lat, double lon)
 {
     TacticalWaypoint wp;
@@ -178,6 +199,54 @@ void map_widget::addWaypoint(double lat, double lon)
     wp.lon = lon;
     wp.label = QString("WP%1").arg(m_waypoints.size() + 1);
     m_waypoints.append(wp);
+    update();
+}
+
+void map_widget::connectFromLastWaypoint(double lat, double lon)
+{
+    int prevIdx = m_waypoints.size() - 1;
+    addWaypoint(lat, lon);
+    if (prevIdx >= 0) {
+        m_waypointLinks.append(qMakePair(prevIdx, m_waypoints.size() - 1));
+    }
+    update();
+}
+
+void map_widget::connectLastWaypointTo(int targetIndex)
+{
+    if (m_waypoints.isEmpty() || targetIndex < 0 || targetIndex >= m_waypoints.size()) return;
+    int lastIdx = m_waypoints.size() - 1;
+    if (lastIdx == targetIndex) return;
+
+    for (const auto &link : m_waypointLinks) {
+        if (link.first == lastIdx && link.second == targetIndex) return;
+    }
+    m_waypointLinks.append(qMakePair(lastIdx, targetIndex));
+    update();
+}
+
+void map_widget::removeWaypoint(int index)
+{
+    if (index < 0 || index >= m_waypoints.size()) return;
+
+    m_waypoints.removeAt(index);
+
+    // Renumber remaining waypoints
+    for (int i = 0; i < m_waypoints.size(); ++i) {
+        m_waypoints[i].label = QString("WP%1").arg(i + 1);
+    }
+
+    // Update waypoint links
+    QVector<QPair<int, int>> updatedLinks;
+    for (const auto &link : m_waypointLinks) {
+        if (link.first == index || link.second == index) {
+            continue; // Drop link touching deleted waypoint
+        }
+        int f = link.first > index ? link.first - 1 : link.first;
+        int t = link.second > index ? link.second - 1 : link.second;
+        updatedLinks.append(qMakePair(f, t));
+    }
+    m_waypointLinks = updatedLinks;
     update();
 }
 
@@ -192,6 +261,7 @@ void map_widget::setPilotTarget(double lat, double lon)
 void map_widget::clearWaypoints()
 {
     m_waypoints.clear();
+    m_waypointLinks.clear();
     m_hasPilotTarget = false;
     update();
 }
@@ -417,26 +487,58 @@ void map_widget::drawWaypoints(QPainter &painter)
 
     painter.save();
 
-    QPainterPath routePath;
-    if (m_hasPlanePos) {
-        routePath.moveTo(latLonToScreen(m_planeLat, m_planeLon));
+    // 1. Draw dashed line from plane to the initial waypoint
+    if (m_hasPlanePos && !m_waypoints.isEmpty()) {
+        QPointF planePt = latLonToScreen(m_planeLat, m_planeLon);
+        QPointF wp0Pt = latLonToScreen(m_waypoints[0].lat, m_waypoints[0].lon);
+        painter.setPen(QPen(QColor(0, 230, 118, 130), 2, Qt::DashLine, Qt::RoundCap, Qt::RoundJoin));
+        painter.drawLine(planePt, wp0Pt);
     }
-
-    for (int i = 0; i < m_waypoints.size(); ++i) {
-        QPointF pt = latLonToScreen(m_waypoints[i].lat, m_waypoints[i].lon);
-        if (i == 0 && !m_hasPlanePos) {
-            routePath.moveTo(pt);
-        } else {
-            routePath.lineTo(pt);
-        }
-    }
-
-    painter.setPen(QPen(QColor(0, 230, 118, 160), 2, Qt::DashLine, Qt::RoundCap, Qt::RoundJoin));
-    painter.drawPath(routePath);
 
     QFont wpFont("Consolas", 8, QFont::Bold);
     painter.setFont(wpFont);
 
+    // 2. Draw explicit waypoint connections (if any) or sequential route
+    if (!m_waypointLinks.isEmpty()) {
+        for (const auto &link : m_waypointLinks) {
+            if (link.first < 0 || link.first >= m_waypoints.size() ||
+                link.second < 0 || link.second >= m_waypoints.size()) continue;
+
+            QPointF p1 = latLonToScreen(m_waypoints[link.first].lat, m_waypoints[link.first].lon);
+            QPointF p2 = latLonToScreen(m_waypoints[link.second].lat, m_waypoints[link.second].lon);
+
+            painter.setPen(QPen(QColor(0, 229, 255, 200), 2, Qt::DashLine, Qt::RoundCap, Qt::RoundJoin));
+            painter.drawLine(p1, p2);
+
+            // Distance tag on the connection line
+            double legDist = calculateDistanceMeters(m_waypoints[link.first].lat, m_waypoints[link.first].lon,
+                                                    m_waypoints[link.second].lat, m_waypoints[link.second].lon);
+            QString legStr = (legDist >= 1000.0) ? QString("%1 km").arg(legDist / 1000.0, 0, 'f', 1) : QString("%1 m").arg(qRound(legDist));
+
+            QPointF midPt((p1.x() + p2.x()) / 2.0, (p1.y() + p2.y()) / 2.0);
+            QRectF tagRect(midPt.x() - 25, midPt.y() - 8, 50, 16);
+            painter.setBrush(QColor(10, 14, 20, 230));
+            painter.setPen(QPen(QColor(0, 229, 255, 180), 1));
+            painter.drawRoundedRect(tagRect, 3, 3);
+            painter.setPen(QColor(0, 229, 255));
+            painter.drawText(tagRect, Qt::AlignCenter, legStr);
+        }
+    } else if (m_waypoints.size() > 1) {
+        // Sequential route path
+        QPainterPath routePath;
+        for (int i = 0; i < m_waypoints.size(); ++i) {
+            QPointF pt = latLonToScreen(m_waypoints[i].lat, m_waypoints[i].lon);
+            if (i == 0) {
+                routePath.moveTo(pt);
+            } else {
+                routePath.lineTo(pt);
+            }
+        }
+        painter.setPen(QPen(QColor(0, 230, 118, 160), 2, Qt::DashLine, Qt::RoundCap, Qt::RoundJoin));
+        painter.drawPath(routePath);
+    }
+
+    // 3. Draw Waypoint nodes and callsign tags
     for (const TacticalWaypoint &wp : m_waypoints) {
         QPointF screenPt = latLonToScreen(wp.lat, wp.lon);
 
@@ -444,13 +546,13 @@ void map_widget::drawWaypoints(QPainter &painter)
         painter.setPen(QPen(QColor(15, 25, 18), 1));
         painter.drawEllipse(screenPt, 6, 6);
 
-        painter.setPen(QPen(QColor(0, 255, 150), 1));
-        painter.drawEllipse(screenPt, 9, 9);
+        painter.setPen(QPen(QColor(0, 255, 150), 1.5));
+        painter.drawEllipse(screenPt, 10, 10);
 
-        QRectF labelRect(screenPt.x() + 10, screenPt.y() - 14, 42, 16);
-        painter.setBrush(QColor(15, 22, 28, 220));
+        QRectF labelRect(screenPt.x() + 12, screenPt.y() - 14, 44, 16);
+        painter.setBrush(QColor(13, 17, 23, 230));
         painter.setPen(QPen(QColor(0, 230, 118), 1));
-        painter.drawRoundedRect(labelRect, 2, 2);
+        painter.drawRoundedRect(labelRect, 3, 3);
 
         painter.setPen(QColor(0, 255, 150));
         painter.drawText(labelRect, Qt::AlignCenter, wp.label);
@@ -846,7 +948,15 @@ void map_widget::mousePressEvent(QMouseEvent *event)
         double lat = 0.0, lon = 0.0;
         screenToLatLon(event->position(), lat, lon);
 
-        ui->map_menu->setTargetCoordinates(lat, lon);
+        int clickedWp = findWaypointNearScreen(event->position(), 22.0);
+        int lastWp = m_waypoints.isEmpty() ? -1 : (m_waypoints.size() - 1);
+
+        if (clickedWp >= 0) {
+            ui->map_menu->configureForWaypoint(clickedWp, m_waypoints[clickedWp].label, lastWp);
+        } else {
+            ui->map_menu->configureForLocation(lat, lon, lastWp);
+        }
+
         ui->map_menu->lastClickOnMap = event->position();
 
         int menuW = ui->map_menu->width();

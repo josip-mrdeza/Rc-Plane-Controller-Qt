@@ -6,20 +6,20 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>230</width>
-    <height>230</height>
+    <width>240</width>
+    <height>245</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>230</width>
-    <height>230</height>
+    <width>240</width>
+    <height>245</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>230</width>
-    <height>230</height>
+    <width>260</width>
+    <height>260</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -27,7 +27,7 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QFrame#map_menu_widget {
-    background-color: rgba(18, 22, 28, 0.95);
+    background-color: rgba(15, 20, 26, 0.96);
     border: 2px solid #00e676;
     border-radius: 6px;
 }
@@ -36,64 +36,71 @@ QLabel#headerCoordLabel {
     font-family: 'Consolas', monospace;
     font-size: 10px;
     font-weight: bold;
-    padding: 2px 4px;
+    padding: 3px 4px;
     background-color: #0d1217;
     border-bottom: 1px solid #23342b;
     border-radius: 2px;
 }
 QPushButton {
-    background-color: #1a222c;
+    background-color: #161e27;
     color: #cfd8dc;
-    border: 1px solid #334454;
+    border: 1px solid #283747;
     border-radius: 3px;
-    padding: 6px;
+    padding: 5px 8px;
     font-family: 'Consolas', monospace;
     font-size: 11px;
     font-weight: bold;
     text-align: left;
-    padding-left: 10px;
 }
 QPushButton:hover {
-    background-color: #26384a;
-    color: #00ffcc;
-    border: 1px solid #00e676;
+    background-color: #243445;
+    color: #ffffff;
+    border: 1px solid #00ffaa;
 }
 QPushButton:pressed {
     background-color: #101c26;
-    color: #ffffff;
 }
-QPushButton#pilot {
-    color: #ff9100;
-    border-left: 3px solid #ff9100;
+QPushButton#btn_connect {
+    color: #00e5ff;
+    border-left: 3px solid #00e5ff;
 }
-QPushButton#pilot:hover {
-    background-color: #3b2814;
-    color: #ffb74d;
-    border-left: 3px solid #ffb74d;
+QPushButton#btn_connect:hover {
+    background-color: #112d3d;
+    color: #80d8ff;
+    border-left: 3px solid #80d8ff;
 }
-QPushButton#waypoint {
+QPushButton#btn_waypoint {
     color: #00e676;
     border-left: 3px solid #00e676;
 }
-QPushButton#waypoint:hover {
-    background-color: #163824;
+QPushButton#btn_waypoint:hover {
+    background-color: #153823;
     color: #69f0ae;
     border-left: 3px solid #69f0ae;
 }
-QPushButton#placeholder1 {
-    color: #00b0ff;
-    border-left: 3px solid #00b0ff;
+QPushButton#btn_pilot {
+    color: #ff9100;
+    border-left: 3px solid #ff9100;
 }
-QPushButton#placeholder1:hover {
-    background-color: #132d3d;
+QPushButton#btn_pilot:hover {
+    background-color: #382512;
+    color: #ffb74d;
+    border-left: 3px solid #ffb74d;
+}
+QPushButton#btn_center {
     color: #40c4ff;
     border-left: 3px solid #40c4ff;
 }
-QPushButton#placeholder2 {
+QPushButton#btn_center:hover {
+    background-color: #142a3a;
+    color: #80d8ff;
+    border-left: 3px solid #80d8ff;
+}
+QPushButton#btn_clear {
     color: #ff5252;
     border-left: 3px solid #ff5252;
 }
-QPushButton#placeholder2:hover {
+QPushButton#btn_clear:hover {
     background-color: #381a1a;
     color: #ff8a80;
     border-left: 3px solid #ff8a80;
@@ -101,19 +108,19 @@ QPushButton#placeholder2:hover {
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="spacing">
-    <number>6</number>
+    <number>4</number>
    </property>
    <property name="leftMargin">
-    <number>8</number>
+    <number>6</number>
    </property>
    <property name="topMargin">
-    <number>8</number>
+    <number>6</number>
    </property>
    <property name="rightMargin">
-    <number>8</number>
+    <number>6</number>
    </property>
    <property name="bottomMargin">
-    <number>8</number>
+    <number>6</number>
    </property>
    <item>
     <widget class="QLabel" name="headerCoordLabel">
@@ -126,24 +133,24 @@ QPushButton#placeholder2:hover {
     </widget>
    </item>
    <item>
-    <widget class="QPushButton" name="pilot">
+    <widget class="QPushButton" name="btn_connect">
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>34</height>
+       <height>30</height>
       </size>
      </property>
      <property name="text">
-      <string>► PILOT TOWARDS POINT</string>
+      <string>🔗 CONNECT FROM LAST WP</string>
      </property>
     </widget>
    </item>
    <item>
-    <widget class="QPushButton" name="waypoint">
+    <widget class="QPushButton" name="btn_waypoint">
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>34</height>
+       <height>30</height>
       </size>
      </property>
      <property name="text">
@@ -152,11 +159,24 @@ QPushButton#placeholder2:hover {
     </widget>
    </item>
    <item>
-    <widget class="QPushButton" name="placeholder1">
+    <widget class="QPushButton" name="btn_pilot">
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>34</height>
+       <height>30</height>
+      </size>
+     </property>
+     <property name="text">
+      <string>► PILOT TOWARDS POINT</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btn_center">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>30</height>
       </size>
      </property>
      <property name="text">
@@ -165,15 +185,15 @@ QPushButton#placeholder2:hover {
     </widget>
    </item>
    <item>
-    <widget class="QPushButton" name="placeholder2">
+    <widget class="QPushButton" name="btn_clear">
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>34</height>
+       <height>30</height>
       </size>
      </property>
      <property name="text">
-      <string>✕ CLEAR WAYPOINTS</string>
+      <string>✕ CLEAR ALL WAYPOINTS</string>
      </property>
     </widget>
    </item>

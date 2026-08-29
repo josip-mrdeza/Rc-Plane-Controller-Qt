@@ -44,12 +44,18 @@ template <> constexpr inline auto map_menu_widget::qt_create_metaobjectdata<qt_m
         "lat",
         "lon",
         "addWaypointRequested",
+        "connectFromLastWpRequested",
+        "removeWaypointRequested",
+        "wpIndex",
+        "connectLastWpToRequested",
+        "targetWpIndex",
         "centerOnPlaneRequested",
         "clearWaypointsRequested",
-        "pilot_clicked",
-        "waypoint_clicked",
-        "placeholder1_clicked",
-        "placeholder2_clicked"
+        "onConnectClicked",
+        "onWaypointActionClicked",
+        "onPilotClicked",
+        "onCenterClicked",
+        "onClearClicked"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -61,18 +67,32 @@ template <> constexpr inline auto map_menu_widget::qt_create_metaobjectdata<qt_m
         QtMocHelpers::SignalData<void(double, double)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Double, 3 }, { QMetaType::Double, 4 },
         }}),
+        // Signal 'connectFromLastWpRequested'
+        QtMocHelpers::SignalData<void(double, double)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 3 }, { QMetaType::Double, 4 },
+        }}),
+        // Signal 'removeWaypointRequested'
+        QtMocHelpers::SignalData<void(int)>(7, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 8 },
+        }}),
+        // Signal 'connectLastWpToRequested'
+        QtMocHelpers::SignalData<void(int)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 10 },
+        }}),
         // Signal 'centerOnPlaneRequested'
-        QtMocHelpers::SignalData<void()>(6, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(11, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'clearWaypointsRequested'
-        QtMocHelpers::SignalData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
-        // Slot 'pilot_clicked'
-        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'waypoint_clicked'
-        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'placeholder1_clicked'
-        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'placeholder2_clicked'
-        QtMocHelpers::SlotData<void()>(11, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(12, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'onConnectClicked'
+        QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onWaypointActionClicked'
+        QtMocHelpers::SlotData<void()>(14, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onPilotClicked'
+        QtMocHelpers::SlotData<void()>(15, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onCenterClicked'
+        QtMocHelpers::SlotData<void()>(16, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onClearClicked'
+        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -98,12 +118,16 @@ void map_menu_widget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int 
         switch (_id) {
         case 0: _t->pilotToRequested((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
         case 1: _t->addWaypointRequested((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
-        case 2: _t->centerOnPlaneRequested(); break;
-        case 3: _t->clearWaypointsRequested(); break;
-        case 4: _t->pilot_clicked(); break;
-        case 5: _t->waypoint_clicked(); break;
-        case 6: _t->placeholder1_clicked(); break;
-        case 7: _t->placeholder2_clicked(); break;
+        case 2: _t->connectFromLastWpRequested((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
+        case 3: _t->removeWaypointRequested((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 4: _t->connectLastWpToRequested((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 5: _t->centerOnPlaneRequested(); break;
+        case 6: _t->clearWaypointsRequested(); break;
+        case 7: _t->onConnectClicked(); break;
+        case 8: _t->onWaypointActionClicked(); break;
+        case 9: _t->onPilotClicked(); break;
+        case 10: _t->onCenterClicked(); break;
+        case 11: _t->onClearClicked(); break;
         default: ;
         }
     }
@@ -112,9 +136,15 @@ void map_menu_widget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int 
             return;
         if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)(double , double )>(_a, &map_menu_widget::addWaypointRequested, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)()>(_a, &map_menu_widget::centerOnPlaneRequested, 2))
+        if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)(double , double )>(_a, &map_menu_widget::connectFromLastWpRequested, 2))
             return;
-        if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)()>(_a, &map_menu_widget::clearWaypointsRequested, 3))
+        if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)(int )>(_a, &map_menu_widget::removeWaypointRequested, 3))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)(int )>(_a, &map_menu_widget::connectLastWpToRequested, 4))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)()>(_a, &map_menu_widget::centerOnPlaneRequested, 5))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (map_menu_widget::*)()>(_a, &map_menu_widget::clearWaypointsRequested, 6))
             return;
     }
 }
@@ -138,14 +168,14 @@ int map_menu_widget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 8)
+        if (_id < 12)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 8;
+        _id -= 12;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 8)
+        if (_id < 12)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 8;
+        _id -= 12;
     }
     return _id;
 }
@@ -163,14 +193,32 @@ void map_menu_widget::addWaypointRequested(double _t1, double _t2)
 }
 
 // SIGNAL 2
-void map_menu_widget::centerOnPlaneRequested()
+void map_menu_widget::connectFromLastWpRequested(double _t1, double _t2)
 {
-    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
+    QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1, _t2);
 }
 
 // SIGNAL 3
+void map_menu_widget::removeWaypointRequested(int _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1);
+}
+
+// SIGNAL 4
+void map_menu_widget::connectLastWpToRequested(int _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 4, nullptr, _t1);
+}
+
+// SIGNAL 5
+void map_menu_widget::centerOnPlaneRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 5, nullptr);
+}
+
+// SIGNAL 6
 void map_menu_widget::clearWaypointsRequested()
 {
-    QMetaObject::activate(this, &staticMetaObject, 3, nullptr);
+    QMetaObject::activate(this, &staticMetaObject, 6, nullptr);
 }
 QT_WARNING_POP

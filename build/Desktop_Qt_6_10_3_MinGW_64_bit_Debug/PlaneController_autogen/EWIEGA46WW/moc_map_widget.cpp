@@ -50,6 +50,11 @@ template <> constexpr inline auto map_widget::qt_create_metaobjectdata<qt_meta_t
         "centerOnPlane",
         "centerOnController",
         "addWaypoint",
+        "connectFromLastWaypoint",
+        "removeWaypoint",
+        "index",
+        "connectLastWaypointTo",
+        "targetIndex",
         "setPilotTarget",
         "clearWaypoints",
         "cycleMapLayer",
@@ -81,20 +86,32 @@ template <> constexpr inline auto map_widget::qt_create_metaobjectdata<qt_meta_t
         QtMocHelpers::SlotData<void(double, double)>(10, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Double, 3 }, { QMetaType::Double, 4 },
         }}),
-        // Slot 'setPilotTarget'
+        // Slot 'connectFromLastWaypoint'
         QtMocHelpers::SlotData<void(double, double)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Double, 3 }, { QMetaType::Double, 4 },
         }}),
+        // Slot 'removeWaypoint'
+        QtMocHelpers::SlotData<void(int)>(12, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 13 },
+        }}),
+        // Slot 'connectLastWaypointTo'
+        QtMocHelpers::SlotData<void(int)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 15 },
+        }}),
+        // Slot 'setPilotTarget'
+        QtMocHelpers::SlotData<void(double, double)>(16, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 3 }, { QMetaType::Double, 4 },
+        }}),
         // Slot 'clearWaypoints'
-        QtMocHelpers::SlotData<void()>(12, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(17, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'cycleMapLayer'
-        QtMocHelpers::SlotData<void()>(13, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'onTileReady'
-        QtMocHelpers::SlotData<void(int, int, int)>(14, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { QMetaType::Int, 15 }, { QMetaType::Int, 16 }, { QMetaType::Int, 17 },
+        QtMocHelpers::SlotData<void(int, int, int)>(19, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { QMetaType::Int, 20 }, { QMetaType::Int, 21 }, { QMetaType::Int, 22 },
         }}),
         // Slot 'onPulseTimer'
-        QtMocHelpers::SlotData<void()>(18, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(23, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -125,11 +142,14 @@ void map_widget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, 
         case 4: _t->centerOnPlane(); break;
         case 5: _t->centerOnController(); break;
         case 6: _t->addWaypoint((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
-        case 7: _t->setPilotTarget((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
-        case 8: _t->clearWaypoints(); break;
-        case 9: _t->cycleMapLayer(); break;
-        case 10: _t->onTileReady((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[3]))); break;
-        case 11: _t->onPulseTimer(); break;
+        case 7: _t->connectFromLastWaypoint((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
+        case 8: _t->removeWaypoint((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 9: _t->connectLastWaypointTo((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 10: _t->setPilotTarget((*reinterpret_cast<std::add_pointer_t<double>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2]))); break;
+        case 11: _t->clearWaypoints(); break;
+        case 12: _t->cycleMapLayer(); break;
+        case 13: _t->onTileReady((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[3]))); break;
+        case 14: _t->onPulseTimer(); break;
         default: ;
         }
     }
@@ -160,14 +180,14 @@ int map_widget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 12)
+        if (_id < 15)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 12;
+        _id -= 15;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 12)
+        if (_id < 15)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 12;
+        _id -= 15;
     }
     return _id;
 }

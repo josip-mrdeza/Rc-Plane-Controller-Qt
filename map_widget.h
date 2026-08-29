@@ -55,6 +55,9 @@ public slots:
     void centerOnPlane();
     void centerOnController();
     void addWaypoint(double lat, double lon);
+    void connectFromLastWaypoint(double lat, double lon);
+    void removeWaypoint(int index);
+    void connectLastWaypointTo(int targetIndex);
     void setPilotTarget(double lat, double lon);
     void clearWaypoints();
     void cycleMapLayer();
@@ -113,9 +116,12 @@ private:
     // Flight path and waypoints
     QVector<QPointF> m_flightHistory; // (lat, lon)
     QVector<TacticalWaypoint> m_waypoints;
+    QVector<QPair<int, int>> m_waypointLinks; // (fromIndex, toIndex)
     bool m_hasPilotTarget = false;
     double m_pilotTargetLat = 0.0;
     double m_pilotTargetLon = 0.0;
+
+    int findWaypointNearScreen(const QPointF &screenPos, double maxDistPx = 20.0) const;
 
     // Interaction state
     bool m_isDragging = false;

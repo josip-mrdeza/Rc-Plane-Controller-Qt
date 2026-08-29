@@ -20,22 +20,30 @@ public:
     double targetLat = 0.0;
     double targetLon = 0.0;
 
-    void setTargetCoordinates(double lat, double lon);
+    int targetWpIndex = -1; // -1 if clicked on empty map, >= 0 if clicked on existing waypoint
+    int lastWpIndex = -1;
+
+    void configureForLocation(double lat, double lon, int lastWp);
+    void configureForWaypoint(int wpIndex, const QString &wpLabel, int lastWp);
 
 signals:
     void pilotToRequested(double lat, double lon);
     void addWaypointRequested(double lat, double lon);
+    void connectFromLastWpRequested(double lat, double lon);
+    void removeWaypointRequested(int wpIndex);
+    void connectLastWpToRequested(int targetWpIndex);
     void centerOnPlaneRequested();
     void clearWaypointsRequested();
 
+private slots:
+    void onConnectClicked();
+    void onWaypointActionClicked();
+    void onPilotClicked();
+    void onCenterClicked();
+    void onClearClicked();
+
 private:
     Ui::map_menu_widget *ui;
-
-private slots:
-    void pilot_clicked();
-    void waypoint_clicked();
-    void placeholder1_clicked();
-    void placeholder2_clicked();
 };
 
 #endif // MAP_MENU_WIDGET_H

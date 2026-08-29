@@ -23,20 +23,21 @@ class Ui_map_menu_widget
 public:
     QVBoxLayout *verticalLayout;
     QLabel *headerCoordLabel;
-    QPushButton *pilot;
-    QPushButton *waypoint;
-    QPushButton *placeholder1;
-    QPushButton *placeholder2;
+    QPushButton *btn_connect;
+    QPushButton *btn_waypoint;
+    QPushButton *btn_pilot;
+    QPushButton *btn_center;
+    QPushButton *btn_clear;
 
     void setupUi(QFrame *map_menu_widget)
     {
         if (map_menu_widget->objectName().isEmpty())
             map_menu_widget->setObjectName("map_menu_widget");
-        map_menu_widget->resize(230, 230);
-        map_menu_widget->setMinimumSize(QSize(230, 230));
-        map_menu_widget->setMaximumSize(QSize(230, 230));
+        map_menu_widget->resize(240, 245);
+        map_menu_widget->setMinimumSize(QSize(240, 245));
+        map_menu_widget->setMaximumSize(QSize(260, 260));
         map_menu_widget->setStyleSheet(QString::fromUtf8("QFrame#map_menu_widget {\n"
-"    background-color: rgba(18, 22, 28, 0.95);\n"
+"    background-color: rgba(15, 20, 26, 0.96);\n"
 "    border: 2px solid #00e676;\n"
 "    border-radius: 6px;\n"
 "}\n"
@@ -45,102 +46,116 @@ public:
 "    font-family: 'Consolas', monospace;\n"
 "    font-size: 10px;\n"
 "    font-weight: bold;\n"
-"    padding: 2px 4px;\n"
+"    padding: 3px 4px;\n"
 "    background-color: #0d1217;\n"
 "    border-bottom: 1px solid #23342b;\n"
 "    border-radius: 2px;\n"
 "}\n"
 "QPushButton {\n"
-"    background-color: #1a222c;\n"
+"    background-color: #161e27;\n"
 "    color: #cfd8dc;\n"
-"    border: 1px solid #334454;\n"
+"    border: 1px solid #283747;\n"
 "    border-radius: 3px;\n"
-"    padding: 6px;\n"
+"    padding: 5px 8px;\n"
 "    font-family: 'Consolas', monospace;\n"
 "    font-size: 11px;\n"
 "    font-weight: bold;\n"
 "    text-align: left;\n"
-"    padding-left: 10px;\n"
 "}\n"
 "QPushButton:hover {\n"
-"    background-color: #26384a;\n"
-"    color: #00ffcc;\n"
-"    border: 1px solid #00e676;\n"
+"    background-color: #243445;\n"
+"    color: #ffffff;\n"
+"    border: 1px solid #00ffaa;\n"
 "}\n"
 "QPushButton:pressed {\n"
 "    background-color: #101c26;\n"
-"    color: #ffffff;\n"
 "}\n"
-"QPushButton#pilot {\n"
-"    color: #ff9100;\n"
-"    borde"
-                        "r-left: 3px solid #ff9100;\n"
+"QPushButton#btn_connect {\n"
+"    color: #00e5ff;\n"
+"    border-left: 3px solid #00e5ff;\n"
 "}\n"
-"QPushButton#pilot:hover {\n"
-"    background-color: #3b2814;\n"
-"    color: #ffb74d;\n"
-"    border-left: 3px solid #ffb74d;\n"
+"QPush"
+                        "Button#btn_connect:hover {\n"
+"    background-color: #112d3d;\n"
+"    color: #80d8ff;\n"
+"    border-left: 3px solid #80d8ff;\n"
 "}\n"
-"QPushButton#waypoint {\n"
+"QPushButton#btn_waypoint {\n"
 "    color: #00e676;\n"
 "    border-left: 3px solid #00e676;\n"
 "}\n"
-"QPushButton#waypoint:hover {\n"
-"    background-color: #163824;\n"
+"QPushButton#btn_waypoint:hover {\n"
+"    background-color: #153823;\n"
 "    color: #69f0ae;\n"
 "    border-left: 3px solid #69f0ae;\n"
 "}\n"
-"QPushButton#placeholder1 {\n"
-"    color: #00b0ff;\n"
-"    border-left: 3px solid #00b0ff;\n"
+"QPushButton#btn_pilot {\n"
+"    color: #ff9100;\n"
+"    border-left: 3px solid #ff9100;\n"
 "}\n"
-"QPushButton#placeholder1:hover {\n"
-"    background-color: #132d3d;\n"
+"QPushButton#btn_pilot:hover {\n"
+"    background-color: #382512;\n"
+"    color: #ffb74d;\n"
+"    border-left: 3px solid #ffb74d;\n"
+"}\n"
+"QPushButton#btn_center {\n"
 "    color: #40c4ff;\n"
 "    border-left: 3px solid #40c4ff;\n"
 "}\n"
-"QPushButton#placeholder2 {\n"
+"QPushButton#btn_center:hover {\n"
+"    background-color: #142a3a;\n"
+"    color: #80d8ff;\n"
+"    border-left: 3px solid #80d8ff;\n"
+"}\n"
+"QPushButton#btn_clear {\n"
 "    color: #ff5252;\n"
 "    border-left: 3px solid #ff5252;\n"
 "}\n"
-"QPushButton#placeholder2:hover {\n"
+"QPushButton#btn_clear:hover {\n"
 "    background-color: #381a1a;\n"
-"    color: #ff8a80;\n"
+"   "
+                        " color: #ff8a80;\n"
 "    border-left: 3px solid #ff8a80;\n"
 "}"));
         verticalLayout = new QVBoxLayout(map_menu_widget);
-        verticalLayout->setSpacing(6);
+        verticalLayout->setSpacing(4);
         verticalLayout->setObjectName("verticalLayout");
-        verticalLayout->setContentsMargins(8, 8, 8, 8);
+        verticalLayout->setContentsMargins(6, 6, 6, 6);
         headerCoordLabel = new QLabel(map_menu_widget);
         headerCoordLabel->setObjectName("headerCoordLabel");
         headerCoordLabel->setAlignment(Qt::AlignmentFlag::AlignCenter);
 
         verticalLayout->addWidget(headerCoordLabel);
 
-        pilot = new QPushButton(map_menu_widget);
-        pilot->setObjectName("pilot");
-        pilot->setMinimumSize(QSize(0, 34));
+        btn_connect = new QPushButton(map_menu_widget);
+        btn_connect->setObjectName("btn_connect");
+        btn_connect->setMinimumSize(QSize(0, 30));
 
-        verticalLayout->addWidget(pilot);
+        verticalLayout->addWidget(btn_connect);
 
-        waypoint = new QPushButton(map_menu_widget);
-        waypoint->setObjectName("waypoint");
-        waypoint->setMinimumSize(QSize(0, 34));
+        btn_waypoint = new QPushButton(map_menu_widget);
+        btn_waypoint->setObjectName("btn_waypoint");
+        btn_waypoint->setMinimumSize(QSize(0, 30));
 
-        verticalLayout->addWidget(waypoint);
+        verticalLayout->addWidget(btn_waypoint);
 
-        placeholder1 = new QPushButton(map_menu_widget);
-        placeholder1->setObjectName("placeholder1");
-        placeholder1->setMinimumSize(QSize(0, 34));
+        btn_pilot = new QPushButton(map_menu_widget);
+        btn_pilot->setObjectName("btn_pilot");
+        btn_pilot->setMinimumSize(QSize(0, 30));
 
-        verticalLayout->addWidget(placeholder1);
+        verticalLayout->addWidget(btn_pilot);
 
-        placeholder2 = new QPushButton(map_menu_widget);
-        placeholder2->setObjectName("placeholder2");
-        placeholder2->setMinimumSize(QSize(0, 34));
+        btn_center = new QPushButton(map_menu_widget);
+        btn_center->setObjectName("btn_center");
+        btn_center->setMinimumSize(QSize(0, 30));
 
-        verticalLayout->addWidget(placeholder2);
+        verticalLayout->addWidget(btn_center);
+
+        btn_clear = new QPushButton(map_menu_widget);
+        btn_clear->setObjectName("btn_clear");
+        btn_clear->setMinimumSize(QSize(0, 30));
+
+        verticalLayout->addWidget(btn_clear);
 
 
         retranslateUi(map_menu_widget);
@@ -152,10 +167,11 @@ public:
     {
         map_menu_widget->setWindowTitle(QCoreApplication::translate("map_menu_widget", "Tactical Context Menu", nullptr));
         headerCoordLabel->setText(QCoreApplication::translate("map_menu_widget", "// TARGET VECTOR //", nullptr));
-        pilot->setText(QCoreApplication::translate("map_menu_widget", "\342\226\272 PILOT TOWARDS POINT", nullptr));
-        waypoint->setText(QCoreApplication::translate("map_menu_widget", "+ ADD TO WAYPOINTS", nullptr));
-        placeholder1->setText(QCoreApplication::translate("map_menu_widget", "\342\227\216 CENTER ON PLANE", nullptr));
-        placeholder2->setText(QCoreApplication::translate("map_menu_widget", "\342\234\225 CLEAR WAYPOINTS", nullptr));
+        btn_connect->setText(QCoreApplication::translate("map_menu_widget", "\360\237\224\227 CONNECT FROM LAST WP", nullptr));
+        btn_waypoint->setText(QCoreApplication::translate("map_menu_widget", "+ ADD TO WAYPOINTS", nullptr));
+        btn_pilot->setText(QCoreApplication::translate("map_menu_widget", "\342\226\272 PILOT TOWARDS POINT", nullptr));
+        btn_center->setText(QCoreApplication::translate("map_menu_widget", "\342\227\216 CENTER ON PLANE", nullptr));
+        btn_clear->setText(QCoreApplication::translate("map_menu_widget", "\342\234\225 CLEAR ALL WAYPOINTS", nullptr));
     } // retranslateUi
 
 };
