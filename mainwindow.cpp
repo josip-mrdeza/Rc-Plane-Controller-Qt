@@ -60,6 +60,48 @@ MainWindow::MainWindow(QWidget *parent)
         ui->console_text->setText("[UART] All serial connections closed");
     });
 
+    connect(ui->menuPidTuning, &QMenu::aboutToShow, this, [this]() {
+        ui->tab_widget_right->setCurrentWidget(ui->pid_tab);
+        ui->console_text->setText("[UI] Switched to PID & Actuator Configuration View");
+    });
+
+    // Connect PID configuration panel signals
+    connect(ui->pid_config_fr, &pid_config_widget::statusMessageLogged, this, [this](const QString &msg) {
+        ui->console_text->setText(msg);
+    });
+
+    connect(ui->pid_config_fr, &pid_config_widget::uploadPidRequested, this,
+        [this](const QString &actuatorId, double kp, double ki, double kd, double ff) {
+            QString cmd = QString("CMD:PID;ACT=%1;KP=%.3f;KI=%.3f;KD=%.3f;FF=%.3f\r\n")
+                              .arg(actuatorId).arg(kp).arg(ki).arg(kd).arg(ff);
+            if (mcu_comms->isConnected()) {
+                if (mcu_comms->port) {
+                    mcu_comms->port->write(cmd.toUtf8());
+                }
+                ui->console_text->setText(QString("[UART: TX] Uploaded PID for %1").arg(actuatorId));
+            } else {
+                ui->console_text->setText(QString("[UART: OFFLINE] Saved PID profile for %1 (MCU not connected)").arg(actuatorId));
+            }
+        });
+
+    connect(ui->pid_config_fr, &pid_config_widget::fetchPidRequested, this,
+        [this](const QString &actuatorId) {
+            QString cmd = QString("CMD:GET_PID;ACT=%1\r\n").arg(actuatorId);
+            if (mcu_comms->isConnected()) {
+                if (mcu_comms->port) {
+                    mcu_comms->port->write(cmd.toUtf8());
+                }
+                ui->console_text->setText(QString("[UART: TX] Requesting PID for %1").arg(actuatorId));
+            } else {
+                ui->console_text->setText(QString("[UART: OFFLINE] Cannot fetch PID (MCU not connected)"));
+            }
+        });
+
+    connect(ui->menuBattery, &QMenu::aboutToShow, this, [this]() {
+        ui->tab_widget_right->setCurrentWidget(ui->battery_tab);
+        ui->console_text->setText("[UI] Switched to Battery & Power Analytics View");
+    });
+
     // Application-wide Ctrl+Z shortcut event filter for waypoint undo
     qApp->installEventFilter(this);
 
@@ -471,6 +513,11 @@ void MainWindow::set_electrical_packet(plane_packet_electrical* part2, float dt)
         QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_eq_solar));
     ui->extra_status_fr->BatteryCapDrainedValueLabel->setText(
         QString::asprintf("%.3f J", ui->status_fr->capacity_spent_Joules_battery));
+
+    // Stream electrical telemetry to battery & power graph view (charging green, discharging red)
+    float chg = qMax(0.0f, part2->solarcurrent);
+    float dis = qMax(0.0f, part2->batcurrent);
+    ui->battery_graph_fr->addTelemetrySample(part2->vbat, chg, dis, part2->cell_voltages);
 }
 
 bool MainWindow::eventFilter(QObject *watched, QEvent *event)

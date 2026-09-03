@@ -276,9 +276,35 @@ void uart_mcu_comms::parseTelemetryLine(const QString &line)
         else if (prefix == "tm") packet->part1.temperature = numVal;
         else if (prefix == "pr") packet->part1.pressure = numVal;
         else if (prefix == "vb") packet->part2.vbat = numVal;
-        else if (prefix == "ib") packet->part2.batcurrent = numVal;
+        else if (prefix == "ib") {
+            packet->part2.batcurrent = numVal;
+            // Convention (+ for charging, - for discharging)
+            packet->part2.net_current = (numVal > 0.0f && token.contains('+')) ? numVal : -qAbs(numVal);
+        }
         else if (prefix == "vs") packet->part2.vsolar = numVal;
-        else if (prefix == "is") packet->part2.solarcurrent = numVal;
+        else if (prefix == "is") {
+            packet->part2.solarcurrent = numVal;
+            // Solar harvest contributes to charging current
+            if (numVal > 0.0f) {
+                packet->part2.net_current = numVal - qAbs(packet->part2.batcurrent);
+            }
+        }
+        else if (prefix.startsWith('c') && prefix.at(1).isDigit()) {
+            int cellNum = prefix.at(1).digitValue();
+            if (cellNum >= 1 && cellNum <= 12) {
+                QString valStr = token.mid(2);
+                if (valStr.startsWith(':') || valStr.startsWith('=')) valStr = valStr.mid(1);
+                bool cOk = false;
+                float cVolt = valStr.trimmed().toFloat(&cOk);
+                if (cOk && cVolt > 0.5f && cVolt < 6.0f) {
+                    if (packet->part2.cell_voltages.size() < cellNum) {
+                        packet->part2.cell_voltages.resize(cellNum);
+                    }
+                    packet->part2.cell_voltages[cellNum - 1] = cVolt;
+                    packet->part2.has_cell_voltages = true;
+                }
+            }
+        }
     }
 
     emit telemetryPacketReceived();

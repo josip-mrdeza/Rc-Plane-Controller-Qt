@@ -25,8 +25,10 @@
 #include <QtWidgets/QTabWidget>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
+#include "battery_graph_widget.h"
 #include "extra_stats_widget.h"
 #include "map_widget.h"
+#include "pid_config_widget.h"
 #include "plane_3d_widget.h"
 #include "stats_widget.h"
 
@@ -74,10 +76,18 @@ public:
     map_widget *map_fr;
     QWidget *plane_rot_tab;
     plane_3d_widget *plane_rot_frame;
+    QWidget *pid_tab;
+    QVBoxLayout *pidTabLayout;
+    pid_config_widget *pid_config_fr;
+    QWidget *battery_tab;
+    QVBoxLayout *batteryTabLayout;
+    battery_graph_widget *battery_graph_fr;
     QMenuBar *menubar;
     QMenu *menuSearchRc;
     QMenu *menuCloseConnection;
     QMenu *menuSettings;
+    QMenu *menuPidTuning;
+    QMenu *menuBattery;
     QStatusBar *statusbar;
 
     void setupUi(QMainWindow *MainWindow)
@@ -399,6 +409,34 @@ public:
         plane_rot_frame->setFrameShape(QFrame::Shape::StyledPanel);
         plane_rot_frame->setFrameShadow(QFrame::Shadow::Raised);
         tab_widget_right->addTab(plane_rot_tab, QString());
+        pid_tab = new QWidget();
+        pid_tab->setObjectName("pid_tab");
+        pidTabLayout = new QVBoxLayout(pid_tab);
+        pidTabLayout->setSpacing(0);
+        pidTabLayout->setObjectName("pidTabLayout");
+        pidTabLayout->setContentsMargins(0, 0, 0, 0);
+        pid_config_fr = new pid_config_widget(pid_tab);
+        pid_config_fr->setObjectName("pid_config_fr");
+        pid_config_fr->setFrameShape(QFrame::Shape::NoFrame);
+        pid_config_fr->setFrameShadow(QFrame::Shadow::Plain);
+
+        pidTabLayout->addWidget(pid_config_fr);
+
+        tab_widget_right->addTab(pid_tab, QString());
+        battery_tab = new QWidget();
+        battery_tab->setObjectName("battery_tab");
+        batteryTabLayout = new QVBoxLayout(battery_tab);
+        batteryTabLayout->setSpacing(0);
+        batteryTabLayout->setObjectName("batteryTabLayout");
+        batteryTabLayout->setContentsMargins(0, 0, 0, 0);
+        battery_graph_fr = new battery_graph_widget(battery_tab);
+        battery_graph_fr->setObjectName("battery_graph_fr");
+        battery_graph_fr->setFrameShape(QFrame::Shape::NoFrame);
+        battery_graph_fr->setFrameShadow(QFrame::Shadow::Plain);
+
+        batteryTabLayout->addWidget(battery_graph_fr);
+
+        tab_widget_right->addTab(battery_tab, QString());
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
@@ -409,6 +447,10 @@ public:
         menuCloseConnection->setObjectName("menuCloseConnection");
         menuSettings = new QMenu(menubar);
         menuSettings->setObjectName("menuSettings");
+        menuPidTuning = new QMenu(menubar);
+        menuPidTuning->setObjectName("menuPidTuning");
+        menuBattery = new QMenu(menubar);
+        menuBattery->setObjectName("menuBattery");
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -417,6 +459,8 @@ public:
         menubar->addAction(menuSearchRc->menuAction());
         menubar->addAction(menuCloseConnection->menuAction());
         menubar->addAction(menuSettings->menuAction());
+        menubar->addAction(menuPidTuning->menuAction());
+        menubar->addAction(menuBattery->menuAction());
 
         retranslateUi(MainWindow);
 
@@ -458,9 +502,13 @@ public:
         console_text->setText(QString());
         tab_widget_right->setTabText(tab_widget_right->indexOf(map_tab), QCoreApplication::translate("MainWindow", "Waypoint Map", nullptr));
         tab_widget_right->setTabText(tab_widget_right->indexOf(plane_rot_tab), QCoreApplication::translate("MainWindow", "Plane Rotation", nullptr));
+        tab_widget_right->setTabText(tab_widget_right->indexOf(pid_tab), QCoreApplication::translate("MainWindow", "PID & Actuators", nullptr));
+        tab_widget_right->setTabText(tab_widget_right->indexOf(battery_tab), QCoreApplication::translate("MainWindow", "Battery & Power", nullptr));
         menuSearchRc->setTitle(QCoreApplication::translate("MainWindow", "Search RC", nullptr));
         menuCloseConnection->setTitle(QCoreApplication::translate("MainWindow", "Close connection", nullptr));
         menuSettings->setTitle(QCoreApplication::translate("MainWindow", "Settings", nullptr));
+        menuPidTuning->setTitle(QCoreApplication::translate("MainWindow", "PID Tuning", nullptr));
+        menuBattery->setTitle(QCoreApplication::translate("MainWindow", "Battery & Power", nullptr));
     } // retranslateUi
 
 };

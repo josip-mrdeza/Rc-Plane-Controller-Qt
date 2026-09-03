@@ -284,6 +284,18 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter_base.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlist.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qhashfunctions.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_numeric.h \
+ C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_numeric_defs.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiterator.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qbytearraylist.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringlist.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qalgorithms.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringmatcher.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qmainwindow.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -299,16 +311,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionaltools_impl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qwindowdefs_win.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlist.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qhashfunctions.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_numeric.h \
- C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_numeric_defs.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiterator.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qbytearraylist.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringlist.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qalgorithms.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringmatcher.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qscopedpointer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmetatype.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatastream.h \
@@ -912,7 +914,6 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvariantmap.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMap \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvarlengtharray.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qversionnumber.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qwaitcondition.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDeadlineTimer \
@@ -987,18 +988,18 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QVBoxLayout \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
- C:/QtProjects/PlaneController/extra_stats_widget.h \
+ C:/QtProjects/PlaneController/battery_graph_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
- C:/QtProjects/PlaneController/map_widget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QPointF \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
+ C:/QtProjects/PlaneController/extra_stats_widget.h \
+ C:/QtProjects/PlaneController/map_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QPointF \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QShortcut \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qshortcut.h \
@@ -1036,6 +1037,11 @@ CMakeFiles/PlaneController.dir/mainwindow.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSet \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDir \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtMath \
+ C:/QtProjects/PlaneController/pid_config_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMap \
+ C:/QtProjects/PlaneController/pid_graph_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QContextMenuEvent \
  C:/QtProjects/PlaneController/plane_3d_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/QQuickView \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/qquickview.h \

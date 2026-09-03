@@ -223,6 +223,30 @@ PlaneController_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.s
 .PHONY : PlaneController_autogen/mocs_compilation.cpp.s
 
+battery_graph_widget.obj: battery_graph_widget.cpp.obj
+.PHONY : battery_graph_widget.obj
+
+# target to build an object file
+battery_graph_widget.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/battery_graph_widget.cpp.obj
+.PHONY : battery_graph_widget.cpp.obj
+
+battery_graph_widget.i: battery_graph_widget.cpp.i
+.PHONY : battery_graph_widget.i
+
+# target to preprocess a source file
+battery_graph_widget.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/battery_graph_widget.cpp.i
+.PHONY : battery_graph_widget.cpp.i
+
+battery_graph_widget.s: battery_graph_widget.cpp.s
+.PHONY : battery_graph_widget.s
+
+# target to generate assembly for a file
+battery_graph_widget.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/battery_graph_widget.cpp.s
+.PHONY : battery_graph_widget.cpp.s
+
 extra_stats_widget.obj: extra_stats_widget.cpp.obj
 .PHONY : extra_stats_widget.obj
 
@@ -367,6 +391,54 @@ map_widget.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/map_widget.cpp.s
 .PHONY : map_widget.cpp.s
 
+pid_config_widget.obj: pid_config_widget.cpp.obj
+.PHONY : pid_config_widget.obj
+
+# target to build an object file
+pid_config_widget.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/pid_config_widget.cpp.obj
+.PHONY : pid_config_widget.cpp.obj
+
+pid_config_widget.i: pid_config_widget.cpp.i
+.PHONY : pid_config_widget.i
+
+# target to preprocess a source file
+pid_config_widget.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/pid_config_widget.cpp.i
+.PHONY : pid_config_widget.cpp.i
+
+pid_config_widget.s: pid_config_widget.cpp.s
+.PHONY : pid_config_widget.s
+
+# target to generate assembly for a file
+pid_config_widget.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/pid_config_widget.cpp.s
+.PHONY : pid_config_widget.cpp.s
+
+pid_graph_widget.obj: pid_graph_widget.cpp.obj
+.PHONY : pid_graph_widget.obj
+
+# target to build an object file
+pid_graph_widget.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/pid_graph_widget.cpp.obj
+.PHONY : pid_graph_widget.cpp.obj
+
+pid_graph_widget.i: pid_graph_widget.cpp.i
+.PHONY : pid_graph_widget.i
+
+# target to preprocess a source file
+pid_graph_widget.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/pid_graph_widget.cpp.i
+.PHONY : pid_graph_widget.cpp.i
+
+pid_graph_widget.s: pid_graph_widget.cpp.s
+.PHONY : pid_graph_widget.s
+
+# target to generate assembly for a file
+pid_graph_widget.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\PlaneController.dir\build.make CMakeFiles/PlaneController.dir/pid_graph_widget.cpp.s
+.PHONY : pid_graph_widget.cpp.s
+
 plane_3d_widget.obj: plane_3d_widget.cpp.obj
 .PHONY : plane_3d_widget.obj
 
@@ -505,6 +577,9 @@ help:
 	@echo ... PlaneController_autogen/mocs_compilation.obj
 	@echo ... PlaneController_autogen/mocs_compilation.i
 	@echo ... PlaneController_autogen/mocs_compilation.s
+	@echo ... battery_graph_widget.obj
+	@echo ... battery_graph_widget.i
+	@echo ... battery_graph_widget.s
 	@echo ... extra_stats_widget.obj
 	@echo ... extra_stats_widget.i
 	@echo ... extra_stats_widget.s
@@ -523,6 +598,12 @@ help:
 	@echo ... map_widget.obj
 	@echo ... map_widget.i
 	@echo ... map_widget.s
+	@echo ... pid_config_widget.obj
+	@echo ... pid_config_widget.i
+	@echo ... pid_config_widget.s
+	@echo ... pid_graph_widget.obj
+	@echo ... pid_graph_widget.i
+	@echo ... pid_graph_widget.s
 	@echo ... plane_3d_widget.obj
 	@echo ... plane_3d_widget.i
 	@echo ... plane_3d_widget.s

@@ -390,6 +390,8 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:\QtProjects\PlaneController\plane_packet.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
  C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_mainwindow.h \
@@ -459,13 +461,10 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QVBoxLayout \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
- C:/QtProjects/PlaneController/extra_stats_widget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
- C:/QtProjects/PlaneController/map_widget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimer.h \
+ C:/QtProjects/PlaneController/battery_graph_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDateTime \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatetime.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcalendar.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qeventpoint.h \
@@ -486,9 +485,14 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QTransform \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtransform.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen_platform.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
+ C:/QtProjects/PlaneController/extra_stats_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
+ C:/QtProjects/PlaneController/map_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QShortcut \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qshortcut.h \
@@ -504,7 +508,6 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qnetworkrequest.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qhttpheaders.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatetime.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcalendar.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmetaobject.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSharedDataPointer \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qshareddata.h \
@@ -579,6 +582,12 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtimezone.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtMath \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmath.h \
+ C:/QtProjects/PlaneController/pid_config_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMap \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmap.h \
+ C:/QtProjects/PlaneController/pid_graph_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QContextMenuEvent \
  C:/QtProjects/PlaneController/plane_3d_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/QQuickView \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/qquickview.h \
@@ -634,8 +643,6 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDebug \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdebug.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDateTime \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatetime.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qstyle.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtablewidget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtableview.h \
@@ -809,7 +816,6 @@ CMakeFiles/PlaneController.dir/map_menu_widget.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlockfile.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qloggingcategory.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmalloc.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmap.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmessageauthenticationcode.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmetacontainer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmetaobject.h \

@@ -37,6 +37,9 @@ qt_add_executable(PlaneController
     plane_3d_widget.h plane_3d_widget.cpp plane_3d_widget.ui
     uart_mcu_comms.h uart_mcu_comms.cpp
     tile_fetcher.h tile_fetcher.cpp
+    pid_graph_widget.h pid_graph_widget.cpp
+    pid_config_widget.h pid_config_widget.cpp pid_config_widget.ui
+    battery_graph_widget.h battery_graph_widget.cpp battery_graph_widget.ui
 )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET PlaneController APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

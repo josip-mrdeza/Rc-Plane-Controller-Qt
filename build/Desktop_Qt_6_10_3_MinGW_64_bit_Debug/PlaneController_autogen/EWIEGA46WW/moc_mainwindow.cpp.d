@@ -36,6 +36,7 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QStringList \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QThreadPool \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVariant \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtCore \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtCoreDepends \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q17memory.h \

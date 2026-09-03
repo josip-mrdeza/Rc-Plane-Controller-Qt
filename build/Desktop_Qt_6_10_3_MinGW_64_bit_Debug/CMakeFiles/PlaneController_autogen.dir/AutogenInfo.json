@@ -1304,6 +1304,12 @@
 	"HEADERS" : 
 	[
 		[
+			"C:/QtProjects/PlaneController/battery_graph_widget.h",
+			"MU",
+			"EWIEGA46WW/moc_battery_graph_widget.cpp",
+			null
+		],
+		[
 			"C:/QtProjects/PlaneController/extra_stats_widget.h",
 			"MU",
 			"EWIEGA46WW/moc_extra_stats_widget.cpp",
@@ -1331,6 +1337,18 @@
 			"C:/QtProjects/PlaneController/map_widget.h",
 			"MU",
 			"EWIEGA46WW/moc_map_widget.cpp",
+			null
+		],
+		[
+			"C:/QtProjects/PlaneController/pid_config_widget.h",
+			"MU",
+			"EWIEGA46WW/moc_pid_config_widget.cpp",
+			null
+		],
+		[
+			"C:/QtProjects/PlaneController/pid_graph_widget.h",
+			"MU",
+			"EWIEGA46WW/moc_pid_graph_widget.cpp",
 			null
 		],
 		[
@@ -1461,12 +1479,15 @@
 	"SETTINGS_FILE" : "C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/CMakeFiles/PlaneController_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[ "C:/QtProjects/PlaneController/battery_graph_widget.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/extra_stats_widget.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/helpers.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/main.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/mainwindow.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/map_menu_widget.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/map_widget.cpp", "MU", null ],
+		[ "C:/QtProjects/PlaneController/pid_config_widget.cpp", "MU", null ],
+		[ "C:/QtProjects/PlaneController/pid_graph_widget.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/plane_3d_widget.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/plane_packet.cpp", "MU", null ],
 		[ "C:/QtProjects/PlaneController/stats_widget.cpp", "MU", null ],

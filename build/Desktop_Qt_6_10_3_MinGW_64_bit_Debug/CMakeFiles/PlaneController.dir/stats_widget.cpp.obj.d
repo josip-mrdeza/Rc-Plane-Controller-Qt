@@ -387,6 +387,8 @@ CMakeFiles/PlaneController.dir/stats_widget.cpp.obj: \
  C:\QtProjects\PlaneController\plane_packet.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
  C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneController_autogen/include/ui_stats_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVariant \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvariant.h \

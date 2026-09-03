@@ -2,6 +2,7 @@
 #define PLANE_PACKET_H
 
 #include <QString>
+#include <QVector>
 
 class plane_packet_physical
 {
@@ -23,6 +24,9 @@ public:
     float
     vbat = 3.7f*4,batcurrent = 1.0f,
     vsolar = 11.9f,solarcurrent = 1.563f;
+    float net_current = -1.0f; // + for charging, - for discharging
+    QVector<float> cell_voltages;
+    bool has_cell_voltages = false;
 };
 
 class plane_packet

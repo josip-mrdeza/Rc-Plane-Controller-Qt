@@ -284,10 +284,8 @@ CMakeFiles/PlaneController.dir/helpers.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstring.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringconverter_base.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs_impl.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionaltools_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlist.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qhashfunctions.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric \
@@ -298,6 +296,10 @@ CMakeFiles/PlaneController.dir/helpers.cpp.obj: \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringlist.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qalgorithms.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qstringmatcher.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobjectdefs_impl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qfunctionaltools_impl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qscopedpointer.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qmetatype.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatastream.h \

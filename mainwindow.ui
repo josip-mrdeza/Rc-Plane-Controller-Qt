@@ -701,6 +701,70 @@ QScrollBar::handle:horizontal:hover {
       </property>
      </widget>
     </widget>
+    <widget class="QWidget" name="pid_tab">
+     <attribute name="title">
+      <string>PID &amp; Actuators</string>
+     </attribute>
+     <layout class="QVBoxLayout" name="pidTabLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="pid_config_widget" name="pid_config_fr">
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Plain</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+    <widget class="QWidget" name="battery_tab">
+     <attribute name="title">
+      <string>Battery &amp; Power</string>
+     </attribute>
+     <layout class="QVBoxLayout" name="batteryTabLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="battery_graph_widget" name="battery_graph_fr">
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Plain</enum>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
@@ -727,9 +791,21 @@ QScrollBar::handle:horizontal:hover {
      <string>Settings</string>
     </property>
    </widget>
+   <widget class="QMenu" name="menuPidTuning">
+    <property name="title">
+     <string>PID Tuning</string>
+    </property>
+   </widget>
+   <widget class="QMenu" name="menuBattery">
+    <property name="title">
+     <string>Battery &amp; Power</string>
+    </property>
+   </widget>
    <addaction name="menuSearchRc"/>
    <addaction name="menuCloseConnection"/>
    <addaction name="menuSettings"/>
+   <addaction name="menuPidTuning"/>
+   <addaction name="menuBattery"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
@@ -756,6 +832,18 @@ QScrollBar::handle:horizontal:hover {
    <class>plane_3d_widget</class>
    <extends>QFrame</extends>
    <header>plane_3d_widget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>pid_config_widget</class>
+   <extends>QFrame</extends>
+   <header>pid_config_widget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>battery_graph_widget</class>
+   <extends>QFrame</extends>
+   <header>battery_graph_widget.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

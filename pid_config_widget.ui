@@ -1,0 +1,893 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>pid_config_widget</class>
+ <widget class="QFrame" name="pid_config_widget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1085</width>
+    <height>730</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QFrame#pid_config_widget {
+    background-color: #090c0f;
+}
+QLabel {
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    color: #b0c4de;
+}
+QListWidget {
+    background-color: #0d1217;
+    border: 1px solid #1f2d3d;
+    border-radius: 4px;
+    color: #cfd8dc;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    padding: 2px;
+}
+QListWidget::item {
+    padding: 6px 8px;
+    border-bottom: 1px solid #151d26;
+    border-radius: 2px;
+}
+QListWidget::item:selected {
+    background-color: #1a2a3a;
+    color: #00ffaa;
+    border-left: 3px solid #00e676;
+}
+QListWidget::item:hover:!selected {
+    background-color: #141c26;
+    color: #80d8ff;
+}
+QGroupBox {
+    background-color: #0d1217;
+    border: 1px solid #1f2d3d;
+    border-radius: 4px;
+    margin-top: 14px;
+    padding-top: 10px;
+    font-family: 'Consolas', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    color: #00e5ff;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 8px;
+    padding: 0 4px;
+    background-color: #090c0f;
+}
+QDoubleSpinBox, QSpinBox {
+    background-color: #141b24;
+    border: 1px solid #283a4e;
+    border-radius: 3px;
+    color: #00ffcc;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 6px;
+}
+QDoubleSpinBox:focus, QSpinBox:focus {
+    border: 1px solid #00e676;
+}
+QComboBox {
+    background-color: #141b24;
+    border: 1px solid #283a4e;
+    border-radius: 3px;
+    color: #cfd8dc;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    padding: 4px 8px;
+}
+QComboBox QAbstractItemView {
+    background-color: #10161f;
+    border: 1px solid #00e5ff;
+    color: #cfd8dc;
+    selection-background-color: #1c2b3d;
+    selection-color: #00ffaa;
+}
+QPushButton {
+    background-color: #141c26;
+    border: 1px solid #27384a;
+    border-radius: 3px;
+    color: #cfd8dc;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 10px;
+}
+QPushButton:hover {
+    background-color: #1f2d3d;
+    color: #00ffaa;
+    border: 1px solid #00e676;
+}
+QPushButton:pressed {
+    background-color: #0d1217;
+}
+QPushButton#uploadBtn {
+    background-color: #143322;
+    color: #69f0ae;
+    border: 1px solid #00e676;
+}
+QPushButton#uploadBtn:hover {
+    background-color: #1e4d34;
+    color: #ffffff;
+}
+QPushButton#fetchBtn {
+    background-color: #132a3a;
+    color: #80d8ff;
+    border: 1px solid #00e5ff;
+}
+QPushButton#fetchBtn:hover {
+    background-color: #1a3d54;
+    color: #ffffff;
+}
+QSlider::groove:horizontal {
+    border: 1px solid #1f2b38;
+    height: 4px;
+    background: #111822;
+    border-radius: 2px;
+}
+QSlider::sub-page:horizontal {
+    background: #00e676;
+    border-radius: 2px;
+}
+QSlider::handle:horizontal {
+    background: #00ffaa;
+    border: 1px solid #00e676;
+    width: 12px;
+    margin-top: -4px;
+    margin-bottom: -4px;
+    border-radius: 6px;
+}
+</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainHLayout">
+   <property name="spacing">
+    <number>8</number>
+   </property>
+   <property name="leftMargin">
+    <number>6</number>
+   </property>
+   <property name="topMargin">
+    <number>6</number>
+   </property>
+   <property name="rightMargin">
+    <number>6</number>
+   </property>
+   <property name="bottomMargin">
+    <number>6</number>
+   </property>
+
+   <!-- LEFT COLUMN: ACTUATOR SELECTOR & PRESETS -->
+   <item>
+    <widget class="QFrame" name="leftPanel">
+     <property name="minimumSize">
+      <size>
+       <width>270</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>290</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <layout class="QVBoxLayout" name="leftVLayout">
+      <property name="spacing">
+       <number>6</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdrActuator">
+        <property name="styleSheet">
+         <string notr="true">color: #00e5ff; font-weight: bold; font-size: 11px; padding: 4px; background-color: #0d1217; border: 1px solid #1f2d3d; border-radius: 3px;</string>
+        </property>
+        <property name="text">
+         <string>// VTOL ACTUATORS &amp; FLIGHT LOOPS //</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QListWidget" name="actuatorList">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>340</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="schematicGroup">
+        <property name="title">
+         <string>AIRFRAME MAPPING</string>
+        </property>
+        <layout class="QVBoxLayout" name="schematicVLayout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="actuatorRoleLabel">
+           <property name="styleSheet">
+            <string notr="true">color: #00ffaa; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Role: Left Wing Thrust &amp; Lift</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="actuatorDescLabel">
+           <property name="styleSheet">
+            <string notr="true">color: #8899aa; font-size: 10px;</string>
+           </property>
+           <property name="text">
+            <string>ESC M1: Counter-rotating brushless motor mounted on left wing tilt mechanism.</string>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="actuatorPwmLabel">
+           <property name="styleSheet">
+            <string notr="true">color: #ffb300; font-size: 10px;</string>
+           </property>
+           <property name="text">
+            <string>PWM Output: 1000 µs - 2000 µs (Trim: 1500)</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="presetGroup">
+        <property name="title">
+         <string>FLIGHT MODE PRESETS</string>
+        </property>
+        <layout class="QVBoxLayout" name="presetVLayout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QComboBox" name="presetCombo">
+           <item>
+            <property name="text">
+             <string>-- Select Flight Preset --</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>VTOL Hover Stability</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Transition Phase (AOA Blended)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>High-Speed Fixed Wing Cruise</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Safe Default Tuning</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="applyPresetBtn">
+           <property name="text">
+            <string>⚡ APPLY PRESET TO ACTUATOR</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <spacer name="leftSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- CENTER COLUMN: INTERACTIVE GRAPH & CURVE CONTROLS -->
+   <item>
+    <widget class="QFrame" name="centerPanel">
+     <layout class="QVBoxLayout" name="centerVLayout">
+      <property name="spacing">
+       <number>6</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <!-- Curve Pill Toggle Bar -->
+       <widget class="QFrame" name="curveBar">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>34</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QFrame#curveBar { background-color: #0d1217; border: 1px solid #1f2d3d; border-radius: 4px; }</string>
+        </property>
+        <layout class="QHBoxLayout" name="curveHLayout">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <property name="leftMargin">
+          <number>6</number>
+         </property>
+         <property name="topMargin">
+          <number>3</number>
+         </property>
+         <property name="rightMargin">
+          <number>6</number>
+         </property>
+         <property name="bottomMargin">
+          <number>3</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="btnCurveP">
+           <property name="styleSheet">
+            <string notr="true">color: #00e5ff; border: 1px solid #00e5ff; background-color: #102636;</string>
+           </property>
+           <property name="text">
+            <string>● P (PROPORTIONAL)</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnCurveI">
+           <property name="styleSheet">
+            <string notr="true">color: #ffb300; border: 1px solid #ffb300; background-color: #2b220d;</string>
+           </property>
+           <property name="text">
+            <string>■ I (INTEGRAL)</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnCurveD">
+           <property name="styleSheet">
+            <string notr="true">color: #ff4081; border: 1px solid #ff4081; background-color: #2b101c;</string>
+           </property>
+           <property name="text">
+            <string>◆ D (DERIVATIVE)</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnToggleSim">
+           <property name="styleSheet">
+            <string notr="true">color: #69f0ae; border: 1px solid #00e676; background-color: #102b1c;</string>
+           </property>
+           <property name="text">
+            <string>--- STEP SIM</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="curveSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnResetCurves">
+           <property name="text">
+            <string>⤺ RESET CURVES</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <!-- Custom Interactive PID Graph Widget -->
+       <widget class="pid_graph_widget" name="graphWidget">
+        <property name="minimumSize">
+         <size>
+          <width>480</width>
+          <height>500</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <!-- Point Inspector & Coordinates Bar -->
+       <widget class="QFrame" name="pointInspectorBar">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>42</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QFrame#pointInspectorBar { background-color: #0d1217; border: 1px solid #1f2d3d; border-radius: 4px; }</string>
+        </property>
+        <layout class="QHBoxLayout" name="pointHLayout">
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>8</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="selectedPointLabel">
+           <property name="styleSheet">
+            <string notr="true">color: #00ffaa; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>SELECT POINT ON GRAPH (DRAG / DBL-CLICK TO ADD)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="pointSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblPointX">
+           <property name="text">
+            <string>Error (X):</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="spinPointX">
+           <property name="singleStep">
+            <double>0.050000000000000</double>
+           </property>
+           <property name="maximum">
+            <double>1.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblPointY">
+           <property name="text">
+            <string>Weight (Y):</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDoubleSpinBox" name="spinPointY">
+           <property name="singleStep">
+            <double>0.050000000000000</double>
+           </property>
+           <property name="maximum">
+            <double>2.500000000000000</double>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- RIGHT COLUMN: BASE GAINS & ACTIONS -->
+   <item>
+    <widget class="QFrame" name="rightPanel">
+     <property name="minimumSize">
+      <size>
+       <width>260</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>280</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <layout class="QVBoxLayout" name="rightVLayout">
+      <property name="spacing">
+       <number>6</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="hdrGains">
+        <property name="styleSheet">
+         <string notr="true">color: #00e5ff; font-weight: bold; font-size: 11px; padding: 4px; background-color: #0d1217; border: 1px solid #1f2d3d; border-radius: 3px;</string>
+        </property>
+        <property name="text">
+         <string>// BASE GAINS &amp; TUNING //</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="gainsGroup">
+        <property name="title">
+         <string>CLOSED-LOOP GAINS</string>
+        </property>
+        <layout class="QGridLayout" name="gainsGridLayout">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <item row="0" column="0">
+          <widget class="QLabel" name="lblKp">
+           <property name="styleSheet">
+            <string notr="true">color: #00e5ff; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Kp (Prop):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QDoubleSpinBox" name="spinKp">
+           <property name="decimals">
+            <number>3</number>
+           </property>
+           <property name="maximum">
+            <double>10.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.050000000000000</double>
+           </property>
+           <property name="value">
+            <double>1.200000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0" colspan="2">
+          <widget class="QSlider" name="sliderKp">
+           <property name="maximum">
+            <number>1000</number>
+           </property>
+           <property name="value">
+            <number>120</number>
+           </property>
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </widget>
+         </item>
+
+         <item row="2" column="0">
+          <widget class="QLabel" name="lblKi">
+           <property name="styleSheet">
+            <string notr="true">color: #ffb300; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Ki (Integ):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QDoubleSpinBox" name="spinKi">
+           <property name="decimals">
+            <number>3</number>
+           </property>
+           <property name="maximum">
+            <double>5.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.020000000000000</double>
+           </property>
+           <property name="value">
+            <double>0.400000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0" colspan="2">
+          <widget class="QSlider" name="sliderKi">
+           <property name="maximum">
+            <number>500</number>
+           </property>
+           <property name="value">
+            <number>40</number>
+           </property>
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </widget>
+         </item>
+
+         <item row="4" column="0">
+          <widget class="QLabel" name="lblKd">
+           <property name="styleSheet">
+            <string notr="true">color: #ff4081; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Kd (Deriv):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QDoubleSpinBox" name="spinKd">
+           <property name="decimals">
+            <number>3</number>
+           </property>
+           <property name="maximum">
+            <double>2.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.005000000000000</double>
+           </property>
+           <property name="value">
+            <double>0.080000000000000</double>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0" colspan="2">
+          <widget class="QSlider" name="sliderKd">
+           <property name="maximum">
+            <number>200</number>
+           </property>
+           <property name="value">
+            <number>16</number>
+           </property>
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </widget>
+         </item>
+
+         <item row="6" column="0">
+          <widget class="QLabel" name="lblFf">
+           <property name="text">
+            <string>Feedforward:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QDoubleSpinBox" name="spinFf">
+           <property name="decimals">
+            <number>3</number>
+           </property>
+           <property name="maximum">
+            <double>2.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.020000000000000</double>
+           </property>
+           <property name="value">
+            <double>0.050000000000000</double>
+           </property>
+          </widget>
+         </item>
+
+         <item row="7" column="0">
+          <widget class="QLabel" name="lblImax">
+           <property name="text">
+            <string>I-Max Limit (%):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="1">
+          <widget class="QDoubleSpinBox" name="spinImax">
+           <property name="maximum">
+            <double>100.000000000000000</double>
+           </property>
+           <property name="value">
+            <double>50.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+
+         <item row="8" column="0">
+          <widget class="QLabel" name="lblFilter">
+           <property name="text">
+            <string>D-Filter (Hz):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="8" column="1">
+          <widget class="QSpinBox" name="spinFilter">
+           <property name="minimum">
+            <number>5</number>
+           </property>
+           <property name="maximum">
+            <number>150</number>
+           </property>
+           <property name="value">
+            <number>40</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QGroupBox" name="actionsGroup">
+        <property name="title">
+         <string>TELEMETRY &amp; SYNC</string>
+        </property>
+        <layout class="QVBoxLayout" name="actionsVLayout">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="uploadBtn">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>⬆ UPLOAD PID TO MCU</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="fetchBtn">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>⬇ FETCH FROM MCU</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="resetBtn">
+           <property name="text">
+            <string>⤺ RESET ACTUATOR DEFAULTS</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="saveFileBtn">
+           <property name="text">
+            <string>💾 EXPORT PROFILES (JSON)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="loadFileBtn">
+           <property name="text">
+            <string>📂 IMPORT PROFILES (JSON)</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <spacer name="rightSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>10</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>pid_graph_widget</class>
+   <extends>QWidget</extends>
+   <header>pid_graph_widget.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

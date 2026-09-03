@@ -327,6 +327,7 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxpfunctional.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxptype_traits.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qyieldcpu.h \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QContextMenuEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMatrix4x4 \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
@@ -442,6 +443,7 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtSerialPort/qtserialportexports.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QMainWindow \
+	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemdelegate.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractitemview.h \
 	C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qabstractscrollarea.h \
@@ -1694,6 +1696,8 @@ PlaneController_autogen/timestamp: \
 	C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
 	C:/IDEs/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h \
 	C:/QtProjects/PlaneController/CMakeLists.txt \
+	C:/QtProjects/PlaneController/battery_graph_widget.cpp \
+	C:/QtProjects/PlaneController/battery_graph_widget.h \
 	C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/.qtcreator/cmake-helper/maintenance_tool_provider.cmake \
 	C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/.qtcreator/cmake-helper/package-manager.cmake \
 	C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/.qtcreator/cmake-helper/qtcreator-project.cmake \
@@ -1712,6 +1716,10 @@ PlaneController_autogen/timestamp: \
 	C:/QtProjects/PlaneController/map_menu_widget.h \
 	C:/QtProjects/PlaneController/map_widget.cpp \
 	C:/QtProjects/PlaneController/map_widget.h \
+	C:/QtProjects/PlaneController/pid_config_widget.cpp \
+	C:/QtProjects/PlaneController/pid_config_widget.h \
+	C:/QtProjects/PlaneController/pid_graph_widget.cpp \
+	C:/QtProjects/PlaneController/pid_graph_widget.h \
 	C:/QtProjects/PlaneController/plane_3d_widget.cpp \
 	C:/QtProjects/PlaneController/plane_3d_widget.h \
 	C:/QtProjects/PlaneController/plane_packet.cpp \
@@ -1722,10 +1730,12 @@ PlaneController_autogen/timestamp: \
 	C:/QtProjects/PlaneController/tile_fetcher.h \
 	C:/QtProjects/PlaneController/uart_mcu_comms.cpp \
 	C:/QtProjects/PlaneController/uart_mcu_comms.h \
+	C:/QtProjects/PlaneController/battery_graph_widget.ui \
 	C:/QtProjects/PlaneController/extra_stats_widget.ui \
 	C:/QtProjects/PlaneController/mainwindow.ui \
 	C:/QtProjects/PlaneController/map_menu_widget.ui \
 	C:/QtProjects/PlaneController/map_widget.ui \
+	C:/QtProjects/PlaneController/pid_config_widget.ui \
 	C:/QtProjects/PlaneController/plane_3d_widget.ui \
 	C:/QtProjects/PlaneController/stats_widget.ui \
 	C:/IDEs/Qt/Tools/CMake_64/bin/cmake.exe

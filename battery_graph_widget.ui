@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>battery_graph_widget</class>
+ <widget class="QFrame" name="battery_graph_widget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1085</width>
+    <height>730</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QFrame#battery_graph_widget {
+    background-color: #090c0f;
+}
+QLabel {
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    color: #b0c4de;
+}
+QFrame.metricCard {
+    background-color: #0d131a;
+    border: 1px solid #1c2a38;
+    border-radius: 4px;
+    padding: 2px;
+}
+QFrame.metricCard:hover {
+    border: 1px solid #00e5ff;
+}
+QPushButton {
+    background-color: #141c26;
+    border: 1px solid #27384a;
+    border-radius: 3px;
+    color: #cfd8dc;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 10px;
+}
+QPushButton:hover {
+    background-color: #1f2d3d;
+    color: #00ffaa;
+    border: 1px solid #00e676;
+}
+QPushButton:pressed {
+    background-color: #0d1217;
+}
+QComboBox {
+    background-color: #141b24;
+    border: 1px solid #283a4e;
+    border-radius: 3px;
+    color: #00ffcc;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 8px;
+}
+QProgressBar {
+    background-color: #10151c;
+    border: 1px solid #1e2936;
+    border-radius: 3px;
+    text-align: center;
+    color: #ffffff;
+    font-family: 'Consolas', monospace;
+    font-size: 10px;
+    font-weight: bold;
+}
+QProgressBar::chunk {
+    background-color: #00e676;
+    border-radius: 2px;
+}
+</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainVLayout">
+   <property name="spacing">
+    <number>6</number>
+   </property>
+   <property name="leftMargin">
+    <number>8</number>
+   </property>
+   <property name="topMargin">
+    <number>6</number>
+   </property>
+   <property name="rightMargin">
+    <number>8</number>
+   </property>
+   <property name="bottomMargin">
+    <number>6</number>
+   </property>
+
+   <!-- TOP LIVE HUD METRIC CARDS -->
+   <item>
+    <widget class="QFrame" name="hudCardsFrame">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>58</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>58</height>
+      </size>
+     </property>
+     <layout class="QHBoxLayout" name="hudCardsLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+
+      <!-- CARD 1: PACK VOLTAGE -->
+      <item>
+       <widget class="QFrame" name="card_vbat">
+        <property name="class" stdset="0">
+         <string>metricCard</string>
+        </property>
+        <layout class="QVBoxLayout" name="vLayout1">
+         <property name="spacing">
+          <number>1</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>8</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lblTitleVbat">
+           <property name="styleSheet">
+            <string notr="true">color: #00e5ff; font-size: 9px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>PACK VOLTAGE</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="valVbat">
+           <property name="styleSheet">
+            <string notr="true">color: #00e5ff; font-size: 16px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>--.-- V</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subVbat">
+           <property name="styleSheet">
+            <string notr="true">color: #78909c; font-size: 9px;</string>
+           </property>
+           <property name="text">
+            <string>Config: 4S LiPo</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- CARD 2: CURRENT -->
+      <item>
+       <widget class="QFrame" name="card_current">
+        <property name="class" stdset="0">
+         <string>metricCard</string>
+        </property>
+        <layout class="QVBoxLayout" name="vLayout2">
+         <property name="spacing">
+          <number>1</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>8</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lblTitleCurrent">
+           <property name="styleSheet">
+            <string notr="true">color: #00e676; font-size: 9px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>CURRENT (CHG / DIS)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="valCurrent">
+           <property name="styleSheet">
+            <string notr="true">color: #ffffff; font-size: 15px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>--.-- A</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subCurrent">
+           <property name="styleSheet">
+            <string notr="true">color: #78909c; font-size: 9px;</string>
+           </property>
+           <property name="text">
+            <string>Chg: 0.00 A | Dis: 0.00 A</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- CARD 3: POWER -->
+      <item>
+       <widget class="QFrame" name="card_power">
+        <property name="class" stdset="0">
+         <string>metricCard</string>
+        </property>
+        <layout class="QVBoxLayout" name="vLayout3">
+         <property name="spacing">
+          <number>1</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>8</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lblTitlePower">
+           <property name="styleSheet">
+            <string notr="true">color: #00ffaa; font-size: 9px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>POWER DRAW</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="valPower">
+           <property name="styleSheet">
+            <string notr="true">color: #00ffaa; font-size: 16px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>--.- W</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subPower">
+           <property name="styleSheet">
+            <string notr="true">color: #78909c; font-size: 9px;</string>
+           </property>
+           <property name="text">
+            <string>Load: 0.0 W</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- CARD 4: CELL BALANCE DELTA -->
+      <item>
+       <widget class="QFrame" name="card_delta">
+        <property name="class" stdset="0">
+         <string>metricCard</string>
+        </property>
+        <layout class="QVBoxLayout" name="vLayout4">
+         <property name="spacing">
+          <number>1</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>8</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lblTitleDelta">
+           <property name="styleSheet">
+            <string notr="true">color: #ffeb3b; font-size: 9px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>CELL IMBALANCE</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="valDelta">
+           <property name="styleSheet">
+            <string notr="true">color: #ffeb3b; font-size: 16px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>-- mV</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subDelta">
+           <property name="styleSheet">
+            <string notr="true">color: #78909c; font-size: 9px;</string>
+           </property>
+           <property name="text">
+            <string>Delta: OPTIMAL</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- CARD 5: ESTIMATED CAPACITY / CHARGE -->
+      <item>
+       <widget class="QFrame" name="card_capacity">
+        <property name="class" stdset="0">
+         <string>metricCard</string>
+        </property>
+        <layout class="QVBoxLayout" name="vLayout5">
+         <property name="spacing">
+          <number>1</number>
+         </property>
+         <property name="leftMargin">
+          <number>8</number>
+         </property>
+         <property name="topMargin">
+          <number>4</number>
+         </property>
+         <property name="rightMargin">
+          <number>8</number>
+         </property>
+         <property name="bottomMargin">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lblTitleCap">
+           <property name="styleSheet">
+            <string notr="true">color: #b388ff; font-size: 9px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>STATE OF CHARGE</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="valSoc">
+           <property name="styleSheet">
+            <string notr="true">color: #b388ff; font-size: 16px; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>-- %</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="subSoc">
+           <property name="styleSheet">
+            <string notr="true">color: #78909c; font-size: 9px;</string>
+           </property>
+           <property name="text">
+            <string>Est. Capacity: ~2200 mAh</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- TOOLBAR: TIME WINDOW, CHANNEL TOGGLES, PAUSE, EXPORT -->
+   <item>
+    <widget class="QFrame" name="toolBarFrame">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>34</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#toolBarFrame { background-color: #0d1217; border: 1px solid #1f2d3d; border-radius: 4px; }</string>
+     </property>
+     <layout class="QHBoxLayout" name="toolBarLayout">
+      <property name="spacing">
+       <number>6</number>
+      </property>
+      <property name="leftMargin">
+       <number>6</number>
+      </property>
+      <property name="topMargin">
+       <number>3</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>3</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lblWindow">
+        <property name="text">
+         <string>WINDOW:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QComboBox" name="comboTimeWindow">
+        <item>
+         <property name="text">
+          <string>30 Seconds</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>1 Minute</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>5 Minutes</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>15 Minutes</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>All Telemetry</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnToggleVbat">
+        <property name="styleSheet">
+         <string notr="true">color: #00e5ff; border: 1px solid #00e5ff; background-color: #102636;</string>
+        </property>
+        <property name="text">
+         <string>PACK VOLTAGE (CYAN)</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnToggleCharge">
+        <property name="styleSheet">
+         <string notr="true">color: #00e676; border: 1px solid #00e676; background-color: #0e291b;</string>
+        </property>
+        <property name="text">
+         <string>CHARGING (GREEN)</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnToggleDischarge">
+        <property name="styleSheet">
+         <string notr="true">color: #ff5252; border: 1px solid #ff5252; background-color: #2b1111;</string>
+        </property>
+        <property name="text">
+         <string>DISCHARGING (RED)</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnToggleCells">
+        <property name="styleSheet">
+         <string notr="true">color: #ffd740; border: 1px solid #ffd740; background-color: #262011;</string>
+        </property>
+        <property name="text">
+         <string>CELLS (DOTTED)</string>
+        </property>
+        <property name="checkable">
+         <bool>true</bool>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="toolSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnClear">
+        <property name="text">
+         <string>CLEAR GRAPH</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- MAIN GRAPH AREA: Occupies full middle section -->
+   <item>
+    <widget class="QFrame" name="graphPlaceholder">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>450</height>
+      </size>
+     </property>
+    </widget>
+   </item>
+
+   <!-- BOTTOM CELL GAUGES: Scrollable Dynamic Grid Container -->
+   <item>
+    <widget class="QScrollArea" name="cellScrollArea">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>75</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>125</height>
+      </size>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::NoFrame</enum>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QScrollArea#cellScrollArea {
+    background-color: transparent;
+    border: none;
+}
+QScrollBar:vertical {
+    background: #0d1217;
+    width: 6px;
+    border-radius: 3px;
+}
+QScrollBar::handle:vertical {
+    background: #233446;
+    min-height: 15px;
+    border-radius: 3px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #00e5ff;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+</string>
+     </property>
+     <widget class="QWidget" name="cellScrollWidget">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1069</width>
+        <height>75</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background: transparent;</string>
+      </property>
+      <layout class="QGridLayout" name="cellGridLayout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="spacing">
+        <number>6</number>
+       </property>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

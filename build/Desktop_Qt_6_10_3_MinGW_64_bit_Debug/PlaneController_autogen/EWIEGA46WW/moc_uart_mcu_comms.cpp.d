@@ -4,6 +4,7 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QQueue \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QString \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QThreadPool \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q17memory.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20functional.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20iterator.h \
@@ -115,6 +116,7 @@ C:/QtProjects/PlaneController/build/Desktop_Qt_6_10_3_MinGW_64_bit_Debug/PlaneCo
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtypeinfo.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtypes.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qutf8stringview.h \
+  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qversiontagging.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qxptype_traits.h \
   C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qyieldcpu.h \

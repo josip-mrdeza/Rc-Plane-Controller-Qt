@@ -49,8 +49,15 @@ hd<float>       | (Explicit Compass Heading)  | deg    | Map Plane Vector & HUD 
 tm<float>       | Temperature                 | °C     | Left ENVIRONMENT (Temp)
 pr<float>       | Barometric Air Pressure     | bar    | Left ENVIRONMENT (Pressure)
 ----------------+-----------------------------+--------+-----------------------------------
-vb<float>       | Battery Voltage             | Volts  | Left BATTERY POWER (Vbat)
-ib<float>       | Battery Current Draw        | Amps   | Left BATTERY POWER (Ibat, Power)
+vb<float>       | Battery Pack Total Voltage  | Volts  | Battery Tab (Solid Cyan), Left Panel
+ib<float>       | Battery Net Current         | Amps   | Battery Tab (Solid Amber), Left Panel
+                | (+ = Charging, - = Discharge)|       | (0.0A Zero Line; auto solar net)
+c1<float>       | Cell 1 Voltage              | Volts  | Battery Tab (Dotted Green Line)
+c2<float>       | Cell 2 Voltage              | Volts  | Battery Tab (Dotted Yellow Line)
+c3<float>       | Cell 3 Voltage              | Volts  | Battery Tab (Dotted Pink Line)
+c4<float>       | Cell 4 Voltage              | Volts  | Battery Tab (Dotted Purple Line)
+c5<float>       | Cell 5 Voltage              | Volts  | Battery Tab (Dotted Sky Blue Line)
+c6<float>       | Cell 6 Voltage              | Volts  | Battery Tab (Dotted Coral Line)
 vs<float>       | Solar Cell Voltage          | Volts  | Left SOLAR POWER (Vsolar)
 is<float>       | Solar Cell Current          | Amps   | Left SOLAR POWER (Isolar, Power)
 ----------------+-----------------------------+--------+-----------------------------------

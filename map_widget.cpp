@@ -261,6 +261,7 @@ void map_widget::connectLastWaypointTo(int targetIndex)
     int lastIdx = m_waypoints.size() - 1;
     if (lastIdx == targetIndex) return;
 
+    //TODO Redo loop to avoid Qt detaching container issue. #1
     for (const auto &link : m_waypointLinks) {
         if (link.first == lastIdx && link.second == targetIndex) return;
     }
@@ -283,6 +284,7 @@ void map_widget::removeWaypoint(int index)
 
     // Update waypoint links
     QVector<QPair<int, int>> updatedLinks;
+    //TODO Redo loop to avoid Qt detaching container issue. #2
     for (const auto &link : m_waypointLinks) {
         if (link.first == index || link.second == index) {
             continue; // Drop link touching deleted waypoint
@@ -512,6 +514,7 @@ void map_widget::drawFlightPath(QPainter &painter)
     painter.save();
     QPainterPath path;
     bool first = true;
+    //TODO Redo loop to avoid Qt detaching container issue. #3
     for (const QPointF &pt : m_flightHistory) {
         QPointF screenPt = latLonToScreen(pt.x(), pt.y());
         if (first) {

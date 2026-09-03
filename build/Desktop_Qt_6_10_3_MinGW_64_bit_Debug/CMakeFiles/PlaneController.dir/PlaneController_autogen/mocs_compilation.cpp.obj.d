@@ -1,7 +1,7 @@
 CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj: \
  C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\mocs_compilation.cpp \
- C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_extra_stats_widget.cpp \
- C:/QtProjects/PlaneController/extra_stats_widget.h \
+ C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_battery_graph_widget.cpp \
+ C:/QtProjects/PlaneController/battery_graph_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QFrame \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtwidgetsglobal.h \
@@ -385,19 +385,59 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qsizepolicy.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qcursor.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qbitmap.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDateTime \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatetime.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcalendar.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlocale.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreevent.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qbasictimer.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qabstracteventdispatcher.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qeventloop.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdeadlinetimer.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qeventpoint.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvector2d.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvectornd.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpointingdevice.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qinputdevice.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QList \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlist.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QRect \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qrect.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSize \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qsize.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSizeF \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QTransform \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtransform.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qnativeinterface.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen_platform.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qguiapplication.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreapplication.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreapplication_platform.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qinputmethod.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qguiapplication_platform.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtmochelpers.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtmocconstants.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20algorithm.h \
+ C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_extra_stats_widget.cpp \
+ C:/QtProjects/PlaneController/extra_stats_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qlabel.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qframe.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpicture.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qiodevice.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextdocument.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qurl.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextcursor.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextformat.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpen.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtextoption.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtmochelpers.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qtmocconstants.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/q20algorithm.h \
  C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_mainwindow.cpp \
  C:/QtProjects/PlaneController/mainwindow.h \
  C:/QtProjects/PlaneController/plane_packet.h \
@@ -408,10 +448,6 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qtabwidget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDebug \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdebug.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDateTime \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdatetime.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcalendar.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlocale.h \
  C:/QtProjects/PlaneController/helpers.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
@@ -460,39 +496,10 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQmlIntegration/qqmlintegration.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQml/qqmlcomponent.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQml/qqmlerror.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QObject \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qobject.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QList \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qlist.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qproperty.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qpropertyprivate.h \
  C:/IDEs/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/experimental/source_location \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreevent.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qbasictimer.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qabstracteventdispatcher.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qeventloop.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qdeadlinetimer.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qeventpoint.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvector2d.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qvectornd.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qpointingdevice.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qinputdevice.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QRect \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qrect.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSize \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qsize.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QSizeF \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QTransform \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qtransform.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qnativeinterface.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qscreen_platform.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qguiapplication.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreapplication.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qcoreapplication_platform.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qinputmethod.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qguiapplication_platform.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qaccessible_base.h \
  C:/QtProjects/PlaneController/uart_mcu_comms.h \
@@ -923,7 +930,6 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvariantmap.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMap \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvarlengtharray.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qvector.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qversionnumber.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/qwaitcondition.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QDeadlineTimer \
@@ -968,13 +974,9 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QPointF \
  C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_map_widget.cpp \
  C:/QtProjects/PlaneController/map_widget.h \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QVector \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QTimer \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QMouseEvent \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qevent.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QWheelEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QResizeEvent \
- C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QPaintEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QKeyEvent \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QShortcut \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/qshortcut.h \
@@ -1014,6 +1016,15 @@ CMakeFiles/PlaneController.dir/PlaneController_autogen/mocs_compilation.cpp.obj:
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QtMath \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/QSslError \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtNetwork/qsslerror.h \
+ C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_pid_config_widget.cpp \
+ C:/QtProjects/PlaneController/pid_config_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtCore/QMap \
+ C:/QtProjects/PlaneController/pid_graph_widget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/QWidget \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtWidgets/qwidget.h \
+ C:/IDEs/Qt/6.10.3/mingw_64/include/QtGui/QContextMenuEvent \
+ C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_pid_graph_widget.cpp \
+ C:/QtProjects/PlaneController/pid_graph_widget.h \
  C:\QtProjects\PlaneController\build\Desktop_Qt_6_10_3_MinGW_64_bit_Debug\PlaneController_autogen\EWIEGA46WW/moc_plane_3d_widget.cpp \
  C:/QtProjects/PlaneController/plane_3d_widget.h \
  C:/IDEs/Qt/6.10.3/mingw_64/include/QtQuick/QQuickView \
